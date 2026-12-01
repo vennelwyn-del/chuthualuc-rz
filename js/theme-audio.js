@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FILE 9/13 (BẢN MỚI): js/theme-audio.js
-   2 Theme Mới (Roxy Noir & Rich Look), Radio Đĩa Xoay, Voice & Đàn Piano Steinway
+   FILE 9/13 (BẢN FULL FIX ÂM THANH): js/theme-audio.js
+   2 Theme (Roxy Noir & Rich Look), Radio Nhạc Nền Rõ Tiếng, Voice & Steinway Piano
    ========================================================================== */
 
 (function () {
@@ -10,6 +10,7 @@
   let ambientTimer = null;
   let activeVoiceId = null;
   let voiceFallbackTimer = null;
+  let hasValidBgmFile = false;
 
   function getAudioContext() {
     if (!audioCtx) {
@@ -29,7 +30,7 @@
   }
 
   /* ========================================================================
-     1. HỆ THỐNG 2 THEME MỚI: ROXY NOIR <-> RICH LOOK
+     1. HỆ THỐNG 2 THEME: ROXY NOIR <-> RICH LOOK
      ======================================================================== */
   function applyTheme(themeName) {
     const html = document.documentElement;
@@ -88,7 +89,7 @@
   }
 
   /* ========================================================================
-     2. TỔNG HỢP ÂM THANH ĐÀN PIANO STEINWAY (WEB AUDIO API)
+     2. TỔNG HỢP ÂM THANH ĐÀN PIANO STEINWAY (ÂM RÕ, ẤM & VANG)
      ======================================================================== */
   const PIANO_NOTES = [
     { note: "C4", label: "Do", freq: 261.63, type: "white" },
@@ -106,46 +107,59 @@
     { note: "C5", label: "Do⁵", freq: 523.25, type: "white" }
   ];
 
-  function playPianoFreq(freq, duration = 1.6, gainLevel = 0.2) {
+  function playPianoFreq(freq, duration = 1.9, gainLevel = 0.34) {
     const ctx = getAudioContext();
     if (!ctx) return;
 
-    const now = ctx.currentTime;
-    const masterGain = ctx.createGain();
-    masterGain.gain.setValueAtTime(0.0001, now);
-    masterGain.gain.linearRampToValueAtTime(gainLevel, now + 0.014);
-    masterGain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+    const trigger = () => {
+      const now = ctx.currentTime;
+      const masterGain = ctx.createGain();
+      masterGain.gain.setValueAtTime(0.0001, now);
+      masterGain.gain.linearRampToValueAtTime(gainLevel, now + 0.015);
+      masterGain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
 
-    const osc1 = ctx.createOscillator();
-    osc1.type = "triangle";
-    osc1.frequency.setValueAtTime(freq, now);
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(2200, now);
+      filter.frequency.exponentialRampToValueAtTime(520, now + duration);
 
-    const osc2 = ctx.createOscillator();
-    osc2.type = "sine";
-    osc2.frequency.setValueAtTime(freq * 2, now);
+      const osc1 = ctx.createOscillator();
+      osc1.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, now);
 
-    const osc3 = ctx.createOscillator();
-    osc3.type = "sine";
-    osc3.frequency.setValueAtTime(freq * 0.5, now);
+      const osc2 = ctx.createOscillator();
+      osc2.type = "sawtooth";
+      osc2.frequency.setValueAtTime(freq, now);
 
-    const g1 = ctx.createGain();
-    g1.gain.value = 0.72;
-    const g2 = ctx.createGain();
-    g2.gain.value = 0.16;
-    const g3 = ctx.createGain();
-    g3.gain.value = 0.24;
+      const osc3 = ctx.createOscillator();
+      osc3.type = "sine";
+      osc3.frequency.setValueAtTime(freq * 2, now);
 
-    osc1.connect(g1).connect(masterGain);
-    osc2.connect(g2).connect(masterGain);
-    osc3.connect(g3).connect(masterGain);
-    masterGain.connect(ctx.destination);
+      const g1 = ctx.createGain();
+      g1.gain.value = 0.65;
+      const g2 = ctx.createGain();
+      g2.gain.value = 0.22;
+      const g3 = ctx.createGain();
+      g3.gain.value = 0.18;
 
-    osc1.start(now);
-    osc2.start(now);
-    osc3.start(now);
-    osc1.stop(now + duration + 0.05);
-    osc2.stop(now + duration + 0.05);
-    osc3.stop(now + duration + 0.05);
+      osc1.connect(g1).connect(filter);
+      osc2.connect(g2).connect(filter);
+      osc3.connect(g3).connect(filter);
+      filter.connect(masterGain).connect(ctx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc3.start(now);
+      osc1.stop(now + duration + 0.06);
+      osc2.stop(now + duration + 0.06);
+      osc3.stop(now + duration + 0.06);
+    };
+
+    if (ctx.state === "suspended") {
+      ctx.resume().then(trigger).catch(() => {});
+    } else {
+      trigger();
+    }
   }
 
   function highlightKey(noteName, ms = 320) {
@@ -156,6 +170,7 @@
   }
 
   function playMotif(motifType) {
+    getAudioContext();
     const statusEl = document.getElementById("pianoStatusText");
     const seqNocturne = [
       { notes: ["D4"], delay: 0 },
@@ -189,7 +204,7 @@
         step.notes.forEach((n) => {
           const found = PIANO_NOTES.find((item) => item.note === n);
           if (found) {
-            playPianoFreq(found.freq, 1.85, 0.16);
+            playPianoFreq(found.freq, 1.9, 0.28);
             highlightKey(n, 420);
           }
         });
@@ -217,7 +232,7 @@
       }
 
       const triggerNote = () => {
-        playPianoFreq(k.freq, 1.65, 0.22);
+        playPianoFreq(k.freq, 1.8, 0.34);
         highlightKey(k.note, 260);
         if (statusEl) {
           statusEl.textContent = `Nốt đang vang: ${k.note} · Steinway & Sons Model D`;
@@ -239,30 +254,34 @@
   }
 
   /* ========================================================================
-     3. RADIO BGM ĐĨA XOAY (MỞ KHÓA ÂM THANH ĐỒNG BỘ + ÂM LƯỢNG NGHE RÕ)
+     3. RADIO BGM ĐĨA XOAY (KHÔNG BAO GIỜ MẤT TIẾNG KHI CLICK)
      ======================================================================== */
   function startAmbientLoop() {
     stopAmbientLoop();
     getAudioContext();
     isAmbientPlaying = true;
-    const chords = [
-      [293.66, 349.23, 440.0],
-      [261.63, 329.63, 392.0],
-      [220.0, 293.66, 349.23],
-      [246.94, 293.66, 392.0]
+
+    const arpeggios = [
+      [146.83, 220.0, 293.66, 349.23, 440.0],
+      [130.81, 196.0, 261.63, 329.63, 392.0],
+      [116.54, 174.61, 233.08, 293.66, 349.23],
+      [110.0, 164.81, 220.0, 277.18, 329.63]
     ];
-    let idx = 0;
+    let barIdx = 0;
+    let noteIdx = 0;
 
     const tick = () => {
       if (!isAmbientPlaying) return;
-      const chord = chords[idx % chords.length];
-      chord.forEach((freq, i) => {
-        setTimeout(() => {
-          if (isAmbientPlaying) playPianoFreq(freq, 2.3, 0.2);
-        }, i * 180);
-      });
-      idx += 1;
-      ambientTimer = setTimeout(tick, 1800);
+      const bar = arpeggios[barIdx % arpeggios.length];
+      const freq = bar[noteIdx % bar.length];
+      playPianoFreq(freq, 2.4, noteIdx === 0 ? 0.3 : 0.22);
+
+      noteIdx += 1;
+      if (noteIdx >= bar.length) {
+        noteIdx = 0;
+        barIdx += 1;
+      }
+      ambientTimer = setTimeout(tick, 460);
     };
     tick();
   }
@@ -283,28 +302,37 @@
     audioState.textContent = playing ? "❚❚" : "▶";
   }
 
-  async function startBgmIfStopped() {
+  function stopBgm() {
+    const bgmAudio = document.getElementById("bgmAudio");
+    if (bgmAudio && !bgmAudio.paused) {
+      bgmAudio.pause();
+    }
+    stopAmbientLoop();
+    updateBgmUi(false);
+  }
+
+  function startBgmIfStopped() {
     const btnAudio = document.getElementById("btnAudio");
     const bgmAudio = document.getElementById("bgmAudio");
-    const media = (window.CHAR_CONFIG && window.CHAR_CONFIG.media) || {};
     if (!btnAudio || btnAudio.classList.contains("is-playing")) return;
 
-    // Mở khóa AudioContext NGAY LẬP TỨC trong click (trước bất kỳ await nào)
+    // Mở khóa AudioContext ĐỒNG BỘ ngay trong thao tác bấm
     getAudioContext();
     stopVoicePlayback();
 
-    try {
-      if (bgmAudio && media.bgm) {
-        bgmAudio.volume = 0.85;
-        await bgmAudio.play();
+    if (hasValidBgmFile && bgmAudio) {
+      bgmAudio.volume = 0.9;
+      bgmAudio.play().then(() => {
         updateBgmUi(true);
-      } else {
-        throw new Error("No BGM");
-      }
-    } catch (_) {
+      }).catch(() => {
+        startAmbientLoop();
+        updateBgmUi(true);
+        showToast("Đang phát nhạc Piano Steinway Nocturne");
+      });
+    } else {
       startAmbientLoop();
       updateBgmUi(true);
-      showToast("Đang phát hợp âm Piano Steinway Nocturne");
+      showToast("Đang phát nhạc Piano Steinway Nocturne");
     }
   }
 
@@ -318,20 +346,26 @@
     if (audioLabel && media.bgmTitle) {
       audioLabel.textContent = media.bgmTitle;
     }
+
     if (media.bgm) {
+      bgmAudio.preload = "metadata";
+      bgmAudio.oncanplay = () => {
+        hasValidBgmFile = true;
+      };
+      bgmAudio.onerror = () => {
+        hasValidBgmFile = false;
+      };
       bgmAudio.src = media.bgm;
     }
 
-    btnAudio.addEventListener("click", async () => {
+    btnAudio.addEventListener("click", () => {
       getAudioContext();
       const currentlyPlaying = !bgmAudio.paused || isAmbientPlaying;
       if (currentlyPlaying) {
-        bgmAudio.pause();
-        stopAmbientLoop();
-        updateBgmUi(false);
+        stopBgm();
         return;
       }
-      await startBgmIfStopped();
+      startBgmIfStopped();
     });
   }
 
@@ -367,16 +401,14 @@
 
   function playVoiceSample(voiceObj) {
     if (!voiceObj) return;
+    getAudioContext();
     const voiceAudio = document.getElementById("voiceAudio");
     const wasSame = activeVoiceId === voiceObj.id;
 
     stopVoicePlayback();
     if (wasSame) return;
 
-    const bgmAudio = document.getElementById("bgmAudio");
-    if (bgmAudio && !bgmAudio.paused) bgmAudio.pause();
-    stopAmbientLoop();
-    updateBgmUi(false);
+    stopBgm();
 
     const card = document.querySelector(`.voice-card[data-voice-id="${voiceObj.id}"]`);
     const btn = card ? card.querySelector(".voice-play-btn") : null;
@@ -397,7 +429,7 @@
         utter.onend = () => clearVoiceStates();
         utter.onerror = () => clearVoiceStates();
         window.speechSynthesis.speak(utter);
-        showToast("Chưa có file .mp3 — Đang đọc thử khẩu khí qua trình duyệt");
+        showToast("Chưa có file .mp3 — Đang đọc thử thoại qua trình duyệt");
       } else {
         showToast("Chưa có file .mp3 cho câu thoại này.");
         voiceFallbackTimer = setTimeout(() => clearVoiceStates(), 2600);
@@ -422,6 +454,7 @@
     },
     toggleTheme,
     startBgmIfStopped,
+    stopBgm,
     playVoiceSample,
     stopVoicePlayback
   };
