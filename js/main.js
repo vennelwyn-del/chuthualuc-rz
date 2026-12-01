@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FILE 13/13 (BẢN FIX VIDEO FULL & ÂM THANH): js/main.js
+   FILE 13/13 (BẢN FULL FIX ÂM THANH GATE): js/main.js
    ========================================================================== */
 
 (function () {
@@ -78,13 +78,14 @@
   }
 
   /* ========================================================================
-     2. VIDEO INTRO FULL MÀN HÌNH & NÚT ÂM THANH TRÊN GATE
+     2. VIDEO INTRO FULL MÀN HÌNH & BẬT TIẾNG NGAY TẠI GATE
      ======================================================================== */
   function initGateVideo() {
     const videoEl = document.getElementById("gateVideo");
     const btnSound = document.getElementById("btnGateVideoSound");
     const cfg = window.CHAR_CONFIG || {};
     const videoSrc = cfg.media && cfg.media.gateVideo;
+    let gateSoundOn = false;
 
     if (!videoEl) return;
 
@@ -99,13 +100,39 @@
 
     if (btnSound) {
       btnSound.addEventListener("click", () => {
-        const nextMuted = !videoEl.muted;
-        videoEl.muted = nextMuted;
-        if (!nextMuted) {
-          videoEl.volume = 0.85;
+        gateSoundOn = !gateSoundOn;
+
+        if (gateSoundOn) {
+          btnSound.textContent = "🔊 Âm thanh: Đang bật";
+          videoEl.muted = false;
+          videoEl.volume = 1.0;
           videoEl.play().catch(() => {});
+
+          // Nếu file video không có track tiếng gốc, tự phát Piano Steinway Nocturne
+          setTimeout(() => {
+            if (!gateSoundOn) return;
+            const hasVideoAudio =
+              Boolean(videoEl.mozHasAudio) ||
+              (typeof videoEl.webkitAudioDecodedByteCount === "number" &&
+                videoEl.webkitAudioDecodedByteCount > 0) ||
+              Boolean(videoEl.audioTracks && videoEl.audioTracks.length > 0);
+
+            if (!hasVideoAudio && window.LucThemeAudio) {
+              window.LucThemeAudio.startBgmIfStopped();
+            }
+          }, 320);
+
+          // Mở khóa AudioContext đồng bộ ngay lúc bấm để dự phòng luôn phát được tiếng
+          if (window.LucThemeAudio && typeof videoEl.webkitAudioDecodedByteCount === "number" && videoEl.webkitAudioDecodedByteCount === 0) {
+            window.LucThemeAudio.startBgmIfStopped();
+          }
+        } else {
+          btnSound.textContent = "🔇 Âm thanh: Tắt";
+          videoEl.muted = true;
+          if (window.LucThemeAudio) {
+            window.LucThemeAudio.stopBgm();
+          }
         }
-        btnSound.textContent = nextMuted ? "🔇 Tiếng Video: Tắt" : "🔊 Tiếng Video: Bật";
       });
     }
   }
@@ -129,7 +156,6 @@
       document.body.classList.remove("gate-locked");
       gate.classList.add("is-opening");
 
-      // Tắt tiếng video nền khi vào trang chính để tránh chồng nhạc
       if (videoEl) {
         videoEl.muted = true;
       }

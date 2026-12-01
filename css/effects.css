@@ -266,21 +266,23 @@ html[data-theme="rich-look"] .gate-pillar:hover .pillar-arch {
   max-width: 100%;
 }
 
-/* Chữ dọc giữa cột 03 và 04 */
+/* Chữ dọc giữa cột 03 và 04 — Gọn vừa khít chiều cao 6 vòm */
 .gate-vertical-script {
   writing-mode: vertical-rl;
   text-orientation: mixed;
   justify-self: center;
   align-self: center;
-  height: 165px;
+  height: auto;
+  max-height: 175px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.18rem;
-  padding: 0 0.25rem;
-  font-size: 0.8rem;
-  line-height: 1.55;
-  letter-spacing: 0.12em;
+  gap: 0.22rem;
+  padding: 0.15rem 0.2rem;
+  font-size: 0.76rem;
+  line-height: 1.48;
+  letter-spacing: 0.08em;
   color: var(--text-bright);
   white-space: nowrap;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
