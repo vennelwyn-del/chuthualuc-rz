@@ -19,9 +19,9 @@ window.CHAR_CONFIG = {
     // Video intro giữa Gate (nếu chưa có file mp4, web sẽ tự vẽ Canvas bàn tay đánh đàn)
     gateVideo: "./assets/Chars/ChuThuaLuc/videointro.mp4",
     portrait: "./assets/Chars/ChuThuaLuc/01.png",
-    pageBg: "./assets/Chars/ChuThuaLuc/bg.jpg",
+    pageBg: "./assets/Chars/ChuThuaLuc/bg.png",
     bgm: "./assets/Chars/ChuThuaLuc/bgm.mp3",
-    bgmTitle: "Radio · Đêm Thượng Hải (Nocturne)"
+    bgmTitle: "BTS · House of Cards"
   },
 
   voices: [

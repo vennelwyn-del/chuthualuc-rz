@@ -165,21 +165,21 @@ window.BOARD_EDGES = [
     from: "node-luc",
     to: "node-user",
     type: "private",
-    label: "Thử thách Slowburn · Turn 30+",
+    label: "Slowburn",
     bend: -34
   },
   {
     from: "node-luc",
     to: "node-nghiemhuc",
     type: "power",
-    label: "Thư ký trưởng · Mật lệnh tài chính",
+    label: "Thư ký trưởng",
     bend: 28
   },
   {
     from: "node-luc",
     to: "node-mamakinh",
     type: "private",
-    label: "Thánh địa Tân Thiên Địa 600m²",
+    label: "Thánh địa Tân Thiên Địa",
     bend: -26
   },
   {
@@ -207,7 +207,7 @@ window.BOARD_EDGES = [
     from: "node-luc",
     to: "node-nova",
     type: "art",
-    label: "200M USD · Giám chế SUPERNOVA",
+    label: "Giám chế SUPERNOVA",
     bend: 30
   },
   {
