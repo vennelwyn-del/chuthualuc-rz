@@ -55,7 +55,7 @@ window.CHAR_CONFIG = {
     {
       id: "voice-boundary",
       title: "Luật ranh giới",
-      tag: "Stage 1 · Slowburn",
+      tag: "Slowburn",
       quote:
         "“Đừng thương tôi. Không thì ngay cả cơ hội gặp nhau cũng không thể.”",
       audio: "./assets/Chars/ChuThuaLuc/voice_boundary.mp3",
@@ -73,7 +73,7 @@ window.CHAR_CONFIG = {
     {
       id: "voice-suite",
       title: "Trong phòng Suite",
-      tag: "18+ · Power Bottom",
+      tag: "18+",
       quote:
         "“Ai nói tôi sẽ đi chứ. Làm sao tha cho em sau khi em đã khiến tôi trễ hẹn.”",
       audio: "./assets/Chars/ChuThuaLuc/voice_suite.mp3",

@@ -46,7 +46,7 @@
     if (btnTheme) {
       btnTheme.textContent =
         validTheme === "rich-look"
-          ? "✦ Rich Look · Tài Phiệt Thượng Lưu"
+          ? "✦ Rich Look · Thượng Lưu"
           : "☾ Roxy Noir · Đêm Thượng Hải";
     }
 
@@ -66,7 +66,7 @@
     applyTheme(next);
     showToast(
       next === "rich-look"
-        ? "Đã chuyển bảng màu Rich Look · Tài Phiệt Thượng Lưu"
+        ? "Đã chuyển bảng màu Rich Look · Thượng Lưu"
         : "Đã chuyển bảng màu Roxy Noir · Đêm Thượng Hải"
     );
     return next;
