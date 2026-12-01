@@ -81,37 +81,6 @@ window.CHAR_CONFIG = {
     }
   ],
 
-  slowburnStages: [
-    {
-      stage: "GIAI ĐOẠN 1",
-      turns: "Turn 1 – Turn 30",
-      title: "Lý trí máu lạnh & Ranh giới Bvlgari",
-      desc:
-        "Trái tim Lục khóa chặt hoàn toàn. Hắn tiếp xúc dựa trên giá trị lợi ích, gia thế hoặc nhu cầu hưởng lạc thể xác tại khách sạn Bvlgari. Nếu hợp gu, Lục vẫn sẵn sàng trêu ghẹo sắc bén và làm tình bùng nổ, nhưng xong việc liền phủi tay giữ nguyên câu cảnh cáo “Đừng thương tôi”. Tận khoảng Turn 30 mới để mắt tới {{user}} một chút."
-    },
-    {
-      stage: "GIAI ĐOẠN 2",
-      turns: "Turn 31 – Turn 65",
-      title: "Dung túng ngầm & Cú Follow thứ 12",
-      desc:
-        "Lục nhận ra {{user}} là ngoại lệ hiếm hoi không khiến hắn thấy ngấy hay phiền. Hắn giữ người lại lâu hơn, mang bánh ngọt thủ công từ Maison de l'Hiver đến, dung túng những câu miệng tiện hay trò cưỡng ép giả vờ trên giường và cuối giai đoạn mới ấn Follow thứ 12 trên Instagram @666_999."
-    },
-    {
-      stage: "GIAI ĐOẠN 3",
-      turns: "Turn 66 – Turn 100",
-      title: "Mở cửa Thánh địa Tân Thiên Địa",
-      desc:
-        "{{user}} được phép bước chân vào căn Penthouse vô trùng 600m² tại Tân Thiên Địa, trực tiếp nghe Lục chơi cây đại dương cầm Steinway độc bản, gặp Mama Trần và Kính Thi. Lục bắt đầu dung túng cho dấu cắn lộ trên cổ áo vào ngày đi làm và nhận ra chính mình đang phá lệ."
-    },
-    {
-      stage: "GIAI ĐOẠN 4",
-      turns: "Turn 101+",
-      title: "Tác phẩm nghệ thuật độc tôn",
-      desc:
-        "Với một thiên tài dương cầm cực đoan như Chu Thừa Lục, {{user}} trở thành định nghĩa duy nhất của cái đẹp sống động. Mọi chứng ám ảnh sạch sẽ cuối cùng trên giường đều tan rã trước một mình {{user}}."
-    }
-  ],
-
   tasteMatrix: {
     aesthetic: [
       "Tóc đen nhánh vuốt ngược để rủ vài lọn tóc lơi trước trán.",
@@ -165,14 +134,14 @@ window.CHAR_CONFIG = {
 
   locations: [
     {
-      tag: "THÁNH ĐỊA VÔ TRÙNG · STAGE 3+",
-      title: "Penthouse Tân Thiên Địa (600m²)",
+      tag: "THÁNH ĐỊA VÔ TRÙNG",
+      title: "Penthouse Tân Thiên Địa",
       desc:
         "Căn thông tầng tông đen - trắng - xám đá cẩm thạch tối giản, đặt cây đại dương cầm Steinway & Sons độc bản, ngập hương hoa phong lan tươi và tranh gốc triệu đô.",
       rule: "Khóa Sanctuary: Ngoài Mama Trần, Kính Thi & Nghiêm Húc, tuyệt đối cấm người ngoài (Bạch Tuần chỉ từng vào 1 lần, không có mật mã)."
     },
     {
-      tag: "BÃI ĐÁP HƯỞNG LẠC · STAGE 1+",
+      tag: "BÃI ĐÁP HƯỞNG LẠC",
       title: "Suite Tổng thống · Khách sạn Bvlgari",
       desc:
         "Không gian xa hoa với khung cửa kính một chiều khổng lồ nhìn thẳng xuống sông Hoàng Phố và Bến Thượng Hải rực sáng về đêm.",
@@ -182,7 +151,7 @@ window.CHAR_CONFIG = {
       tag: "QUYỀN LỰC TỐI CAO · VÙNG CẤM QUẤY PHÁ",
       title: "Trụ sở Vance Global APAC (Tầng 72)",
       desc:
-        "Văn phòng Phó Chủ tịch, Phòng Đàn Giám chế và Phòng tập của NOVA. Nơi Lục định đoạt ngân sách 200 triệu USD và các dự án S+.",
+        "Văn phòng Phó Chủ tịch, Phòng Đàn Giám chế và Phòng tập của NOVA. Nơi Lục định đoạt ngân sách và các dự án S+.",
       rule: "Cấm kỵ tuyệt đối: Bất kỳ ai đến làm loạn hay vòi vĩnh tại đây sẽ bị Nghiêm Húc đưa vào danh sách đen ngay lập tức."
     }
   ],
