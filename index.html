@@ -24,7 +24,7 @@
 <body class="fx-enabled gate-locked">
 
   <!-- =========================================================
-       GIAO DIỆN GATE ĐIỆN ẢNH (VIDEO FULL MÀN HÌNH · SÁNG RÕ · PHẲNG)
+       GIAO DIỆN GATE ĐIỆN ẢNH (VIDEO FULL MÀN HÌNH · PHẲNG · CHUẨN)
        ========================================================= -->
   <div id="cinemaGate" class="cinema-gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
     <!-- Video Intro Full Màn Hình + 1 lớp phủ mỏng -->
@@ -49,7 +49,7 @@
         <span>「 Thượng Hải đêm nay có một lời đồn... đừng thương tôi. 」</span>
       </div>
 
-      <!-- Tiêu đề & Nút mở nằm giữa (trên lớp màng mỏng của video) -->
+      <!-- Tiêu đề & 3 Nút gọn nằm giữa màn hình -->
       <div class="gate-hero-overlay">
         <span class="gate-video-kicker">周承陆 · STEINWAY &amp; SONS · SHANGHAI</span>
         <h2 id="gateTitle" class="gate-title">ようこそ · Chào Mừng Tới Đêm Thượng Hải</h2>
@@ -61,15 +61,13 @@
           <button type="button" id="btnEnterMute" class="gate-sub-btn">
             Mở Không Nhạc
           </button>
-          <div class="gate-vertical-script" aria-hidden="true">
-          <p>Đêm Thượng Hải,</p>
-          <p>chuông bạc khẽ reo,</p>
-          <p>phím đàn vẫn đợi.</p>
-        </div>
+          <button type="button" id="btnGateVideoSound" class="gate-sub-btn">
+            🔇 Tiếng Video: Tắt
+          </button>
         </div>
       </div>
 
-      <!-- Hàng dưới: 6 Cột Cổng Vòm thẳng hàng đều 1 dòng -->
+      <!-- Hàng dưới: 6 Cột Cổng Vòm + Chữ dọc ngắn gọn ở giữa 03 và 04 -->
       <div class="gate-pillars-row">
         <button type="button" class="gate-pillar" data-enter-tab="tab-profile" data-enter-sec="sec-hero">
           <span class="pillar-num">01</span>
@@ -102,9 +100,9 @@
         </button>
 
         <div class="gate-vertical-script" aria-hidden="true">
-          <p>Đêm Thượng Hải phủ sương lạnh,</p>
-          <p>khách gõ chuông bạc ngoài cửa,</p>
-          <p>chủ nhân ngồi sau phím đàn đen.</p>
+          <p>Đêm Thượng Hải,</p>
+          <p>chuông bạc khẽ reo,</p>
+          <p>phím đàn vẫn đợi.</p>
         </div>
 
         <button type="button" class="gate-pillar" data-enter-tab="tab-npcs">
@@ -205,7 +203,7 @@
     </div>
   </header>
 
-  <!-- ===== THANH CHUYỂN TAB CHÍNH (PHONG CÁCH TẠP CHÍ /) ===== -->
+  <!-- ===== THANH CHUYỂN TAB CHÍNH ===== -->
   <nav class="nav-shell" aria-label="Điều hướng hồ sơ">
     <div class="nav-tabs frosted-bar">
       <button type="button" class="tab-btn active" data-tab="tab-profile">
@@ -601,10 +599,7 @@
             </div>
           </div>
 
-          <!-- Giao diện Form tách thẻ thoáng mắt (Mặc định) -->
           <div id="formReadableView" class="form-readable-view"></div>
-
-          <!-- Giao diện văn bản thô (Ẩn mặc định, bấm nút Xem dạng thô để mở) -->
           <pre id="templateBox" class="template-box" style="display:none;"></pre>
 
           <div class="template-bottom-bar">
@@ -615,10 +610,10 @@
           </div>
         </div>
       </section>
+    </section>
 
   </main>
 
-  <!-- ===== FOOTER TẠP CHÍ CHÂN TRANG ===== -->
   <footer class="site-footer frosted-bar">
     <a id="mainSiteBottom" class="footer-link" href="#" target="_blank" rel="noopener noreferrer">
       ← Quay về Website chính

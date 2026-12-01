@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FILE 13/13 (BẢN FULL FIX ÂM THANH GATE): js/main.js
+   FILE 13/13 (BẢN FULL CHUẨN): js/main.js
    ========================================================================== */
 
 (function () {
@@ -78,7 +78,7 @@
   }
 
   /* ========================================================================
-     2. VIDEO INTRO FULL MÀN HÌNH & BẬT TIẾNG NGAY TẠI GATE
+     2. VIDEO INTRO FULL MÀN HÌNH & NÚT BẬT TIẾNG VIDEO TẠI GATE
      ======================================================================== */
   function initGateVideo() {
     const videoEl = document.getElementById("gateVideo");
@@ -103,12 +103,13 @@
         gateSoundOn = !gateSoundOn;
 
         if (gateSoundOn) {
-          btnSound.textContent = "🔊 Âm thanh: Đang bật";
+          btnSound.textContent = "🔊 Tiếng Video: Bật";
           videoEl.muted = false;
           videoEl.volume = 1.0;
           videoEl.play().catch(() => {});
+          window.showToast("Đã bật tiếng Video Intro");
 
-          // Nếu file video không có track tiếng gốc, tự phát Piano Steinway Nocturne
+          // Sau 450ms mới kiểm tra xem video có track âm thanh gốc không
           setTimeout(() => {
             if (!gateSoundOn) return;
             const hasVideoAudio =
@@ -120,14 +121,9 @@
             if (!hasVideoAudio && window.LucThemeAudio) {
               window.LucThemeAudio.startBgmIfStopped();
             }
-          }, 320);
-
-          // Mở khóa AudioContext đồng bộ ngay lúc bấm để dự phòng luôn phát được tiếng
-          if (window.LucThemeAudio && typeof videoEl.webkitAudioDecodedByteCount === "number" && videoEl.webkitAudioDecodedByteCount === 0) {
-            window.LucThemeAudio.startBgmIfStopped();
-          }
+          }, 450);
         } else {
-          btnSound.textContent = "🔇 Âm thanh: Tắt";
+          btnSound.textContent = "🔇 Tiếng Video: Tắt";
           videoEl.muted = true;
           if (window.LucThemeAudio) {
             window.LucThemeAudio.stopBgm();
@@ -140,6 +136,7 @@
   function initCinemaGate() {
     const gate = document.getElementById("cinemaGate");
     const videoEl = document.getElementById("gateVideo");
+    const btnSound = document.getElementById("btnGateVideoSound");
     const btnEnter = document.getElementById("btnEnterGate");
     const btnEnterMute = document.getElementById("btnEnterMute");
     const btnGateTheme = document.getElementById("btnGateTheme");
@@ -159,6 +156,9 @@
       if (videoEl) {
         videoEl.muted = true;
       }
+      if (btnSound) {
+        btnSound.textContent = "🔇 Tiếng Video: Tắt";
+      }
 
       if (targetTab) {
         activateTab(targetTab, targetSection);
@@ -168,6 +168,8 @@
 
       if (withMusic && window.LucThemeAudio) {
         window.LucThemeAudio.startBgmIfStopped();
+      } else if (!withMusic && window.LucThemeAudio) {
+        window.LucThemeAudio.stopBgm();
       }
 
       setTimeout(() => {
