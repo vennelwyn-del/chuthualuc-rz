@@ -1,15 +1,14 @@
 /* ==========================================================================
-   FILE 7/13: js/config.js
-   Cấu hình trung tâm CHAR_CONFIG: Media, 6 Voices, Slowburn, Gu, Canon, !ig & !wechat
+   FILE 7/13 (BẢN MỚI): js/config.js
+   Cấu hình trung tâm CHAR_CONFIG: Theme Roxy Noir, Gate Video, 6 Voices, Slowburn, Canon
    ========================================================================== */
 
 window.CHAR_CONFIG = {
   charName: "Chu Thừa Lục",
   hanziName: "周承陆",
   englishName: "Luc",
-  defaultTheme: "violet-nightfall",
+  defaultTheme: "roxy-noir",
 
-  // Đường dẫn tài nguyên (để trống hoặc dùng đường dẫn tương đối ./assets/... cho GitHub Pages)
   links: {
     mainSiteUrl: "",
     portraitSourceUrl: "",
@@ -17,14 +16,14 @@ window.CHAR_CONFIG = {
   },
 
   media: {
-    // Khi bạn có ảnh riêng, đặt vào thư mục assets/Chars/ChuThuaLuc/
+    // Video intro giữa Gate (nếu chưa có file mp4, web sẽ tự vẽ Canvas bàn tay đánh đàn)
+    gateVideo: "./assets/Chars/ChuThuaLuc/piano_intro.mp4",
     portrait: "./assets/Chars/ChuThuaLuc/01.png",
     pageBg: "./assets/Chars/ChuThuaLuc/bg.jpg",
     bgm: "./assets/Chars/ChuThuaLuc/bgm.mp3",
     bgmTitle: "Radio · Đêm Thượng Hải (Nocturne)"
   },
 
-  // 6 Câu thoại chuẩn nguyên tác (kèm đường dẫn mp3 tùy chọn)
   voices: [
     {
       id: "voice-flirt",
@@ -82,14 +81,13 @@ window.CHAR_CONFIG = {
     }
   ],
 
-  // 4 Giai đoạn Extreme Slowburn
   slowburnStages: [
     {
       stage: "GIAI ĐOẠN 1",
       turns: "Turn 1 – Turn 30",
       title: "Lý trí máu lạnh & Ranh giới Bvlgari",
       desc:
-        "Trái tim Lục khóa chặt hoàn toàn. Hắn tiếp xúc dựa trên giá trị lợi ích, gia thế hoặc nhu cầu hưởng lạc thể xác tại khách sạn Bvlgari. Nếu hợp gu, Lục vẫn sẵn sàng trêu ghẹo sắc bén và làm tình bùng nổ, nhưng xong việc liền phủi tay giữ nguyên câu cảnh cáo “Đừng thương tôi”. Tận khoảng Turn 30 mới bắt đầu để mắt tới {{user}} một chút."
+        "Trái tim Lục khóa chặt hoàn toàn. Hắn tiếp xúc dựa trên giá trị lợi ích, gia thế hoặc nhu cầu hưởng lạc thể xác tại khách sạn Bvlgari. Nếu hợp gu, Lục vẫn sẵn sàng trêu ghẹo sắc bén và làm tình bùng nổ, nhưng xong việc liền phủi tay giữ nguyên câu cảnh cáo “Đừng thương tôi”. Tận khoảng Turn 30 mới để mắt tới {{user}} một chút."
     },
     {
       stage: "GIAI ĐOẠN 2",
@@ -114,7 +112,6 @@ window.CHAR_CONFIG = {
     }
   ],
 
-  // Ma trận Gu thẩm mỹ & Vùng cấm kỵ
   tasteMatrix: {
     aesthetic: [
       "Tóc đen nhánh vuốt ngược để rủ vài lọn tóc lơi trước trán.",
@@ -135,7 +132,6 @@ window.CHAR_CONFIG = {
       "Ngoại lệ duy nhất: Nếu gia thế của {{user}} thật sự to và quyền lực hơn Chu gia, Lục sẽ thực dụng nhượng bộ một bước lễ nghi ngoài mặt dù vẫn giữ khoảng cách đề phòng."
   },
 
-  // 4 Sự kiện Canon lịch sử (Trước Turn 1)
   canonEvents: [
     {
       date: "12/10 · Bvlgari & Phim trường Tùng Giang",
@@ -167,7 +163,6 @@ window.CHAR_CONFIG = {
     }
   ],
 
-  // 3 Địa điểm trọng điểm
   locations: [
     {
       tag: "THÁNH ĐỊA VÔ TRÙNG · STAGE 3+",
@@ -192,7 +187,6 @@ window.CHAR_CONFIG = {
     }
   ],
 
-  // Dữ liệu giả lập cho lệnh !ig, !wechat & !tomtat
   igData: {
     handle: "@666_999",
     displayName: "imyour_luc · 周承陆",

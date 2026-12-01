@@ -1,10 +1,10 @@
 /* ==========================================================================
-   FILE 9/13: js/theme-audio.js
-   Quản lý 2 Theme Màu, Radio Đĩa Xoay, Voice Player & Đàn Piano Steinway (Web Audio)
+   FILE 9/13 (BẢN MỚI): js/theme-audio.js
+   2 Theme Mới (Roxy Noir & Rich Look), Radio Đĩa Xoay, Voice & Đàn Piano Steinway
    ========================================================================== */
 
 (function () {
-  const THEME_STORAGE_KEY = "ctl_cinema_theme";
+  const THEME_STORAGE_KEY = "ctl_cinema_theme_v2";
   let audioCtx = null;
   let isAmbientPlaying = false;
   let ambientTimer = null;
@@ -29,13 +29,13 @@
   }
 
   /* ========================================================================
-     1. HỆ THỐNG 2 THEME MÀU (VIOLET NIGHTFALL <-> TWILIGHT GRIMOIRE)
+     1. HỆ THỐNG 2 THEME MỚI: ROXY NOIR <-> RICH LOOK
      ======================================================================== */
   function applyTheme(themeName) {
     const html = document.documentElement;
     const btnTheme = document.getElementById("btnTheme");
-    const validTheme =
-      themeName === "twilight-grimoire" ? "twilight-grimoire" : "violet-nightfall";
+    const btnGateTheme = document.getElementById("btnGateTheme");
+    const validTheme = themeName === "rich-look" ? "rich-look" : "roxy-noir";
 
     html.setAttribute("data-theme", validTheme);
     try {
@@ -44,14 +44,31 @@
 
     if (btnTheme) {
       btnTheme.textContent =
-        validTheme === "twilight-grimoire"
-          ? "✦ 夜想 · Twilight Grimoire"
-          : "☾ 深紫 · Violet Nightfall";
+        validTheme === "rich-look"
+          ? "✦ Rich Look · Tài Phiệt Thượng Lưu"
+          : "☾ Roxy Noir · Đêm Thượng Hải";
+    }
+
+    if (btnGateTheme) {
+      btnGateTheme.textContent =
+        validTheme === "rich-look" ? "✦ Rich Look" : "☾ Roxy Noir";
     }
 
     if (window.LucBoard && typeof window.LucBoard.draw === "function") {
       setTimeout(() => window.LucBoard.draw(), 60);
     }
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "roxy-noir" ? "rich-look" : "roxy-noir";
+    applyTheme(next);
+    showToast(
+      next === "rich-look"
+        ? "Đã chuyển bảng màu Rich Look · Tài Phiệt Thượng Lưu"
+        : "Đã chuyển bảng màu Roxy Noir · Đêm Thượng Hải"
+    );
+    return next;
   }
 
   function initThemeSwitcher() {
@@ -61,22 +78,12 @@
     } catch (_) {}
 
     const initial =
-      saved || (window.CHAR_CONFIG && window.CHAR_CONFIG.defaultTheme) || "violet-nightfall";
+      saved || (window.CHAR_CONFIG && window.CHAR_CONFIG.defaultTheme) || "roxy-noir";
     applyTheme(initial);
 
     const btnTheme = document.getElementById("btnTheme");
     if (btnTheme) {
-      btnTheme.addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme");
-        const next =
-          current === "violet-nightfall" ? "twilight-grimoire" : "violet-nightfall";
-        applyTheme(next);
-        showToast(
-          next === "twilight-grimoire"
-            ? "Đã chuyển sang bảng màu Twilight Grimoire (夜想の書庫)"
-            : "Đã chuyển sang bảng màu Violet Nightfall (深紫の夢路)"
-        );
-      });
+      btnTheme.addEventListener("click", () => toggleTheme());
     }
   }
 
@@ -109,7 +116,6 @@
     masterGain.gain.linearRampToValueAtTime(gainLevel, now + 0.014);
     masterGain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
 
-    // Kết hợp sóng cơ bản + họa âm để mô phỏng âm ấm vang của đại dương cầm Steinway
     const osc1 = ctx.createOscillator();
     osc1.type = "triangle";
     osc1.frequency.setValueAtTime(freq, now);
@@ -233,7 +239,7 @@
   }
 
   /* ========================================================================
-     3. RADIO BGM ĐĨA XOAY (CÓ PIANO NOCTURNE DỰ PHÒNG NẾU CHƯA CÓ BGM.MP3)
+     3. RADIO BGM ĐĨA XOAY (CÓ STEINWAY NOCTURNE DỰ PHÒNG)
      ======================================================================== */
   function startAmbientLoop() {
     stopAmbientLoop();
@@ -266,6 +272,27 @@
     audioState.textContent = playing ? "❚❚" : "▶";
   }
 
+  async function startBgmIfStopped() {
+    const btnAudio = document.getElementById("btnAudio");
+    const bgmAudio = document.getElementById("bgmAudio");
+    const media = (window.CHAR_CONFIG && window.CHAR_CONFIG.media) || {};
+    if (!btnAudio || btnAudio.classList.contains("is-playing")) return;
+
+    stopVoicePlayback();
+    try {
+      if (bgmAudio && media.bgm) {
+        await bgmAudio.play();
+        updateBgmUi(true);
+      } else {
+        throw new Error("No BGM");
+      }
+    } catch (_) {
+      startAmbientLoop();
+      updateBgmUi(true);
+      showToast("Đang phát hợp âm Steinway Nocturne mô phỏng");
+    }
+  }
+
   function initBgmRadio() {
     const btnAudio = document.getElementById("btnAudio");
     const audioLabel = document.getElementById("audioLabel");
@@ -288,26 +315,12 @@
         updateBgmUi(false);
         return;
       }
-
-      stopVoicePlayback();
-
-      try {
-        if (media.bgm) {
-          await bgmAudio.play();
-          updateBgmUi(true);
-        } else {
-          throw new Error("No BGM file");
-        }
-      } catch (_) {
-        startAmbientLoop();
-        updateBgmUi(true);
-        showToast("Đang phát hợp âm Steinway Nocturne mô phỏng (chưa có bgm.mp3)");
-      }
+      await startBgmIfStopped();
     });
   }
 
   /* ========================================================================
-     4. VOICE SAMPLES PLAYER (HỖ TRỢ MP3 & FALLBACK WEB SPEECH)
+     4. VOICE SAMPLES PLAYER
      ======================================================================== */
   function clearVoiceStates() {
     if (voiceFallbackTimer) {
@@ -344,7 +357,6 @@
     stopVoicePlayback();
     if (wasSame) return;
 
-    // Tạm dừng BGM khi phát thoại
     const bgmAudio = document.getElementById("bgmAudio");
     if (bgmAudio && !bgmAudio.paused) bgmAudio.pause();
     stopAmbientLoop();
@@ -392,6 +404,8 @@
       initSteinwayPiano();
       initBgmRadio();
     },
+    toggleTheme,
+    startBgmIfStopped,
     playVoiceSample,
     stopVoicePlayback
   };

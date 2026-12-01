@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FILE 4/13: css/components.css
-   Hero Polaroid, Voice Cards, Steinway Piano, Slowburn, Canon, NPC, !ig/!wechat, Form
+   FILE 4/13 (BẢN MỚI): css/components.css
+   Đồng bộ 2 bảng màu Roxy Noir & Rich Look + Viền Kim Loại Thanh Mảnh
    ========================================================================== */
 
 /* ==========================================================================
@@ -10,7 +10,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.45rem;
 }
 
 .meta-chip {
@@ -27,7 +27,7 @@
 
 .meta-chip.chip-accent {
   background: var(--accent-soft);
-  border-color: var(--border-medium);
+  border-color: var(--accent);
   color: var(--text-bright);
   font-weight: 600;
 }
@@ -35,22 +35,24 @@
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(275px, 340px) 1fr;
-  gap: 2.1rem;
+  gap: 2.15rem;
   align-items: start;
 }
 
 .polaroid-frame {
+  position: relative;
   background: var(--bg-polaroid);
   border: 1px solid var(--border-medium);
   border-radius: 16px;
-  padding: 0.95rem 0.95rem 1.2rem;
+  padding: 0.95rem 0.95rem 1.25rem;
   box-shadow: var(--shadow-cinema);
-  transform: rotate(-1.2deg);
+  transform: rotate(-1.1deg);
   transition: var(--transition-ui);
 }
 
 .polaroid-frame:hover {
   transform: rotate(0deg) translateY(-4px);
+  border-color: var(--accent);
   box-shadow: var(--shadow-cinema), var(--shadow-glow);
 }
 
@@ -61,7 +63,7 @@
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  background: radial-gradient(circle at 50% 32%, var(--accent-soft), rgba(9, 11, 12, 0.88));
+  background: radial-gradient(circle at 50% 30%, var(--accent-soft), rgba(11, 11, 14, 0.94));
 }
 
 .polaroid-photo-wrap img {
@@ -85,8 +87,8 @@
   padding: 1.5rem;
   text-align: center;
   background:
-    radial-gradient(circle at center, var(--accent-soft) 0%, transparent 72%),
-    linear-gradient(160deg, rgba(9, 11, 12, 0.35), rgba(47, 53, 89, 0.35));
+    radial-gradient(circle at center, var(--accent-soft) 0%, transparent 70%),
+    linear-gradient(160deg, rgba(11, 11, 14, 0.55), rgba(32, 24, 28, 0.55));
 }
 
 .portrait-fallback.hidden {
@@ -97,7 +99,7 @@
   font-family: var(--font-hanzi);
   font-size: 3.1rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   color: var(--text-bright);
   text-shadow: 0 4px 20px var(--accent-glow);
 }
@@ -105,8 +107,8 @@
 .fallback-sub {
   margin-top: 0.55rem;
   font-size: 0.95rem;
-  letter-spacing: 0.2em;
-  color: var(--text-secondary);
+  letter-spacing: 0.22em;
+  color: var(--text-accent);
 }
 
 .fallback-note {
@@ -120,11 +122,11 @@
   position: absolute;
   right: 10px;
   bottom: 10px;
-  padding: 0.16rem 0.55rem;
+  padding: 0.16rem 0.56rem;
   border-radius: 6px;
-  background: rgba(9, 11, 12, 0.72);
-  border: 1px solid rgba(220, 213, 229, 0.25);
-  color: #dcd5e5;
+  background: rgba(11, 11, 14, 0.78);
+  border: 1px solid var(--border-subtle);
+  color: var(--decor-silver);
   font-size: 0.72rem;
   letter-spacing: 0.14em;
 }
@@ -176,8 +178,8 @@
 .polaroid-divider {
   margin: 0.65rem 0 0.35rem;
   font-size: 0.85rem;
-  color: var(--text-muted);
-  letter-spacing: 0.12em;
+  color: var(--text-accent);
+  letter-spacing: 0.14em;
 }
 
 .polaroid-foot {
@@ -188,25 +190,25 @@
 
 /* Cột thông tin Hero */
 .eyebrow-deco {
-  font-size: 0.88rem;
-  letter-spacing: 0.12em;
-  color: var(--text-muted);
+  font-size: 0.86rem;
+  letter-spacing: 0.14em;
+  color: var(--text-accent);
   margin-bottom: 0.35rem;
 }
 
 .char-name {
-  font-size: clamp(2.25rem, 4vw, 3.2rem);
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
   font-weight: 600;
   line-height: 1.08;
   color: var(--text-bright);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
 }
 
 .char-hanzi-line {
   font-family: var(--font-hanzi);
   font-size: 1.08rem;
-  color: var(--text-secondary);
-  letter-spacing: 0.14em;
+  color: var(--decor-silver);
+  letter-spacing: 0.16em;
   margin-top: 0.28rem;
 }
 
@@ -228,7 +230,7 @@
 }
 
 .quote-mark {
-  color: var(--accent);
+  color: var(--text-accent);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -247,12 +249,25 @@
 }
 
 .stat-card {
+  position: relative;
   padding: 1rem 1.08rem;
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-alt), transparent);
+  opacity: 0.45;
 }
 
 .stat-icon {
   font-size: 1.08rem;
-  color: var(--accent);
+  color: var(--text-accent);
   margin-bottom: 0.25rem;
 }
 
@@ -266,7 +281,7 @@
 .stat-card p {
   font-size: 0.94rem;
   color: var(--text-secondary);
-  line-height: 1.55;
+  line-height: 1.56;
 }
 
 .tag-cloud {
@@ -287,7 +302,7 @@
 
 .warning-strip {
   margin-top: 1.05rem;
-  padding: 0.88rem 1.05rem;
+  padding: 0.9rem 1.05rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-medium);
   background: var(--bg-warning);
@@ -331,7 +346,7 @@
   padding: 0.16rem 0.55rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
-  color: var(--text-muted);
+  color: var(--text-accent);
 }
 
 .voice-quote {
@@ -339,7 +354,7 @@
   font-style: italic;
   color: var(--text-secondary);
   line-height: 1.55;
-  border-left: 2px solid var(--border-medium);
+  border-left: 2px solid var(--accent);
   padding-left: 0.75rem;
 }
 
@@ -381,8 +396,8 @@
   width: 3px;
   height: 5px;
   border-radius: 3px;
-  background: var(--accent);
-  opacity: 0.5;
+  background: var(--accent-alt);
+  opacity: 0.55;
   transition: height 0.2s ease;
 }
 
@@ -436,7 +451,7 @@
 }
 
 .piano-badge {
-  padding: 0.22rem 0.7rem;
+  padding: 0.22rem 0.72rem;
   border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--text-on-accent);
@@ -448,7 +463,7 @@
 .piano-status {
   font-size: 0.94rem;
   font-style: italic;
-  color: var(--text-secondary);
+  color: var(--text-accent);
 }
 
 .piano-presets {
@@ -461,12 +476,12 @@
   position: relative;
   display: flex;
   width: 100%;
-  height: 158px;
+  height: 160px;
   padding: 12px 10px 10px;
   border-radius: var(--radius-sm);
   background: var(--piano-case);
   border: 1px solid var(--border-medium);
-  box-shadow: inset 0 8px 18px rgba(0, 0, 0, 0.42);
+  box-shadow: inset 0 8px 18px rgba(0, 0, 0, 0.55);
   user-select: none;
   overflow-x: auto;
 }
@@ -487,7 +502,7 @@
   border-radius: 0 0 8px 8px;
   background: var(--piano-white);
   border: 1px solid var(--border-subtle);
-  color: #312c32;
+  color: #0B0B0E;
   z-index: 1;
 }
 
@@ -506,9 +521,9 @@
   border-radius: 0 0 6px 6px;
   background: var(--piano-black);
   border: 1px solid var(--border-medium);
-  color: #dcd5e5;
+  color: #F1EDE6;
   z-index: 3;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.55);
 }
 
 .piano-key.black.active,
@@ -556,7 +571,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   background: var(--bg-card-strong);
-  padding: 0.8rem 0.95rem;
+  padding: 0.82rem 0.98rem;
   cursor: pointer;
   transition: var(--transition-ui);
 }
@@ -579,7 +594,7 @@
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--text-accent);
 }
 
 .stage-turns {
@@ -601,7 +616,7 @@
   margin-top: 0.45rem;
   font-size: 0.92rem;
   color: var(--text-secondary);
-  line-height: 1.55;
+  line-height: 1.56;
 }
 
 .taste-matrix {
@@ -633,18 +648,18 @@
 }
 
 .taste-yes {
-  border-left: 3px solid var(--accent);
-  background: var(--accent-soft);
+  border-left: 3px solid var(--accent-alt);
+  background: var(--accent-alt-soft);
 }
 
 .taste-tolerate {
-  border-left: 3px solid var(--accent-secondary);
+  border-left: 3px solid var(--accent-flash);
   background: var(--bg-card-strong);
 }
 
 .taste-no {
-  border-left: 3px solid var(--text-bright);
-  background: var(--bg-warning);
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
 }
 
 .taste-exception {
@@ -653,7 +668,7 @@
   border: 1px dashed var(--border-medium);
   font-size: 0.9rem;
   font-style: italic;
-  color: var(--text-muted);
+  color: var(--text-accent);
 }
 
 /* ==========================================================================
@@ -678,7 +693,7 @@
   padding: 0.16rem 0.66rem;
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
-  border: 1px solid var(--border-medium);
+  border: 1px solid var(--accent);
   color: var(--text-bright);
   font-size: 0.8rem;
   letter-spacing: 0.06em;
@@ -702,7 +717,7 @@
   border-top: 1px dashed var(--border-subtle);
   font-size: 0.92rem;
   font-style: italic;
-  color: var(--text-muted);
+  color: var(--text-accent);
 }
 
 .locations-grid {
@@ -722,7 +737,7 @@
   font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--text-accent);
   font-weight: 600;
 }
 
@@ -822,7 +837,7 @@
 .npc-hanzi {
   font-family: var(--font-hanzi);
   font-size: 0.88rem;
-  color: var(--text-muted);
+  color: var(--text-accent);
 }
 
 .npc-role {
@@ -892,7 +907,7 @@
   height: 78px;
   border-radius: 50%;
   padding: 3px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  background: linear-gradient(135deg, var(--accent), var(--accent-alt));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -927,10 +942,10 @@
 .ig-verified {
   padding: 0.1rem 0.5rem;
   border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: var(--text-on-accent);
+  background: var(--accent-alt);
+  color: #0B0B0E;
   font-size: 0.74rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .ig-stats {
@@ -981,7 +996,7 @@
 .ig-post-tag {
   font-size: 0.76rem;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--text-accent);
   font-weight: 600;
 }
 
@@ -1084,7 +1099,7 @@
 
 .wc-msg-out .wc-bubble {
   background: var(--accent-soft);
-  border-color: var(--border-medium);
+  border-color: var(--accent);
 }
 
 .wc-time {
@@ -1205,8 +1220,8 @@
 .form-field input:focus,
 .form-field textarea:focus,
 .form-field select:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  border-color: var(--accent-alt);
+  box-shadow: 0 0 0 3px var(--accent-alt-soft);
 }
 
 .template-badge {

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="violet-nightfall">
+<html lang="vi" data-theme="roxy-noir">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chu Thừa Lục (周承陆) · Hồ Sơ Tối Mật &amp; Thượng Hải Hoa Lệ</title>
   <meta name="description" content="Hồ sơ lưu trữ cá nhân tối mật của Chu Thừa Lục (Luc) — Thiên tài Piano cổ điển &amp; Phó Chủ tịch Vance Global APAC." />
 
-  <!-- Google Fonts: Mặc định EB Garamond + Noto Serif SC hỗ trợ Hán tự -->
+  <!-- Google Fonts: Mặc định EB Garamond + Noto Serif SC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -24,56 +24,179 @@
 <body class="fx-enabled gate-locked">
 
   <!-- =========================================================
-       GIAO DIỆN GATE ĐIỆN ẢNH (CỔNG MỞ HỒ SƠ TỐI MẬT)
+       GIAO DIỆN GATE ĐIỆN ẢNH (LẤY CẢM HỨNG TRỰC TIẾP TỪ ẢNH 1)
        ========================================================= -->
   <div id="cinemaGate" class="cinema-gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
     <div class="gate-backdrop" aria-hidden="true"></div>
+    <div class="gate-mist gate-mist-one" aria-hidden="true"></div>
+    <div class="gate-mist gate-mist-two" aria-hidden="true"></div>
     <div class="gate-curtain gate-curtain-left" aria-hidden="true"></div>
     <div class="gate-curtain gate-curtain-right" aria-hidden="true"></div>
 
-    <div class="gate-card">
-      <div class="gate-seal">‿̩͙⊱༒︎༻♱༺༒︎⊰‿̩͙</div>
-      <p class="gate-kicker">⋆. 𐙚 ̊ VANCE GLOBAL APAC · HỒ SƠ TỐI MẬT 01 𓂃 ࣪ ִֶָ🪽་༘࿐</p>
-      <div class="gate-hanzi" aria-hidden="true">周承陆</div>
-      <h2 id="gateTitle" class="gate-title">Chu Thừa Lục · Thượng Hải Hoa Lệ</h2>
-      <p class="gate-quote">“Đừng thương tôi. Không thì ngay cả cơ hội gặp nhau cũng không thể.”</p>
+    <!-- 3 dải ruy-băng kim loại rủ góc trên bên phải (giống Ảnh 1) -->
+    <div class="gate-ribbons" aria-hidden="true">
+      <span class="ribbon-bar ribbon-1"></span>
+      <span class="ribbon-bar ribbon-2"></span>
+      <span class="ribbon-bar ribbon-3"></span>
+    </div>
 
-      <div class="gate-badges">
-        <span>18+ · Romance</span>
-        <span>Extreme Slowburn</span>
-        <span>Mặc định Lục Bot</span>
+    <div class="gate-stage-shell">
+      <!-- Câu đề từ góc trên bên trái (giống Ảnh 1) -->
+      <div class="gate-top-epigraph">
+        <span>「 Thượng Hải đêm nay có một lời đồn... đừng thương tôi. 」</span>
       </div>
 
-      <div class="gate-actions">
-        <button type="button" id="btnEnterGate" class="gate-enter-btn">
-          𝄞 Bước vào Thượng Hải · Mở Hồ Sơ
-        </button>
-        <button type="button" id="btnEnterMute" class="gate-sub-btn">
-          Mở hồ sơ (Không bật nhạc)
-        </button>
+      <!-- Khung Video / Bàn Tay Đánh Đàn Giữa Vòng Hoa Phong Lan & Hoa Hồng -->
+      <div class="gate-center-stage">
+        <!-- Vòng hoa nghệ thuật SVG bao quanh khung trung tâm -->
+        <svg class="gate-floral-aura" viewBox="0 0 520 340" aria-hidden="true">
+          <g fill="none" stroke="var(--floral-stroke)" stroke-width="1.2" opacity="0.62">
+            <!-- Cành hoa hồng & lá uốn trái -->
+            <path d="M120,255 C62,235 45,155 78,100 C95,70 128,60 155,70" />
+            <path d="M92,195 C52,180 42,140 65,112 C88,125 98,158 92,195 Z" fill="var(--accent-soft)" />
+            <circle cx="88" cy="110" r="22" fill="var(--bg-card)" />
+            <circle cx="88" cy="110" r="13" stroke="var(--floral-accent)" />
+            <circle cx="72" cy="162" r="16" fill="var(--bg-card)" />
+            <circle cx="118" cy="72" r="14" stroke="var(--floral-accent)" />
+            <!-- Cành hoa phong lan & cánh bướm phải -->
+            <path d="M400,255 C458,235 475,155 442,100 C425,70 392,60 365,70" />
+            <path d="M428,195 C468,180 478,140 455,112 C432,125 422,158 428,195 Z" fill="var(--accent-soft)" />
+            <circle cx="432" cy="110" r="22" fill="var(--bg-card)" />
+            <circle cx="432" cy="110" r="13" stroke="var(--floral-accent)" />
+            <circle cx="448" cy="162" r="16" fill="var(--bg-card)" />
+            <circle cx="402" cy="72" r="14" stroke="var(--floral-accent)" />
+            <!-- Cụm hoa đỉnh & đáy -->
+            <circle cx="260" cy="48" r="20" fill="var(--bg-card)" />
+            <circle cx="260" cy="48" r="10" stroke="var(--floral-accent)" />
+            <path d="M210,56 Q260,18 310,56" />
+            <path d="M185,295 Q260,326 335,295" />
+            <circle cx="260" cy="304" r="13" stroke="var(--floral-accent)" />
+          </g>
+        </svg>
+
+        <!-- Màn hình Video Bàn Tay Đánh Đàn (Hỗ trợ MP4 + Tự vẽ Canvas Bàn Tay Piano nếu chưa có MP4) -->
+        <div class="gate-video-box" id="gateCenterTrigger" title="Nhấn để mở Hồ Sơ Tối Mật">
+          <video id="gateVideo" class="gate-video" autoplay loop muted playsinline preload="metadata"></video>
+          <canvas id="pianoHandsCanvas" class="piano-hands-canvas" width="440" height="280"></canvas>
+
+          <div class="gate-video-overlay">
+            <span class="gate-video-kicker">周承陆 · STEINWAY &amp; SONS</span>
+            <h2 id="gateTitle" class="gate-title">ようこそ · Chào Mừng Tới Đêm Thượng Hải</h2>
+            <p class="gate-video-sub">“Đừng thương tôi. Không thì ngay cả cơ hội gặp nhau cũng không thể.”</p>
+            <div class="gate-center-btns">
+              <button type="button" id="btnEnterGate" class="gate-enter-btn">
+                𝄞 Vén Rèm · Mở Hồ Sơ + Nhạc
+              </button>
+              <button type="button" id="btnEnterMute" class="gate-sub-btn">
+                Mở Không Nhạc
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="gate-theme-row">
-        <button type="button" id="btnGateTheme" class="gate-theme-btn">
-          ☾ Bảng màu: Violet Nightfall
+      <!-- 6 Cột Cổng Vòm (01-03 | Chữ Dọc Ở Tâm | 04-06) -->
+      <div class="gate-pillars-row">
+        <!-- Bên trái: 01, 02, 03 -->
+        <button type="button" class="gate-pillar" data-enter-tab="tab-profile" data-enter-sec="sec-hero">
+          <span class="pillar-num">01</span>
+          <span class="pillar-role">Pianist</span>
+          <div class="pillar-arch">
+            <span class="pillar-hanzi">周承陆</span>
+            <span class="pillar-title">Hồ Sơ Lục</span>
+            <span class="pillar-hint">Thái tử gia · 1m86 · Bot</span>
+          </div>
+        </button>
+
+        <button type="button" class="gate-pillar" data-enter-tab="tab-profile" data-enter-sec="sec-piano">
+          <span class="pillar-num">02</span>
+          <span class="pillar-role">Steinway</span>
+          <div class="pillar-arch">
+            <span class="pillar-hanzi">奏鸣曲</span>
+            <span class="pillar-title">Thanh Âm &amp; Đàn</span>
+            <span class="pillar-hint">6 Voice &amp; Phím đàn thật</span>
+          </div>
+        </button>
+
+        <button type="button" class="gate-pillar" data-enter-tab="tab-profile" data-enter-sec="sec-slowburn">
+          <span class="pillar-num">03</span>
+          <span class="pillar-role">Slowburn</span>
+          <div class="pillar-arch">
+            <span class="pillar-hanzi">莫爱我</span>
+            <span class="pillar-title">Luật &amp; Canon</span>
+            <span class="pillar-hint">Turn 30+ · Bvlgari</span>
+          </div>
+        </button>
+
+        <!-- Chữ dọc ở tâm giữa cột 03 và 04 (giống Ảnh 1) -->
+        <div class="gate-vertical-script" aria-hidden="true">
+          <p>Đêm Thượng Hải phủ sương lạnh,</p>
+          <p>khách đến gõ chuông bạc ngoài cửa,</p>
+          <p>chủ nhân vẫn ngồi sau phím đàn đen.</p>
+        </div>
+
+        <!-- Bên phải: 04, 05, 06 -->
+        <button type="button" class="gate-pillar" data-enter-tab="tab-npcs">
+          <span class="pillar-num">04</span>
+          <span class="pillar-role">Vance APAC</span>
+          <div class="pillar-arch">
+            <span class="pillar-hanzi">新星团</span>
+            <span class="pillar-title">NPC &amp; NOVA</span>
+            <span class="pillar-hint">Bạch Tuần · Kỷ Lương</span>
+          </div>
+        </button>
+
+        <button type="button" class="gate-pillar" data-enter-tab="tab-board">
+          <span class="pillar-num">05</span>
+          <span class="pillar-role">Pinboard</span>
+          <div class="pillar-arch">
+            <span class="pillar-hanzi">关系网</span>
+            <span class="pillar-title">Sơ Đồ Dây</span>
+            <span class="pillar-hint">Quyền lực &amp; Tân Thiên Địa</span>
+          </div>
+        </button>
+
+        <button type="button" class="gate-pillar" data-enter-tab="tab-system">
+          <span class="pillar-num">06</span>
+          <span class="pillar-role">Dossier</span>
+          <div class="pillar-arch">
+            <span class="pillar-hanzi">档案表</span>
+            <span class="pillar-title">Mẫu {{user}}</span>
+            <span class="pillar-hint">!ig · !wechat · !tomtat</span>
+          </div>
         </button>
       </div>
+    </div>
 
-      <p class="gate-note">✦ Nhấn mở hồ sơ để vén rèm điện ảnh và kích hoạt âm thanh</p>
+    <!-- Thanh chân trang kiểu tạp chí phân cách bằng dấu / (giống Ảnh 1) -->
+    <div class="gate-bottom-strip">
+      <span class="gate-edition">Shanghai Dossier · 18+</span>
+      <nav class="gate-strip-nav" aria-label="Điều hướng nhanh tại Gate">
+        <button type="button" class="gate-strip-link" data-enter-tab="tab-profile">Hồ Sơ Lục</button>
+        <span class="strip-sep">/</span>
+        <button type="button" class="gate-strip-link" data-enter-tab="tab-npcs">Nhân Vật &amp; NOVA</button>
+        <span class="strip-sep">/</span>
+        <button type="button" class="gate-strip-link" data-enter-tab="tab-board">Sơ Đồ Quan Hệ</button>
+        <span class="strip-sep">/</span>
+        <button type="button" class="gate-strip-link" data-enter-tab="tab-system">Mẫu {{user}}</button>
+        <span class="strip-sep">/</span>
+        <button type="button" id="btnGateTheme" class="gate-strip-link strip-accent">☾ Roxy Noir</button>
+      </nav>
     </div>
   </div>
 
-  <!-- ===== LỚP NỀN ĐIỆN ẢNH TOÀN TRANG (ĐÃ TỐI ƯU KHÔNG LAG) ===== -->
+  <!-- ===== LỚP NỀN & HIỆU ỨNG ĐIỆN ẢNH TOÀN TRANG ===== -->
   <div class="page-bg-wrapper" aria-hidden="true">
     <img id="pageBgImg" class="page-bg-img" alt="" />
     <div class="page-bg-vignette"></div>
   </div>
+  <div id="cursorSpotlight" class="cursor-spotlight" aria-hidden="true"></div>
   <div id="petalLayer" class="petal-layer" aria-hidden="true"></div>
   <div class="film-grain-overlay" aria-hidden="true"></div>
   <div class="cinema-letterbox cinema-letterbox-top" aria-hidden="true"></div>
   <div class="cinema-letterbox cinema-letterbox-bottom" aria-hidden="true"></div>
 
-  <!-- Nút thoát chế độ chụp ảnh điện ảnh -->
+  <!-- Nút thoát chế độ khung hình -->
   <button type="button" id="btnExitCapture" class="exit-capture-btn" title="Thoát chế độ khung ảnh">
     ✕ Thoát khung điện ảnh
   </button>
@@ -84,10 +207,10 @@
       <a id="mainSiteTop" class="back-pill" href="#" target="_blank" rel="noopener noreferrer">
         ⊰⊹ Website chính
       </a>
-      <button type="button" id="btnReopenGate" class="pill-btn" title="Quay lại cổng Gate mở đầu">
-        ⌖ Gate
+      <button type="button" id="btnReopenGate" class="pill-btn" title="Mở lại Gate Piano Intro">
+        ⌖ Gate Intro
       </button>
-      <span class="scene-slate">REEL 01 · SHANGHAI · 24FPS</span>
+      <span class="scene-slate">SHANGHAI · NOIR REEL 01</span>
     </div>
 
     <div class="top-actions">
@@ -97,12 +220,12 @@
         <span id="audioState" class="audio-state">▶</span>
       </button>
 
-      <button type="button" id="btnCinematicFx" class="pill-btn" title="Bật/Tắt hiệu ứng điện ảnh &amp; hoa phong lan">
+      <button type="button" id="btnCinematicFx" class="pill-btn" title="Bật/Tắt hiệu ứng điện ảnh">
         ✦ Điện ảnh: Bật
       </button>
 
-      <button type="button" id="btnTheme" class="pill-btn theme-pill" title="Chuyển đổi 2 bảng màu">
-        ☾ 深紫 · Violet Nightfall
+      <button type="button" id="btnTheme" class="pill-btn theme-pill" title="Đổi giữa Roxy Noir &amp; Rich Look">
+        ☾ Roxy Noir · Đêm Thượng Hải
       </button>
 
       <button type="button" id="btnCaptureMode" class="pill-btn icon-only-mobile" title="Ẩn thanh công cụ để chụp ảnh">
@@ -111,20 +234,23 @@
     </div>
   </header>
 
-  <!-- ===== THANH CHUYỂN TAB CHÍNH ===== -->
+  <!-- ===== THANH CHUYỂN TAB CHÍNH (PHONG CÁCH TẠP CHÍ /) ===== -->
   <nav class="nav-shell" aria-label="Điều hướng hồ sơ">
     <div class="nav-tabs frosted-bar">
       <button type="button" class="tab-btn active" data-tab="tab-profile">
-        𐙚 Hồ Sơ Lục 𐙚
+        01 · Hồ Sơ Lục
       </button>
+      <span class="nav-slash" aria-hidden="true">/</span>
       <button type="button" class="tab-btn" data-tab="tab-npcs">
-        𐙚 Nhân Vật &amp; NOVA 𐙚
+        02 · Nhân Vật &amp; NOVA
       </button>
+      <span class="nav-slash" aria-hidden="true">/</span>
       <button type="button" class="tab-btn" data-tab="tab-board">
-        𐙚 Sơ Đồ Quan Hệ 𐙚
+        03 · Sơ Đồ Quan Hệ
       </button>
+      <span class="nav-slash" aria-hidden="true">/</span>
       <button type="button" class="tab-btn" data-tab="tab-system">
-        𐙚 Mẫu {{user}} &amp; !Lệnh 𐙚
+        04 · Mẫu {{user}} &amp; !Lệnh
       </button>
     </div>
   </nav>
@@ -135,7 +261,7 @@
     <!-- TAB 1: HỒ SƠ CHU THỪA LỤC -->
     <section id="tab-profile" class="tab-panel active">
 
-      <article class="hero-block frosted-block">
+      <article id="sec-hero" class="hero-block frosted-block reveal-block">
         <div class="block-bg-layer" aria-hidden="true"></div>
         <div class="hero-ribbon-row">
           <span class="meta-chip">𐙚 PHÓ CHỦ TỊCH VANCE GLOBAL APAC</span>
@@ -247,7 +373,7 @@
         </div>
       </article>
 
-      <section class="section-block frosted-block">
+      <section id="sec-voices" class="section-block frosted-block reveal-block">
         <div class="block-bg-layer" aria-hidden="true"></div>
         <div class="section-header">
           <span class="section-kicker">𝜗ৎ VOICE SAMPLES · ÂM SẮC TRẦM BIẾNG NHÁC ౨ৎ</span>
@@ -257,7 +383,7 @@
         <div id="voiceGrid" class="voice-grid"></div>
       </section>
 
-      <section class="section-block frosted-block">
+      <section id="sec-piano" class="section-block frosted-block reveal-block">
         <div class="block-bg-layer" aria-hidden="true"></div>
         <div class="section-header">
           <span class="section-kicker">𝜗ৎ STEINWAY &amp; SONS · TÂN THIÊN ĐỊA 600M² ౨ৎ</span>
@@ -284,7 +410,7 @@
         </div>
       </section>
 
-      <section class="section-block frosted-block">
+      <section id="sec-slowburn" class="section-block frosted-block reveal-block">
         <div class="block-bg-layer" aria-hidden="true"></div>
         <div class="section-header">
           <span class="section-kicker">𝜗ৎ CHIỀU SÂU TÂM LÝ &amp; NGUYÊN TẮC CỰC ĐOAN ౨ৎ</span>
@@ -305,7 +431,7 @@
         </div>
       </section>
 
-      <section class="section-block frosted-block">
+      <section id="sec-canon" class="section-block frosted-block reveal-block">
         <div class="block-bg-layer" aria-hidden="true"></div>
         <div class="section-header">
           <span class="section-kicker">𝜗ৎ BIÊN NIÊN SỬ THƯỢNG HẢI (TRƯỚC TURN 1) ౨ৎ</span>
@@ -321,7 +447,7 @@
 
     <!-- TAB 2: HỒ SƠ NPC & NHÓM NHẠC NOVA -->
     <section id="tab-npcs" class="tab-panel">
-      <section class="section-block frosted-block">
+      <section class="section-block frosted-block reveal-block">
         <div class="block-bg-layer" aria-hidden="true"></div>
         <div class="section-header">
           <span class="section-kicker">𝜗ৎ THẾ GIỚI THƯỢNG LƯU &amp; VANCE GLOBAL APAC ౨ৎ</span>
@@ -343,7 +469,7 @@
 
     <!-- TAB 3: SƠ ĐỒ QUAN HỆ SVG PINBOARD -->
     <section id="tab-board" class="tab-panel">
-      <section class="section-block frosted-block">
+      <section class="section-block frosted-block reveal-block">
         <div class="block-bg-layer" aria-hidden="true"></div>
         <div class="section-header">
           <span class="section-kicker">𝜗ৎ RELATIONSHIP PINBOARD · MẠNG LƯỚI THƯỢNG HẢI ౨ৎ</span>
@@ -460,7 +586,7 @@
     <!-- TAB 4: MẪU HỒ SƠ {{USER}} & MÔ PHỎNG LỆNH -->
     <section id="tab-system" class="tab-panel">
 
-      <section class="section-block frosted-block">
+      <section class="section-block frosted-block reveal-block">
         <div class="block-bg-layer" aria-hidden="true"></div>
         <div class="section-header">
           <span class="section-kicker">𝜗ৎ HỆ THỐNG LỆNH TƯƠNG TÁC TRONG CHAT ౨ৎ</span>
@@ -483,7 +609,7 @@
         <div id="simViewport" class="sim-viewport frosted-card"></div>
       </section>
 
-      <section class="section-block frosted-block">
+      <section class="section-block frosted-block reveal-block">
         <div class="block-bg-layer" aria-hidden="true"></div>
         <div class="section-header">
           <span class="section-kicker">𝜗ৎ KHỞI TẠO TURN 1 KHÔNG CỐ ĐỊNH ౨ৎ</span>
@@ -578,6 +704,7 @@
 
   </main>
 
+  <!-- ===== FOOTER TẠP CHÍ CHÂN TRANG ===== -->
   <footer class="site-footer frosted-bar">
     <a id="mainSiteBottom" class="footer-link" href="#" target="_blank" rel="noopener noreferrer">
       ← Quay về Website chính
