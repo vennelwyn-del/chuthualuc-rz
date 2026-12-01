@@ -17,7 +17,7 @@ window.CHAR_CONFIG = {
 
   media: {
     // Video intro giữa Gate (nếu chưa có file mp4, web sẽ tự vẽ Canvas bàn tay đánh đàn)
-    gateVideo: "./assets/Chars/ChuThuaLuc/piano_intro.mp4",
+    gateVideo: "./assets/Chars/ChuThuaLuc/intro.mp4",
     portrait: "./assets/Chars/ChuThuaLuc/01.png",
     pageBg: "./assets/Chars/ChuThuaLuc/bg.jpg",
     bgm: "./assets/Chars/ChuThuaLuc/bgm.mp3",
