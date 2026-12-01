@@ -1,19 +1,241 @@
 /* ==========================================================================
-   FILE 6/13: css/effects.css
-   Hiệu Ứng Điện Ảnh (Letterbox, Film Grain, Cánh Hoa Phong Lan & Chế Độ Khung Hình)
+   FILE 6/13 (CẬP NHẬT): css/effects.css
+   Giao Diện Gate Điện Ảnh + Hiệu Ứng Mượt Không Lag + Chế Độ Khung Hình
    ========================================================================== */
 
-/* Thanh viền điện ảnh trên dưới (Letterbox) */
+/* ==========================================================================
+   1. GIAO DIỆN GATE ĐIỆN ẢNH (CỔNG KHÓA HỒ SƠ TỐI MẬT)
+   ========================================================================== */
+.cinema-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  overflow: hidden;
+  transition: opacity 0.45s ease;
+}
+
+.cinema-gate.is-opening {
+  pointer-events: none !important;
+  opacity: 0;
+}
+
+.cinema-gate.is-hidden {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.gate-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-gradient);
+  background-color: var(--bg-page);
+  opacity: 0.98;
+  z-index: 0;
+}
+
+.gate-curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: var(--bg-page);
+  border-color: var(--border-medium);
+  z-index: 1;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.gate-curtain-left {
+  left: 0;
+  border-right: 1px solid var(--border-subtle);
+  background: linear-gradient(90deg, var(--bg-page) 65%, var(--accent-soft) 100%);
+}
+
+.gate-curtain-right {
+  right: 0;
+  border-left: 1px solid var(--border-subtle);
+  background: linear-gradient(270deg, var(--bg-page) 65%, var(--accent-soft) 100%);
+}
+
+.cinema-gate.is-opening .gate-curtain-left {
+  transform: translateX(-100%);
+}
+
+.cinema-gate.is-opening .gate-curtain-right {
+  transform: translateX(100%);
+}
+
+.gate-card {
+  position: relative;
+  z-index: 3;
+  width: min(560px, 100%);
+  padding: 2.2rem 1.85rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-block);
+  box-shadow: var(--shadow-cinema), var(--shadow-glow);
+  text-align: center;
+  transition: transform 0.45s ease, opacity 0.4s ease;
+}
+
+.gate-card::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: calc(var(--radius-lg) - 8px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.cinema-gate.is-opening .gate-card {
+  transform: scale(0.96);
+  opacity: 0;
+}
+
+.gate-seal {
+  color: var(--text-muted);
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+}
+
+.gate-kicker {
+  margin-top: 0.45rem;
+  font-size: 0.84rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.gate-hanzi {
+  margin-top: 0.45rem;
+  font-family: var(--font-hanzi);
+  font-size: clamp(2.4rem, 6vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--text-bright);
+  line-height: 1.15;
+}
+
+.gate-title {
+  margin-top: 0.35rem;
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
+.gate-quote {
+  margin: 0.85rem auto 0;
+  max-width: 44ch;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.gate-badges {
+  margin-top: 1.05rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.gate-badges span {
+  padding: 0.2rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+}
+
+.gate-actions {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.gate-enter-btn {
+  width: 100%;
+  max-width: 360px;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border: 1px solid var(--border-strong);
+  font-size: 1.04rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow: var(--shadow-glow);
+  transition: var(--transition-ui);
+}
+
+.gate-enter-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-cinema), var(--shadow-glow);
+}
+
+.gate-sub-btn {
+  padding: 0.42rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  transition: var(--transition-ui);
+}
+
+.gate-sub-btn:hover {
+  border-color: var(--border-medium);
+  color: var(--text-bright);
+}
+
+.gate-theme-row {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.gate-theme-btn {
+  padding: 0.34rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--border-medium);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  transition: var(--transition-ui);
+}
+
+.gate-theme-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-bright);
+}
+
+.gate-note {
+  margin-top: 0.85rem;
+  font-size: 0.84rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   2. HIỆU ỨNG ĐIỆN ẢNH NHẸ (TỐI ƯU GPU 60FPS)
+   ========================================================================== */
 .cinema-letterbox {
   position: fixed;
   left: 0;
   width: 100%;
-  height: 10px;
+  height: 8px;
   background: var(--letterbox-bg);
   z-index: 80;
-  pointer-events: none;
+  pointer-events: none !important;
   opacity: 0;
-  transition: opacity 0.35s ease, height 0.35s ease;
+  transition: opacity 0.3s ease, height 0.3s ease;
 }
 
 .cinema-letterbox-top {
@@ -35,36 +257,33 @@ body.capture-mode .cinema-letterbox {
   opacity: 1;
 }
 
-/* Hạt phim điện ảnh tinh tế (Film Grain) */
 .film-grain-overlay {
   position: fixed;
   inset: 0;
   z-index: 75;
-  pointer-events: none;
+  pointer-events: none !important;
   opacity: 0;
-  background-image: radial-gradient(rgba(220, 213, 229, 0.14) 0.6px, transparent 0.6px);
-  background-size: 4px 4px;
-  mix-blend-mode: overlay;
-  transition: opacity 0.4s ease;
+  background-image: radial-gradient(rgba(220, 213, 229, 0.08) 0.5px, transparent 0.5px);
+  background-size: 5px 5px;
+  transition: opacity 0.35s ease;
 }
 
 body.fx-enabled .film-grain-overlay {
-  opacity: 0.22;
+  opacity: 0.28;
 }
 
 html[data-theme="twilight-grimoire"] body.fx-enabled .film-grain-overlay {
   opacity: 0.14;
 }
 
-/* Cánh hoa Phong Lan rơi chậm (Orchid Petals) */
 .petal-layer {
   position: fixed;
   inset: 0;
   z-index: -1;
-  pointer-events: none;
+  pointer-events: none !important;
   overflow: hidden;
   opacity: 0;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.35s ease;
 }
 
 body.fx-enabled .petal-layer {
@@ -74,12 +293,12 @@ body.fx-enabled .petal-layer {
 .orchid-petal {
   position: absolute;
   top: -8%;
-  width: 12px;
-  height: 18px;
+  width: 11px;
+  height: 16px;
   border-radius: 75% 15% 75% 15%;
-  background: radial-gradient(circle at 30% 30%, var(--petal-glow), var(--petal-color));
-  box-shadow: 0 0 10px var(--petal-glow);
+  background: var(--petal-color);
   opacity: 0;
+  will-change: transform, opacity;
   animation-name: orchidFall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -87,23 +306,23 @@ body.fx-enabled .petal-layer {
 
 @keyframes orchidFall {
   0% {
-    transform: translate3d(0, -5vh, 0) rotate(0deg) scale(0.8);
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
     opacity: 0;
   }
   12% {
-    opacity: 0.65;
+    opacity: 0.58;
   }
   85% {
-    opacity: 0.52;
+    opacity: 0.45;
   }
   100% {
-    transform: translate3d(var(--drift-x, 60px), 108vh, 0) rotate(var(--spin-deg, 280deg)) scale(1.02);
+    transform: translate3d(var(--drift-x, 60px), 108vh, 0) rotate(var(--spin-deg, 260deg));
     opacity: 0;
   }
 }
 
 /* ==========================================================================
-   CHẾ ĐỘ CHỤP ẢNH / KHUNG HÌNH ĐIỆN ẢNH (CAPTURE MODE)
+   3. CHẾ ĐỘ CHỤP ẢNH / KHUNG HÌNH ĐIỆN ẢNH (CAPTURE MODE)
    ========================================================================== */
 .exit-capture-btn {
   position: fixed;
@@ -117,8 +336,6 @@ body.fx-enabled .petal-layer {
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
   background: var(--bg-bar);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   color: var(--text-bright);
   font-size: 0.9rem;
   box-shadow: var(--shadow-cinema);
@@ -145,9 +362,12 @@ body.capture-mode .page-container {
   margin-bottom: 2.6rem;
 }
 
-/* ==========================================================================
-   TÔN TRỌNG CHẾ ĐỘ GIẢM CHUYỂN ĐỘNG CỦA HỆ ĐIỀU HÀNH
-   ========================================================================== */
+@media (max-width: 640px) {
+  .gate-card {
+    padding: 1.65rem 1.2rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .orchid-petal,
   .audio-pill.is-playing .vinyl-disc,

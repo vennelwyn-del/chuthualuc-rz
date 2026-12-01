@@ -1,11 +1,11 @@
 /* ==========================================================================
-   FILE 10/13: js/render.js
-   Render động: Hero Media, Voices, Slowburn, Gu thẩm mỹ, Canon, Địa điểm, NPC & !ig/!wechat/!tomtat
+   FILE 10/13 (CẬP NHẬT): js/render.js
+   Render động an toàn (Có khiên chống lỗi nếu thiếu dữ liệu trong config.js)
    ========================================================================== */
 
 (function () {
   function escHtml(str) {
-    return String(str ?? "")
+    return String(str == null ? "" : str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -82,6 +82,11 @@
     const voices = (window.CHAR_CONFIG && window.CHAR_CONFIG.voices) || [];
     if (!grid) return;
 
+    if (!Array.isArray(voices) || voices.length === 0) {
+      grid.innerHTML = `<p style="color:var(--text-muted);text-align:center;">Chưa có dữ liệu Voice trong config.js.</p>`;
+      return;
+    }
+
     grid.innerHTML = voices
       .map(
         (v) => `
@@ -153,29 +158,33 @@
 
     if (tasteContainer && cfg.tasteMatrix) {
       const tm = cfg.tasteMatrix;
+      const aesthetic = Array.isArray(tm.aesthetic) ? tm.aesthetic : [];
+      const tolerated = Array.isArray(tm.tolerated) ? tm.tolerated : [];
+      const dealbreakers = Array.isArray(tm.dealbreakers) ? tm.dealbreakers : [];
+
       tasteContainer.innerHTML = `
         <div class="taste-group">
           <div class="taste-group-title">✦ Gu Ngoại Hình &amp; Tính Cách Chuẩn Của Lục</div>
           <div class="taste-list">
-            ${tm.aesthetic.map((t) => `<div class="taste-pill-item taste-yes">✓ ${escHtml(t)}</div>`).join("")}
+            ${aesthetic.map((t) => `<div class="taste-pill-item taste-yes">✓ ${escHtml(t)}</div>`).join("")}
           </div>
         </div>
 
         <div class="taste-group">
           <div class="taste-group-title">✦ Những Điểm Lục Chịu Dung Túng (Tình Thú)</div>
           <div class="taste-list">
-            ${tm.tolerated.map((t) => `<div class="taste-pill-item taste-tolerate">◈ ${escHtml(t)}</div>`).join("")}
+            ${tolerated.map((t) => `<div class="taste-pill-item taste-tolerate">◈ ${escHtml(t)}</div>`).join("")}
           </div>
         </div>
 
         <div class="taste-group">
           <div class="taste-group-title">✦ Vùng Cấm Kỵ (Chạm Là Lạnh Mặt Đuổi Cổ)</div>
           <div class="taste-list">
-            ${tm.dealbreakers.map((t) => `<div class="taste-pill-item taste-no">✕ ${escHtml(t)}</div>`).join("")}
+            ${dealbreakers.map((t) => `<div class="taste-pill-item taste-no">✕ ${escHtml(t)}</div>`).join("")}
           </div>
         </div>
 
-        <div class="taste-exception">♛ ${escHtml(tm.exception)}</div>
+        <div class="taste-exception">♛ ${escHtml(tm.exception || "")}</div>
       `;
     }
   }
@@ -224,7 +233,7 @@
      ======================================================================== */
   function renderNpcs(filter = "all") {
     const grid = document.getElementById("npcGrid");
-    const npcs = window.NPCS_DATA || [];
+    const npcs = Array.isArray(window.NPCS_DATA) ? window.NPCS_DATA : [];
     if (!grid) return;
 
     const filtered =
@@ -237,7 +246,7 @@
         <div class="npc-top">
           <div class="npc-avatar">
             <img src="${escHtml(npc.avatar)}" alt="${escHtml(npc.name)}"
-                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                 onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" />
             <div class="npc-fallback" style="display:none;">${escHtml(npc.fallback)}</div>
           </div>
           <div class="npc-identity">
@@ -267,7 +276,7 @@
 
   function syncBoardThumbnails() {
     const cfg = window.CHAR_CONFIG || {};
-    const npcs = window.NPCS_DATA || [];
+    const npcs = Array.isArray(window.NPCS_DATA) ? window.NPCS_DATA : [];
     const map = {
       luc: cfg.media && cfg.media.portrait
     };
@@ -281,12 +290,13 @@
       if (!src) return;
       const img = document.createElement("img");
       img.alt = key;
-      img.src = src;
       img.onload = () => {
         const span = box.querySelector("span");
         if (span) span.style.display = "none";
         box.appendChild(img);
       };
+      img.onerror = () => img.remove();
+      img.src = src;
     });
   }
 
@@ -302,6 +312,13 @@
 
     if (mode === "ig") {
       const ig = cfg.igData;
+      if (!ig) {
+        vp.innerHTML = `<p style="color:var(--text-muted);">Chưa có dữ liệu Instagram trong config.js.</p>`;
+        return;
+      }
+      const followingList = Array.isArray(ig.followingList) ? ig.followingList : [];
+      const posts = Array.isArray(ig.posts) ? ig.posts : [];
+
       vp.innerHTML = `
         <div class="ig-shell">
           <div class="ig-header">
@@ -315,9 +332,9 @@
                 <span style="color:var(--text-muted);font-size:0.9rem;">(${escHtml(ig.displayName)})</span>
               </div>
               <div class="ig-stats">
-                <span><strong>${ig.postsCount}</strong> bài viết</span>
+                <span><strong>${ig.postsCount || 0}</strong> bài viết</span>
                 <span><strong>${escHtml(ig.followers)}</strong> người theo dõi</span>
-                <span>Đang theo dõi: <strong>${ig.followingCount}</strong> (0 bạn tình)</span>
+                <span>Đang theo dõi: <strong>${ig.followingCount || 0}</strong> (0 bạn tình)</span>
               </div>
               <p class="ig-bio">${escHtml(ig.bio)}</p>
             </div>
@@ -328,12 +345,12 @@
               ⊹ Danh sách 11 tài khoản được @666_999 Follow (Chờ Follow thứ 12 ở cuối Stage 2):
             </div>
             <div class="ig-following-strip">
-              ${ig.followingList.map((u) => `<span class="ig-following-pill">${escHtml(u)}</span>`).join("")}
+              ${followingList.map((u) => `<span class="ig-following-pill">${escHtml(u)}</span>`).join("")}
             </div>
           </div>
 
           <div class="ig-grid">
-            ${ig.posts
+            ${posts
               .map(
                 (p) => `
               <div class="ig-post-card">
@@ -351,8 +368,14 @@
     }
 
     if (mode === "wechat") {
-      const threads = cfg.wechatThreads || [];
+      const threads = Array.isArray(cfg.wechatThreads) ? cfg.wechatThreads : [];
+      if (threads.length === 0) {
+        vp.innerHTML = `<p style="color:var(--text-muted);">Chưa có dữ liệu WeChat trong config.js.</p>`;
+        return;
+      }
       const current = threads.find((t) => t.id === activeWcThreadId) || threads[0];
+      const msgs = Array.isArray(current.messages) ? current.messages : [];
+
       vp.innerHTML = `
         <div class="wc-shell">
           <div class="wc-sidebar">
@@ -370,7 +393,7 @@
           <div class="wc-main">
             <div class="wc-topbar">💬 ${escHtml(current.name)}</div>
             <div class="wc-messages">
-              ${current.messages
+              ${msgs
                 .map(
                   (m) => `
                 <div class="wc-msg wc-msg-${escHtml(m.from)}">
@@ -399,7 +422,6 @@
       return;
     }
 
-    // Mode: !tomtat (Minh họa Hệ thống HUD 1-or-2 Block <details>)
     vp.innerHTML = `
       <div class="hud-sim-shell">
         <p style="font-size:0.94rem;color:var(--text-secondary);">

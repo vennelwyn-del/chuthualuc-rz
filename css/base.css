@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FILE 3/13: css/base.css
-   Reset, Khung Bố Cục Điện Ảnh, Topbar, Nav Tabs, Frosted Glass & Footer
+   FILE 3/13 (CẬP NHẬT TỐI ƯU): css/base.css
+   Reset, Khung Bố Cục Mượt 60fps (Không Lag Blur), Topbar, Nav Tabs & Footer
    ========================================================================== */
 
 *,
@@ -21,7 +21,11 @@ body {
   line-height: 1.68;
   overflow-x: hidden;
   position: relative;
-  transition: var(--transition-theme);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.gate-locked {
+  overflow: hidden;
 }
 
 a {
@@ -40,6 +44,7 @@ button {
   color: inherit;
   cursor: pointer;
   font: inherit;
+  touch-action: manipulation;
 }
 
 code {
@@ -57,13 +62,13 @@ code {
 }
 
 /* ==========================================================================
-   LỚP NỀN TOÀN TRANG
+   LỚP NỀN TOÀN TRANG (ĐÃ BỎ BLUR TOÀN MÀN HÌNH ĐỂ CHỐNG LAG)
    ========================================================================== */
 .page-bg-wrapper {
   position: fixed;
   inset: 0;
   z-index: -3;
-  pointer-events: none;
+  pointer-events: none !important;
   overflow: hidden;
 }
 
@@ -72,33 +77,33 @@ code {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  filter: blur(10px) saturate(0.75) brightness(0.45);
-  transform: scale(1.06);
-  transition: opacity 0.8s ease;
+  filter: saturate(0.75) brightness(0.38);
+  transition: opacity 0.6s ease;
 }
 
 .page-bg-img.loaded {
-  opacity: 0.32;
+  opacity: 0.26;
 }
 
 html[data-theme="twilight-grimoire"] .page-bg-img.loaded {
-  opacity: 0.16;
-  filter: blur(12px) saturate(0.55) sepia(0.25) brightness(1.05);
+  opacity: 0.14;
+  filter: saturate(0.55) sepia(0.22) brightness(1.02);
 }
 
 .page-bg-vignette {
   position: absolute;
   inset: 0;
   background: var(--bg-vignette);
+  pointer-events: none !important;
 }
 
 /* ==========================================================================
-   HIỆU ỨNG KÍNH MỜ CHUNG (FROSTED SURFACES)
+   BỀ MẶT KÍNH MỜ TỐI ƯU HIỆU NĂNG
    ========================================================================== */
 .frosted-bar {
   background: var(--bg-bar);
-  backdrop-filter: blur(18px) saturate(1.25);
-  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
   transition: var(--transition-theme);
@@ -107,8 +112,6 @@ html[data-theme="twilight-grimoire"] .page-bg-img.loaded {
 .frosted-block {
   position: relative;
   background: var(--bg-block);
-  backdrop-filter: blur(20px) saturate(1.18);
-  -webkit-backdrop-filter: blur(20px) saturate(1.18);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-cinema);
@@ -123,22 +126,23 @@ html[data-theme="twilight-grimoire"] .page-bg-img.loaded {
   inset: 10px;
   border: 1px solid var(--border-subtle);
   border-radius: calc(var(--radius-lg) - 8px);
-  opacity: 0.45;
-  pointer-events: none;
+  opacity: 0.42;
+  pointer-events: none !important;
+  z-index: 0;
 }
 
 .block-bg-layer {
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at top right, var(--accent-soft), transparent 55%);
-  opacity: 0.65;
-  pointer-events: none;
+  opacity: 0.55;
+  pointer-events: none !important;
   z-index: 0;
 }
 
 .frosted-block > *:not(.block-bg-layer) {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .frosted-card {
@@ -174,7 +178,7 @@ html[data-theme="twilight-grimoire"] .page-bg-img.loaded {
 .top-left {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   flex-wrap: wrap;
 }
 
@@ -294,6 +298,8 @@ html[data-theme="twilight-grimoire"] .page-bg-img.loaded {
    THANH CHUYỂN TAB CHÍNH (NAV TABS)
    ========================================================================== */
 .nav-shell {
+  position: relative;
+  z-index: 45;
   width: min(1240px, calc(100% - 28px));
   margin: 0.95rem auto 0;
   display: flex;
@@ -336,6 +342,8 @@ html[data-theme="twilight-grimoire"] .page-bg-img.loaded {
    KHUNG NỘI DUNG CHÍNH & TAB PANEL
    ========================================================================== */
 .page-container {
+  position: relative;
+  z-index: 15;
   width: min(1240px, calc(100% - 28px));
   margin: 1.25rem auto 2.5rem;
 }
@@ -344,7 +352,7 @@ html[data-theme="twilight-grimoire"] .page-bg-img.loaded {
   display: none;
   flex-direction: column;
   gap: 1.65rem;
-  animation: fadePanelIn 0.42s ease forwards;
+  animation: fadePanelIn 0.3s ease forwards;
 }
 
 .tab-panel.active {
@@ -354,7 +362,7 @@ html[data-theme="twilight-grimoire"] .page-bg-img.loaded {
 @keyframes fadePanelIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -406,6 +414,8 @@ html[data-theme="twilight-grimoire"] .page-bg-img.loaded {
    FOOTER & TOAST NOTIFICATION
    ========================================================================== */
 .site-footer {
+  position: relative;
+  z-index: 15;
   width: min(1240px, calc(100% - 28px));
   margin: 0 auto 2rem;
   padding: 1.05rem 1.5rem;
@@ -445,7 +455,7 @@ html[data-theme="twilight-grimoire"] .page-bg-img.loaded {
   left: 50%;
   bottom: 28px;
   transform: translate(-50%, 16px);
-  z-index: 120;
+  z-index: 220;
   padding: 0.65rem 1.3rem;
   border-radius: var(--radius-pill);
   background: var(--accent);
@@ -455,7 +465,7 @@ html[data-theme="twilight-grimoire"] .page-bg-img.loaded {
   font-size: 0.96rem;
   font-weight: 600;
   opacity: 0;
-  pointer-events: none;
+  pointer-events: none !important;
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 

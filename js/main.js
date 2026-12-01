@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FILE 13/13: js/main.js
-   Điểm Khởi Chạy Tổng Thể: Toast, Chuyển Tab, Hiệu Ứng Điện Ảnh & Cánh Hoa Phong Lan
+   FILE 13/13 (CẬP NHẬT): js/main.js
+   Điều Khiển Gate Điện Ảnh, Chống Crash Từng Module, Chuyển Tab & Cánh Hoa
    ========================================================================== */
 
 (function () {
@@ -17,8 +17,16 @@
     }, 2800);
   };
 
+  function safeRun(label, fn) {
+    try {
+      fn();
+    } catch (err) {
+      console.error(`[ChuThuaLuc] Lỗi tại module ${label}:`, err);
+    }
+  }
+
   /* ========================================================================
-     1. HỆ THỐNG CHUYỂN TAB CHÍNH
+     1. HỆ THỐNG CHUYỂN TAB CHÍNH (CHẠY ĐỘC LẬP ĐẦU TIÊN)
      ======================================================================== */
   function initTabs() {
     const buttons = document.querySelectorAll(".tab-btn");
@@ -40,7 +48,7 @@
 
         if (targetId === "tab-board" && window.LucBoard) {
           requestAnimationFrame(() => {
-            setTimeout(() => window.LucBoard.draw(), 40);
+            setTimeout(() => window.LucBoard.draw(), 50);
           });
         }
       });
@@ -48,32 +56,102 @@
   }
 
   /* ========================================================================
-     2. HIỆU ỨNG ĐIỆN ẢNH & CÁNH HOA PHONG LAN RƠI
+     2. GIAO DIỆN GATE ĐIỆN ẢNH (MỞ / QUAY LẠI CỔNG & ĐỔI THEME TRÊN GATE)
+     ======================================================================== */
+  function syncGateThemeLabel() {
+    const btnGateTheme = document.getElementById("btnGateTheme");
+    if (!btnGateTheme) return;
+    const current = document.documentElement.getAttribute("data-theme");
+    btnGateTheme.textContent =
+      current === "twilight-grimoire"
+        ? "✦ Bảng màu: Twilight Grimoire"
+        : "☾ Bảng màu: Violet Nightfall";
+  }
+
+  function initCinemaGate() {
+    const gate = document.getElementById("cinemaGate");
+    const btnEnter = document.getElementById("btnEnterGate");
+    const btnEnterMute = document.getElementById("btnEnterMute");
+    const btnGateTheme = document.getElementById("btnGateTheme");
+    const btnReopen = document.getElementById("btnReopenGate");
+
+    if (!gate) {
+      document.body.classList.remove("gate-locked");
+      return;
+    }
+
+    syncGateThemeLabel();
+
+    const openGate = (withMusic) => {
+      document.body.classList.remove("gate-locked");
+      gate.classList.add("is-opening");
+
+      if (withMusic) {
+        const btnAudio = document.getElementById("btnAudio");
+        if (btnAudio && !btnAudio.classList.contains("is-playing")) {
+          btnAudio.click();
+        }
+      }
+
+      setTimeout(() => {
+        gate.classList.add("is-hidden");
+        gate.setAttribute("aria-hidden", "true");
+        if (window.LucBoard && typeof window.LucBoard.draw === "function") {
+          window.LucBoard.draw();
+        }
+      }, 560);
+    };
+
+    if (btnEnter) {
+      btnEnter.addEventListener("click", () => openGate(true));
+    }
+
+    if (btnEnterMute) {
+      btnEnterMute.addEventListener("click", () => openGate(false));
+    }
+
+    if (btnGateTheme) {
+      btnGateTheme.addEventListener("click", () => {
+        const btnTheme = document.getElementById("btnTheme");
+        if (btnTheme) btnTheme.click();
+        syncGateThemeLabel();
+      });
+    }
+
+    if (btnReopen) {
+      btnReopen.addEventListener("click", () => {
+        syncGateThemeLabel();
+        gate.removeAttribute("aria-hidden");
+        gate.classList.remove("is-hidden", "is-opening");
+        document.body.classList.add("gate-locked");
+      });
+    }
+  }
+
+  /* ========================================================================
+     3. HIỆU ỨNG ĐIỆN ẢNH NHẸ & CÁNH HOA PHONG LAN (7 CÁNH MƯỢT 60FPS)
      ======================================================================== */
   function spawnOrchidPetals() {
     const layer = document.getElementById("petalLayer");
     if (!layer) return;
     layer.innerHTML = "";
 
-    const count = 14;
+    const count = 7;
     for (let i = 0; i < count; i += 1) {
       const petal = document.createElement("span");
       petal.className = "orchid-petal";
 
-      const left = (Math.random() * 100).toFixed(2);
-      const duration = (12 + Math.random() * 9).toFixed(2);
-      const delay = (-Math.random() * 18).toFixed(2);
-      const drift = `${Math.round(-70 + Math.random() * 140)}px`;
-      const spin = `${Math.round(180 + Math.random() * 240)}deg`;
-      const sizeScale = (0.72 + Math.random() * 0.55).toFixed(2);
+      const left = (10 + i * 13 + Math.random() * 6).toFixed(2);
+      const duration = (13 + Math.random() * 8).toFixed(2);
+      const delay = (-Math.random() * 16).toFixed(2);
+      const drift = `${Math.round(-60 + Math.random() * 120)}px`;
+      const spin = `${Math.round(180 + Math.random() * 200)}deg`;
 
       petal.style.left = `${left}%`;
       petal.style.animationDuration = `${duration}s`;
       petal.style.animationDelay = `${delay}s`;
       petal.style.setProperty("--drift-x", drift);
       petal.style.setProperty("--spin-deg", spin);
-      petal.style.width = `${Math.round(11 * sizeScale)}px`;
-      petal.style.height = `${Math.round(17 * sizeScale)}px`;
 
       layer.appendChild(petal);
     }
@@ -90,20 +168,21 @@
       window.showToast(
         enabled
           ? "Đã bật hiệu ứng Điện ảnh & Cánh hoa Phong lan"
-          : "Đã tắt hiệu ứng nền để đọc văn bản tối giản"
+          : "Đã tắt hiệu ứng nền để đọc tối giản"
       );
     });
   }
 
   /* ========================================================================
-     3. KHỞI TẠO TOÀN BỘ ỨNG DỤNG
+     4. KHỞI TẠO AN TOÀN TỪNG MODULE
      ======================================================================== */
   document.addEventListener("DOMContentLoaded", () => {
-    if (window.LucThemeAudio) window.LucThemeAudio.init();
-    if (window.LucRender) window.LucRender.init();
-    if (window.LucBoard) window.LucBoard.init();
-    if (window.LucProfileBuilder) window.LucProfileBuilder.init();
-    initTabs();
-    initCinematicFx();
+    safeRun("Tabs", initTabs);
+    safeRun("ThemeAudio", () => window.LucThemeAudio && window.LucThemeAudio.init());
+    safeRun("CinemaGate", initCinemaGate);
+    safeRun("CinematicFx", initCinematicFx);
+    safeRun("Render", () => window.LucRender && window.LucRender.init());
+    safeRun("Board", () => window.LucBoard && window.LucBoard.init());
+    safeRun("ProfileBuilder", () => window.LucProfileBuilder && window.LucProfileBuilder.init());
   });
 })();
