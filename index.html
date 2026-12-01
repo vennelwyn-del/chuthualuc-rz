@@ -609,99 +609,42 @@
         <div id="simViewport" class="sim-viewport frosted-card"></div>
       </section>
 
-      <section class="section-block frosted-block reveal-block">
+      <section id="sec-copy-form" class="section-block frosted-block reveal-block">
         <div class="block-bg-layer" aria-hidden="true"></div>
         <div class="section-header">
           <span class="section-kicker">𝜗ৎ KHỞI TẠO TURN 1 KHÔNG CỐ ĐỊNH ౨ৎ</span>
-          <h2 class="section-title">₊˚⊹ ᰔ Trình Tạo &amp; Copy Hồ Sơ Định Danh {{user}}</h2>
-          <p class="section-sub">────୨ৎ──── Điền nhanh bên trái để tự chèn vào mẫu chuẩn, hoặc Copy trực tiếp mẫu bên phải ────୨ৎ────</p>
+          <h2 class="section-title">₊˚⊹ ᰔ Mẫu Hồ Sơ Định Danh {{user}}</h2>
+          <p class="section-sub">────୨ৎ──── Chỉ cần bấm Copy, điền vào chỗ trống [...] rồi dán vào khung chat ────୨ৎ────</p>
         </div>
 
-        <div class="builder-grid">
-          <form id="profileForm" class="frosted-card builder-form">
-            <div class="form-header-row">
-              <h3>⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Điền Nhanh Hồ Sơ 𐙚</h3>
-              <button type="button" id="btnResetForm" class="mini-pill-btn">↺ Đặt lại</button>
-            </div>
-
-            <div class="form-field">
-              <label for="fName">Họ và tên nhân vật</label>
-              <input id="fName" type="text" placeholder="VD: Thẩm Yến / Cố Hoài..." />
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-field">
-                <label for="fAge">Tuổi</label>
-                <input id="fAge" type="text" placeholder="VD: 24 tuổi" />
-              </div>
-              <div class="form-field">
-                <label for="fGender">Giới tính / Vị trí</label>
-                <select id="fGender">
-                  <option value="Nam (Top khi đi cùng Lục)">Nam (Top khi đi cùng Lục)</option>
-                  <option value="Nữ">Nữ</option>
-                  <option value="Khác (Top)">Khác (Top)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-field">
-              <label for="fStatus">Thân phận, Gốc gác Gia thế &amp; Quan hệ khởi điểm</label>
-              <textarea id="fStatus" rows="2" placeholder="VD: Thái tử gia nhà họ Thẩm (gốc gác ngang hoặc to hơn Chu gia) / Bạn tình mới tại Bvlgari / Nhạc công giao hưởng..."></textarea>
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-field">
-                <label for="fBody">Chiều cao &amp; Vóc dáng</label>
-                <input id="fBody" type="text" placeholder="VD: 1m88 săn chắc, ngón tay thon dài đeo nhẫn bạc" />
-              </div>
-              <div class="form-field">
-                <label for="fScent">Mùi hương đặc trưng</label>
-                <input id="fScent" type="text" placeholder="VD: Champagne lạnh, gỗ trầm, bạc hà" />
-              </div>
-            </div>
-
-            <div class="form-field">
-              <label for="fFace">Đường nét gương mặt &amp; Khí chất</label>
-              <input id="fFace" type="text" placeholder="VD: Tóc đen vuốt ngược rủ vài lọn lơi, sống mũi cao, mắt sâu sắc lạnh, da trắng lạnh" />
-            </div>
-
-            <div class="form-field">
-              <label for="fPersonality">Tính cách &amp; Khẩu vị tương tác với Lục</label>
-              <textarea id="fPersonality" rows="2" placeholder="VD: Lịch thiệp quý tộc nhưng miệng tiện sắc sảo, có máu S thích cưỡng ép giả vờ kết hợp dỗ dành"></textarea>
-            </div>
-
-            <div class="form-field">
-              <label for="fValue">Tài năng / Giá trị lợi ích đem lại cho Lục</label>
-              <input id="fValue" type="text" placeholder="VD: Nắm quyền phân phối rạp châu Âu / Khéo léo chiều lòng trên giường" />
-            </div>
-
-            <div class="form-field">
-              <label for="fSecret">Bí mật cá nhân (Lục chưa biết ở Turn 1)</label>
-              <input id="fSecret" type="text" placeholder="VD: Người đứng sau thu mua cổ phần Tinh Nguyệt..." />
-            </div>
-
-            <div class="form-field">
-              <label for="fOpening">Bối cảnh Mở màn Turn 1 mong muốn</label>
-              <textarea id="fOpening" rows="2" placeholder="VD: Đêm 15/02 tại phòng Suite khách sạn Bvlgari / Buổi dạ tiệc Champagne... (Hoặc ghi: Tự động khớp theo hồ sơ)"></textarea>
-            </div>
-          </form>
-
-          <div class="frosted-card template-preview-card">
-            <div class="template-top-bar">
-              <span class="template-badge">𝜗ৎ BẢN SAO CHÉP CHUẨN HỆ THỐNG ౨ৎ</span>
+        <div class="copy-only-wrap frosted-card">
+          <div class="template-top-bar">
+            <span class="template-badge">𝜗ৎ BẢN MẪU CHUẨN HỆ THỐNG · DỄ ĐỌC ౨ৎ</span>
+            <div class="template-btn-group">
+              <button type="button" id="btnToggleRaw" class="mini-pill-btn">
+                👁 Xem dạng văn bản thô
+              </button>
               <button type="button" id="btnCopy" class="pill-btn copy-pill">
                 📋 Copy mẫu hồ sơ
               </button>
             </div>
-            <p class="template-hint">
-              Dán nguyên khung bên dưới vào khung chat để AI dựng Cảnh mở màn (Turn 1) theo đúng hồ sơ của bạn:
-            </p>
-            <pre id="templateBox" class="template-box"></pre>
+          </div>
+
+          <!-- Giao diện Form tách thẻ thoáng mắt (Mặc định) -->
+          <div id="formReadableView" class="form-readable-view"></div>
+
+          <!-- Giao diện văn bản thô (Ẩn mặc định, bấm nút Xem dạng thô để mở) -->
+          <pre id="templateBox" class="template-box" style="display:none;"></pre>
+
+          <div class="template-bottom-bar">
+            <span class="template-hint">✦ Có thể điền trực tiếp sau khi dán hoặc ghi <code>[Tự động]</code></span>
+            <button type="button" id="btnCopyBottom" class="pill-btn copy-pill">
+              📋 Copy mẫu hồ sơ
+            </button>
           </div>
         </div>
       </section>
-    </section>
-
+      
   </main>
 
   <!-- ===== FOOTER TẠP CHÍ CHÂN TRANG ===== -->
