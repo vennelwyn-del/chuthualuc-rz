@@ -24,80 +24,52 @@
 <body class="fx-enabled gate-locked">
 
   <!-- =========================================================
-       GIAO DIỆN GATE ĐIỆN ẢNH (LẤY CẢM HỨNG TRỰC TIẾP TỪ ẢNH 1)
+       GIAO DIỆN GATE ĐIỆN ẢNH (VIDEO FULL MÀN HÌNH · PHẲNG TỐI GIẢN)
        ========================================================= -->
   <div id="cinemaGate" class="cinema-gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-    <div class="gate-backdrop" aria-hidden="true"></div>
-    <div class="gate-mist gate-mist-one" aria-hidden="true"></div>
-    <div class="gate-mist gate-mist-two" aria-hidden="true"></div>
+    <!-- Video Intro Full Màn Hình + Lớp phủ mỏng -->
+    <div class="gate-media-bg" aria-hidden="true">
+      <video
+        id="gateVideo"
+        class="gate-video"
+        autoplay
+        loop
+        muted
+        playsinline
+        disablePictureInPicture
+        controlsList="nodownload nofullscreen noremoteplayback"
+        preload="metadata"
+      ></video>
+      <canvas id="pianoHandsCanvas" class="piano-hands-canvas" width="640" height="360"></canvas>
+      <div class="gate-scrim"></div>
+    </div>
+
     <div class="gate-curtain gate-curtain-left" aria-hidden="true"></div>
     <div class="gate-curtain gate-curtain-right" aria-hidden="true"></div>
 
-    <!-- 3 dải ruy-băng kim loại rủ góc trên bên phải (giống Ảnh 1) -->
-    <div class="gate-ribbons" aria-hidden="true">
-      <span class="ribbon-bar ribbon-1"></span>
-      <span class="ribbon-bar ribbon-2"></span>
-      <span class="ribbon-bar ribbon-3"></span>
-    </div>
-
     <div class="gate-stage-shell">
-      <!-- Câu đề từ góc trên bên trái (giống Ảnh 1) -->
+      <!-- Câu đề từ góc trên bên trái -->
       <div class="gate-top-epigraph">
         <span>「 Thượng Hải đêm nay có một lời đồn... đừng thương tôi. 」</span>
       </div>
 
-      <!-- Khung Video / Bàn Tay Đánh Đàn Giữa Vòng Hoa Phong Lan & Hoa Hồng -->
-      <div class="gate-center-stage">
-        <!-- Vòng hoa nghệ thuật SVG bao quanh khung trung tâm -->
-        <svg class="gate-floral-aura" viewBox="0 0 520 340" aria-hidden="true">
-          <g fill="none" stroke="var(--floral-stroke)" stroke-width="1.2" opacity="0.62">
-            <!-- Cành hoa hồng & lá uốn trái -->
-            <path d="M120,255 C62,235 45,155 78,100 C95,70 128,60 155,70" />
-            <path d="M92,195 C52,180 42,140 65,112 C88,125 98,158 92,195 Z" fill="var(--accent-soft)" />
-            <circle cx="88" cy="110" r="22" fill="var(--bg-card)" />
-            <circle cx="88" cy="110" r="13" stroke="var(--floral-accent)" />
-            <circle cx="72" cy="162" r="16" fill="var(--bg-card)" />
-            <circle cx="118" cy="72" r="14" stroke="var(--floral-accent)" />
-            <!-- Cành hoa phong lan & cánh bướm phải -->
-            <path d="M400,255 C458,235 475,155 442,100 C425,70 392,60 365,70" />
-            <path d="M428,195 C468,180 478,140 455,112 C432,125 422,158 428,195 Z" fill="var(--accent-soft)" />
-            <circle cx="432" cy="110" r="22" fill="var(--bg-card)" />
-            <circle cx="432" cy="110" r="13" stroke="var(--floral-accent)" />
-            <circle cx="448" cy="162" r="16" fill="var(--bg-card)" />
-            <circle cx="402" cy="72" r="14" stroke="var(--floral-accent)" />
-            <!-- Cụm hoa đỉnh & đáy -->
-            <circle cx="260" cy="48" r="20" fill="var(--bg-card)" />
-            <circle cx="260" cy="48" r="10" stroke="var(--floral-accent)" />
-            <path d="M210,56 Q260,18 310,56" />
-            <path d="M185,295 Q260,326 335,295" />
-            <circle cx="260" cy="304" r="13" stroke="var(--floral-accent)" />
-          </g>
-        </svg>
-
-        <!-- Màn hình Video Bàn Tay Đánh Đàn (Hỗ trợ MP4 + Tự vẽ Canvas Bàn Tay Piano nếu chưa có MP4) -->
-        <div class="gate-video-box" id="gateCenterTrigger" title="Nhấn để mở Hồ Sơ Tối Mật">
-          <video id="gateVideo" class="gate-video" autoplay loop muted playsinline preload="metadata"></video>
-          <canvas id="pianoHandsCanvas" class="piano-hands-canvas" width="440" height="280"></canvas>
-
-          <div class="gate-video-overlay">
-            <span class="gate-video-kicker">周承陆 · STEINWAY &amp; SONS</span>
-            <h2 id="gateTitle" class="gate-title">ようこそ · Chào Mừng Tới Đêm Thượng Hải</h2>
-            <p class="gate-video-sub">“Đừng thương tôi. Không thì ngay cả cơ hội gặp nhau cũng không thể.”</p>
-            <div class="gate-center-btns">
-              <button type="button" id="btnEnterGate" class="gate-enter-btn">
-                𝄞 Vén Rèm · Mở Hồ Sơ + Nhạc
-              </button>
-              <button type="button" id="btnEnterMute" class="gate-sub-btn">
-                Mở Không Nhạc
-              </button>
-            </div>
-          </div>
+      <!-- Tiêu đề & Nút mở nằm thẳng trên nền video (không khung hộp) -->
+      <div class="gate-hero-overlay">
+        <span class="gate-video-kicker">周承陆 · STEINWAY &amp; SONS · SHANGHAI</span>
+        <h2 id="gateTitle" class="gate-title">ようこそ · Chào Mừng Tới Đêm Thượng Hải</h2>
+        <p class="gate-video-sub">“Đừng thương tôi. Không thì ngay cả cơ hội gặp nhau cũng không thể.”</p>
+        <div class="gate-center-btns">
+          <button type="button" id="btnEnterGate" class="gate-enter-btn">
+            𝄞 Vén Rèm · Mở Hồ Sơ + Nhạc
+          </button>
+          <button type="button" id="btnEnterMute" class="gate-sub-btn">
+            Mở Không Nhạc
+          </button>
         </div>
       </div>
 
-      <!-- 6 Cột Cổng Vòm (01-03 | Chữ Dọc Ở Tâm | 04-06) -->
+      <!-- Hàng dưới: 6 Cột Cổng Vòm Phẳng (01-03 | Chữ Dọc | 04-06) -->
       <div class="gate-pillars-row">
-        <!-- Bên trái: 01, 02, 03 -->
         <button type="button" class="gate-pillar" data-enter-tab="tab-profile" data-enter-sec="sec-hero">
           <span class="pillar-num">01</span>
           <span class="pillar-role">Pianist</span>
@@ -128,7 +100,12 @@
           </div>
         </button>
 
-        <!-- Bên phải: 04, 05, 06 -->
+        <div class="gate-vertical-script" aria-hidden="true">
+          <p>Đêm Thượng Hải phủ sương lạnh,</p>
+          <p>khách gõ chuông bạc ngoài cửa,</p>
+          <p>chủ nhân ngồi sau phím đàn đen.</p>
+        </div>
+
         <button type="button" class="gate-pillar" data-enter-tab="tab-npcs">
           <span class="pillar-num">04</span>
           <span class="pillar-role">Vance APAC</span>
@@ -161,7 +138,7 @@
       </div>
     </div>
 
-    <!-- Thanh chân trang kiểu tạp chí phân cách bằng dấu / (giống Ảnh 1) -->
+    <!-- Thanh chân trang kiểu tạp chí phân cách bằng dấu / -->
     <div class="gate-bottom-strip">
       <span class="gate-edition">Shanghai Dossier · 18+</span>
       <nav class="gate-strip-nav" aria-label="Điều hướng nhanh tại Gate">
@@ -177,7 +154,7 @@
       </nav>
     </div>
   </div>
-
+  
   <!-- ===== LỚP NỀN & HIỆU ỨNG ĐIỆN ẢNH TOÀN TRANG ===== -->
   <div class="page-bg-wrapper" aria-hidden="true">
     <img id="pageBgImg" class="page-bg-img" alt="" />

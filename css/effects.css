@@ -1,11 +1,10 @@
 /* ==========================================================================
-   FILE 6/13 (BẢN MỚI): css/effects.css
-   Gate Điện Ảnh Kiểu Ảnh 1 (Video Giữa Vòng Hoa, 6 Cột Vòm, 3 Ruy-băng, Thanh /)
-   + Spotlight Con Trỏ, Scroll Reveal & Cánh Hoa Phong Lan 60fps
+   FILE 6/13 (BẢN TỐI GIẢN PHẲNG): css/effects.css
+   Video Full Màn Hình + Lớp Màng Mỏng + 6 Cột Vòm Phẳng 2D + Hàng Dưới Gọn
    ========================================================================== */
 
 /* ==========================================================================
-   1. GIAO DIỆN GATE ĐIỆN ẢNH (ẢNH 1)
+   1. GATE VIDEO FULL MÀN HÌNH & LỚP MÀNG MỎNG
    ========================================================================== */
 .cinema-gate {
   position: fixed;
@@ -31,156 +30,12 @@
   pointer-events: none !important;
 }
 
-.gate-backdrop {
+.gate-media-bg {
   position: fixed;
   inset: 0;
-  background: var(--bg-gradient);
   z-index: 0;
-  pointer-events: none !important;
-}
-
-/* Sương khói tuyết tùng trôi chậm ở nền Gate */
-.gate-mist {
-  position: fixed;
-  inset: -10%;
-  z-index: 1;
-  pointer-events: none !important;
-  background: radial-gradient(circle at 22% 78%, var(--smoke-color) 0%, transparent 45%),
-              radial-gradient(circle at 80% 35%, var(--smoke-color) 0%, transparent 48%);
-  animation: mistDrift 18s ease-in-out infinite alternate;
-}
-
-.gate-mist-two {
-  animation-duration: 24s;
-  animation-direction: alternate-reverse;
-  opacity: 0.75;
-}
-
-@keyframes mistDrift {
-  0% {
-    transform: translate3d(-2%, 1%, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(2.5%, -2%, 0) scale(1.06);
-  }
-}
-
-/* Rèm mở 2 bên */
-.gate-curtain {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  z-index: 2;
-  pointer-events: none !important;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.gate-curtain-left {
-  left: 0;
-  background: linear-gradient(90deg, var(--bg-page) 60%, transparent 100%);
-}
-
-.gate-curtain-right {
-  right: 0;
-  background: linear-gradient(270deg, var(--bg-page) 60%, transparent 100%);
-}
-
-.cinema-gate.is-opening .gate-curtain-left {
-  transform: translateX(-100%);
-}
-
-.cinema-gate.is-opening .gate-curtain-right {
-  transform: translateX(100%);
-}
-
-/* 3 dải ruy-băng kim loại góc trên bên phải (giống Ảnh 1) */
-.gate-ribbons {
-  position: fixed;
-  top: 0;
-  right: 4.5%;
-  z-index: 4;
-  display: flex;
-  gap: 14px;
-  pointer-events: none !important;
-}
-
-.ribbon-bar {
-  display: block;
-  width: 11px;
-  border-radius: 0 0 999px 999px;
-  border: 1px solid var(--border-subtle);
-  background: linear-gradient(180deg, var(--decor-silver) 0%, var(--accent-soft) 72%, transparent 100%);
-  opacity: 0.65;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
-}
-
-.ribbon-1 {
-  height: 150px;
-}
-
-.ribbon-2 {
-  height: 195px;
-  opacity: 0.82;
-}
-
-.ribbon-3 {
-  height: 235px;
-  background: linear-gradient(180deg, var(--accent) 0%, var(--bg-card) 80%, transparent 100%);
-}
-
-/* Khung sân khấu Gate ở giữa */
-.gate-stage-shell {
-  position: relative;
-  z-index: 5;
-  width: min(1160px, calc(100% - 28px));
-  margin: auto;
-  padding: 1.4rem 0 1.2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.gate-top-epigraph {
-  align-self: flex-start;
-  font-size: 0.96rem;
-  letter-spacing: 0.14em;
-  color: var(--text-secondary);
-  opacity: 0.86;
-  padding-left: 0.35rem;
-}
-
-/* Khung Video + Vòng Hoa Phong Lan & Hoa Hồng ở trung tâm */
-.gate-center-stage {
-  position: relative;
-  width: min(520px, 100%);
-  min-height: 295px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem 1.8rem;
-}
-
-.gate-floral-aura {
-  position: absolute;
-  inset: -16px -34px;
-  width: calc(100% + 68px);
-  height: calc(100% + 32px);
-  z-index: 1;
-  pointer-events: none !important;
-}
-
-.gate-video-box {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 10px;
   overflow: hidden;
-  border: 1px solid var(--border-medium);
-  background: #0B0B0E;
-  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.88), var(--shadow-glow);
+  pointer-events: none !important;
 }
 
 .gate-video {
@@ -191,7 +46,6 @@
   object-fit: cover;
   display: none;
   z-index: 1;
-  filter: contrast(1.06) brightness(0.76);
 }
 
 .gate-video.visible {
@@ -203,91 +57,170 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
   display: block;
   z-index: 1;
 }
 
-.gate-video-overlay {
-  position: relative;
+/* Lớp phủ mỏng giúp nổi rõ toàn bộ chữ và hàng cột vòm trên nền video */
+.gate-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 11, 14, 0.58) 0%,
+    rgba(11, 11, 14, 0.36) 44%,
+    rgba(11, 11, 14, 0.74) 100%
+  );
+  pointer-events: none !important;
+}
+
+html[data-theme="rich-look"] .gate-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 13, 13, 0.56) 0%,
+    rgba(13, 13, 13, 0.34) 44%,
+    rgba(13, 13, 13, 0.76) 100%
+  );
+}
+
+/* Rèm mở 2 bên */
+.gate-curtain {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 50%;
   z-index: 3;
-  height: 100%;
-  padding: 1.15rem 1.25rem;
+  pointer-events: none !important;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gate-curtain-left {
+  left: 0;
+  background: linear-gradient(90deg, rgba(11, 11, 14, 0.45) 0%, transparent 100%);
+}
+
+.gate-curtain-right {
+  right: 0;
+  background: linear-gradient(270deg, rgba(11, 11, 14, 0.45) 0%, transparent 100%);
+}
+
+.cinema-gate.is-opening .gate-curtain-left {
+  transform: translateX(-100%);
+}
+
+.cinema-gate.is-opening .gate-curtain-right {
+  transform: translateX(100%);
+}
+
+/* Khung bố cục chính nằm gọn trong 1 màn hình */
+.gate-stage-shell {
+  position: relative;
+  z-index: 5;
+  flex: 1 1 auto;
+  width: min(1140px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 1.1rem 0 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.gate-top-epigraph {
+  align-self: flex-start;
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+}
+
+/* Khối tiêu đề & nút mở nằm phẳng trực tiếp trên nền video */
+.gate-hero-overlay {
+  text-align: center;
+  max-width: 660px;
+  padding: 0.4rem 1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: radial-gradient(circle at center, rgba(11, 11, 14, 0.42) 0%, rgba(11, 11, 14, 0.72) 100%);
+  gap: 0.45rem;
 }
 
 .gate-video-kicker {
-  font-size: 0.76rem;
-  letter-spacing: 0.22em;
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
   color: var(--text-accent);
   text-transform: uppercase;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
 }
 
 .gate-title {
-  margin-top: 0.3rem;
-  font-size: clamp(1.22rem, 2.5vw, 1.56rem);
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
   font-weight: 600;
   color: var(--text-bright);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.92);
 }
 
 .gate-video-sub {
-  margin-top: 0.35rem;
-  max-width: 38ch;
-  font-size: 0.92rem;
+  font-size: 1.02rem;
   font-style: italic;
-  color: var(--text-secondary);
+  color: var(--text-primary);
+  opacity: 0.92;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.92);
 }
 
 .gate-center-btns {
-  margin-top: 0.85rem;
+  margin-top: 0.65rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.65rem;
 }
 
 .gate-enter-btn {
-  padding: 0.46rem 1.15rem;
+  padding: 0.5rem 1.35rem;
   border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--text-on-accent);
   border: 1px solid var(--border-strong);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  box-shadow: var(--shadow-glow);
-  transition: var(--transition-ui);
+  letter-spacing: 0.03em;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .gate-enter-btn:hover {
-  transform: translateY(-2px);
+  opacity: 0.92;
+  transform: translateY(-1px);
 }
 
 .gate-sub-btn {
-  padding: 0.46rem 0.95rem;
+  padding: 0.5rem 1.1rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-medium);
-  background: rgba(11, 11, 14, 0.72);
+  background: rgba(11, 11, 14, 0.52);
   color: var(--text-bright);
-  font-size: 0.88rem;
-  transition: var(--transition-ui);
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .gate-sub-btn:hover {
   border-color: var(--accent-alt);
-  color: var(--text-accent);
+  background: rgba(11, 11, 14, 0.78);
 }
 
-/* 6 CỘT CỔNG VÒM (01-03 | CHỮ DỌC | 04-06) */
+/* ==========================================================================
+   2. HÀNG DƯỚI: 6 CỘT VÒM PHẲNG 2D + CHỮ DỌC Ở TÂM + THANH /
+   ========================================================================== */
 .gate-pillars-row {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(74px, auto) repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
   align-items: end;
 }
 
@@ -295,43 +228,47 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.32rem;
+  gap: 0.22rem;
   text-align: center;
-  transition: var(--transition-ui);
+  transition: transform 0.22s ease;
 }
 
 .pillar-num {
-  font-size: 1.38rem;
+  font-size: 1.24rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   color: var(--text-bright);
-  padding-bottom: 0.15rem;
+  padding-bottom: 0.1rem;
   border-bottom: 1px solid var(--border-strong);
 }
 
 .pillar-role {
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
   color: var(--text-accent);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.25rem;
 }
 
+/* Cổng vòm phẳng 2D (không bóng 3D, không viền phát sáng) */
 .pillar-arch {
   width: 100%;
-  min-height: 196px;
-  padding: 1.35rem 0.65rem 1.05rem;
-  border-radius: 999px 999px 10px 10px;
+  min-height: 152px;
+  padding: 1rem 0.5rem 0.85rem;
+  border-radius: 999px 999px 6px 6px;
   border: 1px solid var(--border-subtle);
-  background: var(--arch-bg);
-  box-shadow: var(--shadow-card);
+  background: rgba(14, 14, 18, 0.58);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.28rem;
+  gap: 0.22rem;
   position: relative;
   overflow: hidden;
-  transition: var(--transition-ui);
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+html[data-theme="rich-look"] .pillar-arch {
+  background: rgba(24, 18, 15, 0.62);
 }
 
 .pillar-arch::before {
@@ -340,38 +277,42 @@
   inset: 0;
   background-image: radial-gradient(rgba(255, 255, 255, 0.08) 0.5px, transparent 0.5px);
   background-size: 3px 3px;
-  opacity: 0.45;
+  opacity: 0.32;
   pointer-events: none;
 }
 
 .gate-pillar:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
 }
 
 .gate-pillar:hover .pillar-arch {
-  background: var(--arch-hover);
+  background: rgba(28, 22, 27, 0.84);
   border-color: var(--accent-alt);
-  box-shadow: var(--shadow-cinema), var(--shadow-glow);
+}
+
+html[data-theme="rich-look"] .gate-pillar:hover .pillar-arch {
+  background: rgba(43, 31, 26, 0.86);
+  border-color: var(--accent);
 }
 
 .pillar-hanzi {
   font-family: var(--font-hanzi);
-  font-size: 1.08rem;
+  font-size: 1rem;
   color: var(--decor-silver);
   letter-spacing: 0.16em;
-  opacity: 0.82;
+  opacity: 0.78;
   margin-bottom: auto;
-  padding-top: 0.65rem;
+  padding-top: 0.5rem;
 }
 
 .pillar-title {
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 600;
   color: var(--text-bright);
 }
 
 .pillar-hint {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-style: italic;
   color: var(--text-muted);
 }
@@ -380,29 +321,36 @@
 .gate-vertical-script {
   writing-mode: vertical-rl;
   text-orientation: mixed;
+  justify-self: center;
   align-self: center;
-  padding: 0.4rem 0.25rem;
-  font-size: 0.88rem;
-  line-height: 1.75;
-  letter-spacing: 0.12em;
+  height: 175px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0 0.35rem;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  letter-spacing: 0.14em;
   color: var(--text-secondary);
-  opacity: 0.86;
-  max-height: 245px;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
 }
 
-/* Thanh chân trang kiểu tạp chí phân cách bằng / */
+/* Thanh chân trang phân cách bằng dấu / luôn nằm gọn dưới đáy Gate */
 .gate-bottom-strip {
   position: relative;
   z-index: 6;
+  flex-shrink: 0;
   width: 100%;
-  padding: 0.68rem 1.4rem;
-  border-top: 1px solid var(--border-medium);
-  background: rgba(241, 237, 230, 0.94);
+  padding: 0.55rem 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(241, 237, 230, 0.95);
   color: #0B0B0E;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
 }
 
@@ -412,7 +360,7 @@ html[data-theme="rich-look"] .gate-bottom-strip {
 }
 
 .gate-edition {
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-style: italic;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -422,15 +370,15 @@ html[data-theme="rich-look"] .gate-bottom-strip {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.5rem;
   margin: 0 auto;
 }
 
 .gate-strip-link {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: inherit;
-  padding: 0.15rem 0.4rem;
+  padding: 0.12rem 0.38rem;
   transition: opacity 0.2s ease;
 }
 
@@ -444,13 +392,17 @@ html[data-theme="rich-look"] .gate-bottom-strip {
   color: var(--accent);
 }
 
+html[data-theme="rich-look"] .gate-strip-link.strip-accent {
+  color: #4A3527;
+}
+
 .strip-sep {
   opacity: 0.45;
   user-select: none;
 }
 
 /* ==========================================================================
-   2. SPOTLIGHT CON TRỎ, SCROLL REVEAL & CÁNH HOA (60FPS)
+   3. HIỆU ỨNG TRONG TRANG: SPOTLIGHT, REVEAL & CÁNH HOA (60FPS)
    ========================================================================== */
 .cursor-spotlight {
   position: fixed;
@@ -473,8 +425,8 @@ body.fx-enabled .cursor-spotlight {
 
 .reveal-block {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-block.is-visible {
@@ -486,7 +438,7 @@ body.fx-enabled .cursor-spotlight {
   position: fixed;
   left: 0;
   width: 100%;
-  height: 8px;
+  height: 6px;
   background: var(--letterbox-bg);
   z-index: 80;
   pointer-events: none !important;
@@ -505,11 +457,11 @@ body.fx-enabled .cursor-spotlight {
 }
 
 body.fx-enabled .cinema-letterbox {
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
 body.capture-mode .cinema-letterbox {
-  height: 22px;
+  height: 20px;
   opacity: 1;
 }
 
@@ -525,7 +477,7 @@ body.capture-mode .cinema-letterbox {
 }
 
 body.fx-enabled .film-grain-overlay {
-  opacity: 0.25;
+  opacity: 0.22;
 }
 
 .petal-layer {
@@ -545,8 +497,8 @@ body.fx-enabled .petal-layer {
 .orchid-petal {
   position: absolute;
   top: -8%;
-  width: 11px;
-  height: 16px;
+  width: 10px;
+  height: 15px;
   border-radius: 75% 15% 75% 15%;
   background: var(--petal-color);
   opacity: 0;
@@ -559,7 +511,7 @@ body.fx-enabled .petal-layer {
 .orchid-petal.is-alt {
   background: var(--petal-alt);
   width: 9px;
-  height: 14px;
+  height: 13px;
 }
 
 @keyframes orchidFall {
@@ -568,10 +520,10 @@ body.fx-enabled .petal-layer {
     opacity: 0;
   }
   12% {
-    opacity: 0.58;
+    opacity: 0.55;
   }
   85% {
-    opacity: 0.45;
+    opacity: 0.42;
   }
   100% {
     transform: translate3d(var(--drift-x, 60px), 108vh, 0) rotate(var(--spin-deg, 260deg));
@@ -580,23 +532,22 @@ body.fx-enabled .petal-layer {
 }
 
 /* ==========================================================================
-   3. CHẾ ĐỘ KHUNG HÌNH ĐIỆN ẢNH (CAPTURE MODE)
+   4. CHẾ ĐỘ KHUNG HÌNH ĐIỆN ẢNH (CAPTURE MODE)
    ========================================================================== */
 .exit-capture-btn {
   position: fixed;
-  top: 30px;
+  top: 28px;
   right: 20px;
   z-index: 110;
   display: none;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.48rem 1rem;
+  padding: 0.46rem 0.95rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
   background: var(--bg-bar);
   color: var(--text-bright);
   font-size: 0.9rem;
-  box-shadow: var(--shadow-cinema);
   transition: var(--transition-ui);
 }
 
@@ -621,7 +572,7 @@ body.capture-mode .page-container {
 }
 
 /* ==========================================================================
-   4. RESPONSIVE GATE TRÊN MÁY TÍNH BẢNG & ĐIỆN THOẠI
+   5. RESPONSIVE GATE TRÊN TABLET & MOBILE
    ========================================================================== */
 @media (max-width: 960px) {
   .gate-pillars-row {
@@ -631,52 +582,30 @@ body.capture-mode .page-container {
   .gate-vertical-script {
     grid-column: 1 / -1;
     writing-mode: horizontal-tb;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    white-space: normal;
     text-align: center;
-    max-height: none;
-    padding: 0.35rem 0;
     order: -1;
+    padding: 0.25rem 0;
   }
 
   .pillar-arch {
-    min-height: 150px;
-  }
-
-  .gate-ribbons {
-    right: 12px;
-    gap: 8px;
-  }
-
-  .ribbon-1 {
-    height: 85px;
-  }
-
-  .ribbon-2 {
-    height: 110px;
-  }
-
-  .ribbon-3 {
-    height: 135px;
+    min-height: 132px;
   }
 }
 
 @media (max-width: 640px) {
-  .gate-center-stage {
-    padding: 0.85rem 0.25rem;
-  }
-
-  .gate-floral-aura {
-    inset: -8px -10px;
-    width: calc(100% + 20px);
-  }
-
   .gate-pillars-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 
   .pillar-arch {
-    min-height: 125px;
-    padding: 1rem 0.45rem 0.8rem;
+    min-height: 112px;
+    padding: 0.85rem 0.45rem 0.7rem;
   }
 
   .gate-bottom-strip {
@@ -691,7 +620,6 @@ body.capture-mode .page-container {
 
 @media (prefers-reduced-motion: reduce) {
   .orchid-petal,
-  .gate-mist,
   .audio-pill.is-playing .vinyl-disc,
   .voice-card.is-playing .voice-bar {
     animation: none !important;
