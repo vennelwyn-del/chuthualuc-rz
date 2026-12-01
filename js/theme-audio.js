@@ -239,19 +239,30 @@
   }
 
   /* ========================================================================
-     3. RADIO BGM ĐĨA XOAY (CÓ STEINWAY NOCTURNE DỰ PHÒNG)
+     3. RADIO BGM ĐĨA XOAY (MỞ KHÓA ÂM THANH ĐỒNG BỘ + ÂM LƯỢNG NGHE RÕ)
      ======================================================================== */
   function startAmbientLoop() {
     stopAmbientLoop();
+    getAudioContext();
     isAmbientPlaying = true;
-    const notes = [293.66, 349.23, 440.0, 523.25, 440.0, 349.23, 329.63, 392.0];
+    const chords = [
+      [293.66, 349.23, 440.0],
+      [261.63, 329.63, 392.0],
+      [220.0, 293.66, 349.23],
+      [246.94, 293.66, 392.0]
+    ];
     let idx = 0;
 
     const tick = () => {
       if (!isAmbientPlaying) return;
-      playPianoFreq(notes[idx % notes.length], 2.2, 0.08);
+      const chord = chords[idx % chords.length];
+      chord.forEach((freq, i) => {
+        setTimeout(() => {
+          if (isAmbientPlaying) playPianoFreq(freq, 2.3, 0.2);
+        }, i * 180);
+      });
       idx += 1;
-      ambientTimer = setTimeout(tick, 950);
+      ambientTimer = setTimeout(tick, 1800);
     };
     tick();
   }
@@ -278,9 +289,13 @@
     const media = (window.CHAR_CONFIG && window.CHAR_CONFIG.media) || {};
     if (!btnAudio || btnAudio.classList.contains("is-playing")) return;
 
+    // Mở khóa AudioContext NGAY LẬP TỨC trong click (trước bất kỳ await nào)
+    getAudioContext();
     stopVoicePlayback();
+
     try {
       if (bgmAudio && media.bgm) {
+        bgmAudio.volume = 0.85;
         await bgmAudio.play();
         updateBgmUi(true);
       } else {
@@ -289,7 +304,7 @@
     } catch (_) {
       startAmbientLoop();
       updateBgmUi(true);
-      showToast("Đang phát hợp âm Steinway Nocturne mô phỏng");
+      showToast("Đang phát hợp âm Piano Steinway Nocturne");
     }
   }
 
@@ -308,6 +323,7 @@
     }
 
     btnAudio.addEventListener("click", async () => {
+      getAudioContext();
       const currentlyPlaying = !bgmAudio.paused || isAmbientPlaying;
       if (currentlyPlaying) {
         bgmAudio.pause();

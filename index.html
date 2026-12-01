@@ -24,10 +24,10 @@
 <body class="fx-enabled gate-locked">
 
   <!-- =========================================================
-       GIAO DIỆN GATE ĐIỆN ẢNH (VIDEO FULL MÀN HÌNH · PHẲNG TỐI GIẢN)
+       GIAO DIỆN GATE ĐIỆN ẢNH (VIDEO FULL MÀN HÌNH · SÁNG RÕ · PHẲNG)
        ========================================================= -->
   <div id="cinemaGate" class="cinema-gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-    <!-- Video Intro Full Màn Hình + Lớp phủ mỏng -->
+    <!-- Video Intro Full Màn Hình + 1 lớp phủ mỏng -->
     <div class="gate-media-bg" aria-hidden="true">
       <video
         id="gateVideo"
@@ -38,14 +38,10 @@
         playsinline
         disablePictureInPicture
         controlsList="nodownload nofullscreen noremoteplayback"
-        preload="metadata"
+        preload="auto"
       ></video>
-      <canvas id="pianoHandsCanvas" class="piano-hands-canvas" width="640" height="360"></canvas>
       <div class="gate-scrim"></div>
     </div>
-
-    <div class="gate-curtain gate-curtain-left" aria-hidden="true"></div>
-    <div class="gate-curtain gate-curtain-right" aria-hidden="true"></div>
 
     <div class="gate-stage-shell">
       <!-- Câu đề từ góc trên bên trái -->
@@ -53,7 +49,7 @@
         <span>「 Thượng Hải đêm nay có một lời đồn... đừng thương tôi. 」</span>
       </div>
 
-      <!-- Tiêu đề & Nút mở nằm thẳng trên nền video (không khung hộp) -->
+      <!-- Tiêu đề & Nút mở nằm giữa (trên lớp màng mỏng của video) -->
       <div class="gate-hero-overlay">
         <span class="gate-video-kicker">周承陆 · STEINWAY &amp; SONS · SHANGHAI</span>
         <h2 id="gateTitle" class="gate-title">ようこそ · Chào Mừng Tới Đêm Thượng Hải</h2>
@@ -65,10 +61,13 @@
           <button type="button" id="btnEnterMute" class="gate-sub-btn">
             Mở Không Nhạc
           </button>
+          <button type="button" id="btnGateVideoSound" class="gate-sub-btn">
+            🔇 Tiếng Video: Tắt
+          </button>
         </div>
       </div>
 
-      <!-- Hàng dưới: 6 Cột Cổng Vòm Phẳng (01-03 | Chữ Dọc | 04-06) -->
+      <!-- Hàng dưới: 6 Cột Cổng Vòm thẳng hàng đều 1 dòng -->
       <div class="gate-pillars-row">
         <button type="button" class="gate-pillar" data-enter-tab="tab-profile" data-enter-sec="sec-hero">
           <span class="pillar-num">01</span>
@@ -76,7 +75,7 @@
           <div class="pillar-arch">
             <span class="pillar-hanzi">周承陆</span>
             <span class="pillar-title">Hồ Sơ Lục</span>
-            <span class="pillar-hint">Thái tử gia · 1m86 · Bot</span>
+            <span class="pillar-hint">Thái tử gia · 1m86</span>
           </div>
         </button>
 
@@ -85,8 +84,8 @@
           <span class="pillar-role">Steinway</span>
           <div class="pillar-arch">
             <span class="pillar-hanzi">奏鸣曲</span>
-            <span class="pillar-title">Thanh Âm &amp; Đàn</span>
-            <span class="pillar-hint">6 Voice &amp; Phím đàn thật</span>
+            <span class="pillar-title">Âm Thanh</span>
+            <span class="pillar-hint">6 Voice &amp; Phím đàn</span>
           </div>
         </button>
 
@@ -122,7 +121,7 @@
           <div class="pillar-arch">
             <span class="pillar-hanzi">关系网</span>
             <span class="pillar-title">Sơ Đồ Dây</span>
-            <span class="pillar-hint">Quyền lực &amp; Tân Thiên Địa</span>
+            <span class="pillar-hint">Mạng lưới quan hệ</span>
           </div>
         </button>
 
@@ -132,13 +131,13 @@
           <div class="pillar-arch">
             <span class="pillar-hanzi">档案表</span>
             <span class="pillar-title">Mẫu {{user}}</span>
-            <span class="pillar-hint">!ig · !wechat · !tomtat</span>
+            <span class="pillar-hint">!ig · !wechat · Copy</span>
           </div>
         </button>
       </div>
     </div>
 
-    <!-- Thanh chân trang kiểu tạp chí phân cách bằng dấu / -->
+    <!-- Thanh chân trang phân cách bằng dấu / -->
     <div class="gate-bottom-strip">
       <span class="gate-edition">Shanghai Dossier · 18+</span>
       <nav class="gate-strip-nav" aria-label="Điều hướng nhanh tại Gate">
@@ -154,7 +153,7 @@
       </nav>
     </div>
   </div>
-  
+
   <!-- ===== LỚP NỀN & HIỆU ỨNG ĐIỆN ẢNH TOÀN TRANG ===== -->
   <div class="page-bg-wrapper" aria-hidden="true">
     <img id="pageBgImg" class="page-bg-img" alt="" />

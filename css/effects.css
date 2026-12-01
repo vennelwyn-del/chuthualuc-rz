@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FILE 6/13 (BẢN TỐI GIẢN PHẲNG): css/effects.css
-   Video Full Màn Hình + Lớp Màng Mỏng + 6 Cột Vòm Phẳng 2D + Hàng Dưới Gọn
+   FILE 6/13 (BẢN FIX SÁNG RÕ & THẲNG HÀNG): css/effects.css
+   Video Full Màn Hình + Lớp Màng Mỏng 25% + 6 Cột Vòm Thẳng Tắp + Thanh /
    ========================================================================== */
 
 /* ==========================================================================
@@ -10,13 +10,13 @@
   position: fixed;
   inset: 0;
   z-index: 180;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
   background-color: var(--bg-page);
-  transition: opacity 0.45s ease;
+  transition: opacity 0.4s ease;
 }
 
 .cinema-gate.is-opening {
@@ -35,6 +35,7 @@
   inset: 0;
   z-index: 0;
   overflow: hidden;
+  background: var(--bg-gradient);
   pointer-events: none !important;
 }
 
@@ -44,108 +45,57 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: none;
+  display: block;
+  opacity: 1;
   z-index: 1;
 }
 
-.gate-video.visible {
-  display: block;
-}
-
-.piano-hands-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  z-index: 1;
-}
-
-/* Lớp phủ mỏng giúp nổi rõ toàn bộ chữ và hàng cột vòm trên nền video */
+/* 1 lớp màng tối mỏng nhẹ (26% -> 46%) để nhìn rõ video lẫn chữ trắng */
 .gate-scrim {
   position: absolute;
   inset: 0;
   z-index: 2;
   background: linear-gradient(
     180deg,
-    rgba(11, 11, 14, 0.58) 0%,
-    rgba(11, 11, 14, 0.36) 44%,
-    rgba(11, 11, 14, 0.74) 100%
+    rgba(11, 11, 14, 0.28) 0%,
+    rgba(11, 11, 14, 0.22) 45%,
+    rgba(11, 11, 14, 0.52) 100%
   );
   pointer-events: none !important;
 }
 
-html[data-theme="rich-look"] .gate-scrim {
-  background: linear-gradient(
-    180deg,
-    rgba(13, 13, 13, 0.56) 0%,
-    rgba(13, 13, 13, 0.34) 44%,
-    rgba(13, 13, 13, 0.76) 100%
-  );
-}
-
-/* Rèm mở 2 bên */
-.gate-curtain {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  z-index: 3;
-  pointer-events: none !important;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.gate-curtain-left {
-  left: 0;
-  background: linear-gradient(90deg, rgba(11, 11, 14, 0.45) 0%, transparent 100%);
-}
-
-.gate-curtain-right {
-  right: 0;
-  background: linear-gradient(270deg, rgba(11, 11, 14, 0.45) 0%, transparent 100%);
-}
-
-.cinema-gate.is-opening .gate-curtain-left {
-  transform: translateX(-100%);
-}
-
-.cinema-gate.is-opening .gate-curtain-right {
-  transform: translateX(100%);
-}
-
-/* Khung bố cục chính nằm gọn trong 1 màn hình */
+/* Khung sân khấu nằm gọn 100% trong 1 màn hình */
 .gate-stage-shell {
   position: relative;
   z-index: 5;
   flex: 1 1 auto;
-  width: min(1140px, calc(100% - 32px));
+  min-height: 0;
+  width: min(1160px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 1.1rem 0 0.9rem;
+  padding: 0.9rem 0 0.75rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.5rem;
 }
 
 .gate-top-epigraph {
   align-self: flex-start;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   letter-spacing: 0.14em;
-  color: var(--text-secondary);
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+  color: var(--text-bright);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
 }
 
-/* Khối tiêu đề & nút mở nằm phẳng trực tiếp trên nền video */
 .gate-hero-overlay {
   text-align: center;
-  max-width: 660px;
-  padding: 0.4rem 1rem;
+  max-width: 680px;
+  padding: 0.25rem 1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
 }
 
 .gate-video-kicker {
@@ -153,43 +103,42 @@ html[data-theme="rich-look"] .gate-scrim {
   letter-spacing: 0.24em;
   color: var(--text-accent);
   text-transform: uppercase;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
 }
 
 .gate-title {
-  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
   font-weight: 600;
   color: var(--text-bright);
   letter-spacing: 0.03em;
-  line-height: 1.2;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.92);
+  line-height: 1.18;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95);
 }
 
 .gate-video-sub {
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-style: italic;
-  color: var(--text-primary);
-  opacity: 0.92;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.92);
+  color: var(--text-bright);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
 }
 
 .gate-center-btns {
-  margin-top: 0.65rem;
+  margin-top: 0.5rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
 }
 
 .gate-enter-btn {
-  padding: 0.5rem 1.35rem;
+  padding: 0.48rem 1.25rem;
   border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--text-on-accent);
   border: 1px solid var(--border-strong);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
@@ -199,27 +148,27 @@ html[data-theme="rich-look"] .gate-scrim {
 }
 
 .gate-sub-btn {
-  padding: 0.5rem 1.1rem;
+  padding: 0.48rem 1.05rem;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-medium);
-  background: rgba(11, 11, 14, 0.52);
+  border: 1px solid var(--border-strong);
+  background: rgba(11, 11, 14, 0.62);
   color: var(--text-bright);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .gate-sub-btn:hover {
   border-color: var(--accent-alt);
-  background: rgba(11, 11, 14, 0.78);
+  background: rgba(11, 11, 14, 0.84);
 }
 
 /* ==========================================================================
-   2. HÀNG DƯỚI: 6 CỘT VÒM PHẲNG 2D + CHỮ DỌC Ở TÂM + THANH /
+   2. HÀNG DƯỚI: 6 CỘT VÒM CĂN BẰNG CHẰN CHẶN 1 ĐƯỜNG THẲNG
    ========================================================================== */
 .gate-pillars-row {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(74px, auto) repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(72px, auto) repeat(3, minmax(0, 1fr));
   gap: 0.85rem;
   align-items: end;
 }
@@ -228,57 +177,48 @@ html[data-theme="rich-look"] .gate-scrim {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.22rem;
+  gap: 0.2rem;
   text-align: center;
-  transition: transform 0.22s ease;
+  transition: transform 0.2s ease;
 }
 
 .pillar-num {
-  font-size: 1.24rem;
+  font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   color: var(--text-bright);
-  padding-bottom: 0.1rem;
+  padding-bottom: 0.08rem;
   border-bottom: 1px solid var(--border-strong);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
 }
 
 .pillar-role {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   letter-spacing: 0.14em;
   color: var(--text-accent);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
 }
 
-/* Cổng vòm phẳng 2D (không bóng 3D, không viền phát sáng) */
+/* 6 vòm chiều cao cố định bằng nhau, chữ nằm đúng cùng 1 hàng ngang */
 .pillar-arch {
   width: 100%;
-  min-height: 152px;
-  padding: 1rem 0.5rem 0.85rem;
+  height: 138px;
+  padding: 0.9rem 0.45rem 0.8rem;
   border-radius: 999px 999px 6px 6px;
-  border: 1px solid var(--border-subtle);
-  background: rgba(14, 14, 18, 0.58);
+  border: 1px solid var(--border-medium);
+  background: rgba(12, 12, 16, 0.68);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  gap: 0.22rem;
+  justify-content: space-between;
   position: relative;
   overflow: hidden;
-  transition: background-color 0.22s ease, border-color 0.22s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 html[data-theme="rich-look"] .pillar-arch {
-  background: rgba(24, 18, 15, 0.62);
-}
-
-.pillar-arch::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 0.5px, transparent 0.5px);
-  background-size: 3px 3px;
-  opacity: 0.32;
-  pointer-events: none;
+  background: rgba(24, 18, 15, 0.72);
 }
 
 .gate-pillar:hover {
@@ -286,35 +226,44 @@ html[data-theme="rich-look"] .pillar-arch {
 }
 
 .gate-pillar:hover .pillar-arch {
-  background: rgba(28, 22, 27, 0.84);
+  background: rgba(24, 19, 24, 0.88);
   border-color: var(--accent-alt);
 }
 
 html[data-theme="rich-look"] .gate-pillar:hover .pillar-arch {
-  background: rgba(43, 31, 26, 0.86);
+  background: rgba(43, 31, 26, 0.9);
   border-color: var(--accent);
 }
 
 .pillar-hanzi {
   font-family: var(--font-hanzi);
-  font-size: 1rem;
+  font-size: 0.98rem;
+  line-height: 1.2;
   color: var(--decor-silver);
   letter-spacing: 0.16em;
-  opacity: 0.78;
-  margin-bottom: auto;
-  padding-top: 0.5rem;
+  padding-top: 0.35rem;
 }
 
 .pillar-title {
-  font-size: 0.96rem;
+  font-size: 0.95rem;
+  line-height: 1.25;
   font-weight: 600;
   color: var(--text-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .pillar-hint {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
   font-style: italic;
   color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 /* Chữ dọc giữa cột 03 và 04 */
@@ -323,27 +272,27 @@ html[data-theme="rich-look"] .gate-pillar:hover .pillar-arch {
   text-orientation: mixed;
   justify-self: center;
   align-self: center;
-  height: 175px;
+  height: 165px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.2rem;
-  padding: 0 0.35rem;
-  font-size: 0.82rem;
-  line-height: 1.65;
-  letter-spacing: 0.14em;
-  color: var(--text-secondary);
+  gap: 0.18rem;
+  padding: 0 0.25rem;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  letter-spacing: 0.12em;
+  color: var(--text-bright);
   white-space: nowrap;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
 }
 
-/* Thanh chân trang phân cách bằng dấu / luôn nằm gọn dưới đáy Gate */
+/* Thanh chân trang phân cách dấu / luôn hiện rõ dưới cùng */
 .gate-bottom-strip {
   position: relative;
   z-index: 6;
   flex-shrink: 0;
   width: 100%;
-  padding: 0.55rem 1.5rem;
+  padding: 0.5rem 1.4rem;
   border-top: 1px solid var(--border-subtle);
   background: rgba(241, 237, 230, 0.95);
   color: #0B0B0E;
@@ -360,7 +309,7 @@ html[data-theme="rich-look"] .gate-bottom-strip {
 }
 
 .gate-edition {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-style: italic;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -370,7 +319,7 @@ html[data-theme="rich-look"] .gate-bottom-strip {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.48rem;
   margin: 0 auto;
 }
 
@@ -378,7 +327,7 @@ html[data-theme="rich-look"] .gate-bottom-strip {
   font-size: 0.9rem;
   font-weight: 500;
   color: inherit;
-  padding: 0.12rem 0.38rem;
+  padding: 0.1rem 0.36rem;
   transition: opacity 0.2s ease;
 }
 
@@ -477,7 +426,7 @@ body.capture-mode .cinema-letterbox {
 }
 
 body.fx-enabled .film-grain-overlay {
-  opacity: 0.22;
+  opacity: 0.2;
 }
 
 .petal-layer {
@@ -572,9 +521,15 @@ body.capture-mode .page-container {
 }
 
 /* ==========================================================================
-   5. RESPONSIVE GATE TRÊN TABLET & MOBILE
+   5. RESPONSIVE GATE TRÊN MÀN HÌNH THẤP & ĐIỆN THOẠI
    ========================================================================== */
-@media (max-width: 960px) {
+@media (max-height: 680px), (max-width: 960px) {
+  .cinema-gate {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
+
   .gate-pillars-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -593,7 +548,7 @@ body.capture-mode .page-container {
   }
 
   .pillar-arch {
-    min-height: 132px;
+    height: 124px;
   }
 }
 
@@ -604,8 +559,8 @@ body.capture-mode .page-container {
   }
 
   .pillar-arch {
-    min-height: 112px;
-    padding: 0.85rem 0.45rem 0.7rem;
+    height: 112px;
+    padding: 0.75rem 0.45rem 0.65rem;
   }
 
   .gate-bottom-strip {
