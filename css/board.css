@@ -1,0 +1,290 @@
+/* ==========================================================================
+   FILE 5/13: css/board.css
+   Sơ Đồ Quan Hệ SVG Pinboard (Dây Nối Đường Cong, Ghim Thẻ, Focus & Mobile)
+   ========================================================================== */
+
+.board-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.board-legend {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.dot-power {
+  background: var(--wire-power);
+  color: var(--wire-power);
+}
+
+.dot-art {
+  background: var(--wire-art);
+  color: var(--wire-art);
+}
+
+.dot-private {
+  background: var(--wire-private);
+  color: var(--wire-private);
+}
+
+/* Khung bảng ghim */
+.board-canvas {
+  position: relative;
+  width: 100%;
+  min-height: 680px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-medium);
+  background: var(--board-bg);
+  background-size: auto, 28px 28px, 28px 28px, auto;
+  box-shadow: inset 0 0 55px rgba(9, 11, 12, 0.38);
+  overflow: hidden;
+  transition: var(--transition-theme);
+}
+
+/* Lớp dây SVG */
+.wires-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wire-path {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.72;
+  transition: opacity 0.25s ease, stroke-width 0.25s ease, filter 0.25s ease;
+}
+
+.wire-path.type-power {
+  stroke: var(--wire-power);
+}
+
+.wire-path.type-art {
+  stroke: var(--wire-art);
+  stroke-dasharray: 7 5;
+}
+
+.wire-path.type-private {
+  stroke: var(--wire-private);
+}
+
+.wire-path.highlighted {
+  opacity: 1;
+  stroke-width: 3.3;
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+.wire-path.dimmed {
+  opacity: 0.1;
+}
+
+/* Nhãn giữa dây */
+.wire-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.wire-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.16rem 0.56rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--wire-label-bg);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  white-space: nowrap;
+  box-shadow: var(--shadow-card);
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.wire-label.highlighted {
+  opacity: 1;
+  border-color: var(--accent);
+  color: var(--text-bright);
+  transform: translate(-50%, -50%) scale(1.06);
+  z-index: 4;
+}
+
+.wire-label.dimmed {
+  opacity: 0.12;
+}
+
+/* Thẻ Node trên bảng */
+.board-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 215px;
+  padding: 0.62rem 0.75rem;
+  border-radius: 13px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-bar);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.board-node:hover {
+  transform: translate(-50%, -53%) scale(1.03);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-cinema), var(--shadow-glow);
+  z-index: 8;
+}
+
+.board-node.node-center {
+  width: 245px;
+  border-width: 1.5px;
+  border-color: var(--accent);
+  background: var(--bg-card-strong);
+  box-shadow: var(--shadow-cinema), var(--shadow-glow);
+  z-index: 6;
+}
+
+.board-node.node-user {
+  border-style: dashed;
+  border-color: var(--accent-secondary);
+}
+
+.board-node.is-focused {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-cinema), var(--shadow-glow);
+  z-index: 9;
+}
+
+.board-node.is-dimmed {
+  opacity: 0.28;
+}
+
+.node-pin {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-page);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.node-thumb {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.node-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.node-thumb span {
+  font-family: var(--font-hanzi);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
+.node-text {
+  min-width: 0;
+}
+
+.node-text strong {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  color: var(--text-bright);
+}
+
+.node-text small {
+  display: block;
+  margin-top: 0.16rem;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE PINBOARD TRÊN MÀN HÌNH NHỎ (DƯỚI 900PX)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .board-canvas {
+    min-height: auto;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .wires-svg,
+  .wire-labels {
+    display: none;
+  }
+
+  .board-node,
+  .board-node.node-center {
+    position: static !important;
+    transform: none !important;
+    width: 100%;
+    left: auto !important;
+    top: auto !important;
+  }
+
+  .board-node:hover {
+    transform: translateY(-2px) !important;
+  }
+
+  .node-pin {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .board-canvas {
+    grid-template-columns: 1fr;
+  }
+}

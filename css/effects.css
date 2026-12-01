@@ -1,0 +1,157 @@
+/* ==========================================================================
+   FILE 6/13: css/effects.css
+   Hiệu Ứng Điện Ảnh (Letterbox, Film Grain, Cánh Hoa Phong Lan & Chế Độ Khung Hình)
+   ========================================================================== */
+
+/* Thanh viền điện ảnh trên dưới (Letterbox) */
+.cinema-letterbox {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: var(--letterbox-bg);
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease, height 0.35s ease;
+}
+
+.cinema-letterbox-top {
+  top: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cinema-letterbox-bottom {
+  bottom: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+body.fx-enabled .cinema-letterbox {
+  opacity: 0.92;
+}
+
+body.capture-mode .cinema-letterbox {
+  height: 22px;
+  opacity: 1;
+}
+
+/* Hạt phim điện ảnh tinh tế (Film Grain) */
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  pointer-events: none;
+  opacity: 0;
+  background-image: radial-gradient(rgba(220, 213, 229, 0.14) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
+  mix-blend-mode: overlay;
+  transition: opacity 0.4s ease;
+}
+
+body.fx-enabled .film-grain-overlay {
+  opacity: 0.22;
+}
+
+html[data-theme="twilight-grimoire"] body.fx-enabled .film-grain-overlay {
+  opacity: 0.14;
+}
+
+/* Cánh hoa Phong Lan rơi chậm (Orchid Petals) */
+.petal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+body.fx-enabled .petal-layer {
+  opacity: 1;
+}
+
+.orchid-petal {
+  position: absolute;
+  top: -8%;
+  width: 12px;
+  height: 18px;
+  border-radius: 75% 15% 75% 15%;
+  background: radial-gradient(circle at 30% 30%, var(--petal-glow), var(--petal-color));
+  box-shadow: 0 0 10px var(--petal-glow);
+  opacity: 0;
+  animation-name: orchidFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes orchidFall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.52;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 60px), 108vh, 0) rotate(var(--spin-deg, 280deg)) scale(1.02);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   CHẾ ĐỘ CHỤP ẢNH / KHUNG HÌNH ĐIỆN ẢNH (CAPTURE MODE)
+   ========================================================================== */
+.exit-capture-btn {
+  position: fixed;
+  top: 30px;
+  right: 20px;
+  z-index: 110;
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-bar);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text-bright);
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-cinema);
+  transition: var(--transition-ui);
+}
+
+.exit-capture-btn:hover {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+body.capture-mode .exit-capture-btn {
+  display: inline-flex;
+}
+
+body.capture-mode .top-bar,
+body.capture-mode .nav-shell,
+body.capture-mode .site-footer {
+  display: none !important;
+}
+
+body.capture-mode .page-container {
+  margin-top: 2.2rem;
+  margin-bottom: 2.6rem;
+}
+
+/* ==========================================================================
+   TÔN TRỌNG CHẾ ĐỘ GIẢM CHUYỂN ĐỘNG CỦA HỆ ĐIỀU HÀNH
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .orchid-petal,
+  .audio-pill.is-playing .vinyl-disc,
+  .voice-card.is-playing .voice-bar {
+    animation: none !important;
+  }
+}

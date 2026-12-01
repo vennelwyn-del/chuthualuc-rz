@@ -1,0 +1,244 @@
+/* ==========================================================================
+   FILE 2/13: css/themes.css
+   Hệ thống 2 Theme Màu (Violet Nightfall & Twilight Grimoire) + Font EB Garamond
+   ========================================================================== */
+
+:root {
+  /* Font mặc định toàn trang: EB Garamond */
+  --font-main: 'EB Garamond', 'Noto Serif SC', Georgia, 'Times New Roman', serif;
+  --font-hanzi: 'Noto Serif SC', 'EB Garamond', serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  /* Thông số bo góc & đổ bóng điện ảnh */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --transition-theme: background-color 0.4s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  --transition-ui: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* ==========================================================================
+   THEME 1 (MẶC ĐỊNH): VIOLET NIGHTFALL — 深紫の夢路 (Dark Cinema)
+   5 mã màu gốc: #090b0c | #2f3559 | #7272b0 | #b7a8bd | #dcd5e5
+   ========================================================================== */
+html[data-theme="violet-nightfall"] {
+  color-scheme: dark;
+
+  /* 5 mã màu lõi */
+  --c-ink: #090b0c;        /* Ink Shadow */
+  --c-indigo: #2f3559;     /* Indigo Night */
+  --c-violet: #7272b0;     /* Violet Mist */
+  --c-lilac-muted: #b7a8bd;/* Dusty Lilac */
+  --c-lilac-pale: #dcd5e5; /* Pale Lilac */
+
+  /* Bề mặt & Nền */
+  --bg-page: #090b0c;
+  --bg-gradient:
+    radial-gradient(circle at 14% 12%, rgba(114, 114, 176, 0.24) 0%, transparent 44%),
+    radial-gradient(circle at 86% 18%, rgba(47, 53, 89, 0.42) 0%, transparent 48%),
+    radial-gradient(circle at 50% 88%, rgba(183, 168, 189, 0.12) 0%, transparent 52%),
+    linear-gradient(165deg, #090b0c 0%, #111424 55%, #090b0c 100%);
+  --bg-vignette: radial-gradient(circle at center, transparent 48%, rgba(9, 11, 12, 0.88) 100%);
+
+  --bg-bar: rgba(15, 18, 30, 0.82);
+  --bg-block: rgba(20, 24, 42, 0.72);
+  --bg-card: rgba(47, 53, 89, 0.36);
+  --bg-card-strong: rgba(47, 53, 89, 0.56);
+  --bg-card-hover: rgba(114, 114, 176, 0.22);
+  --bg-input: rgba(9, 11, 12, 0.65);
+  --bg-polaroid: linear-gradient(170deg, rgba(47, 53, 89, 0.85) 0%, rgba(15, 18, 30, 0.96) 100%);
+  --bg-quote: rgba(47, 53, 89, 0.32);
+  --bg-warning: rgba(114, 114, 176, 0.14);
+  --bg-code: rgba(9, 11, 12, 0.72);
+
+  /* Màu chữ */
+  --text-primary: #dcd5e5;
+  --text-secondary: #b7a8bd;
+  --text-muted: rgba(183, 168, 189, 0.76);
+  --text-accent: #b7a8bd;
+  --text-bright: #dcd5e5;
+  --text-on-accent: #090b0c;
+
+  /* Viền & Điểm nhấn */
+  --accent: #7272b0;
+  --accent-soft: rgba(114, 114, 176, 0.22);
+  --accent-glow: rgba(114, 114, 176, 0.45);
+  --accent-secondary: #b7a8bd;
+
+  --border-subtle: rgba(183, 168, 189, 0.2);
+  --border-medium: rgba(114, 114, 176, 0.4);
+  --border-strong: rgba(220, 213, 229, 0.48);
+
+  /* Đổ bóng */
+  --shadow-cinema: 0 24px 60px rgba(9, 11, 12, 0.85), inset 0 1px 0 rgba(220, 213, 229, 0.12);
+  --shadow-card: 0 12px 30px rgba(9, 11, 12, 0.55), inset 0 1px 0 rgba(220, 213, 229, 0.08);
+  --shadow-glow: 0 0 24px rgba(114, 114, 176, 0.32);
+
+  /* Đàn Piano Steinway */
+  --piano-case: linear-gradient(180deg, #16192b 0%, #090b0c 100%);
+  --piano-white: linear-gradient(180deg, #dcd5e5 0%, #b7a8bd 100%);
+  --piano-white-active: linear-gradient(180deg, #7272b0 0%, #b7a8bd 100%);
+  --piano-black: linear-gradient(180deg, #2f3559 0%, #090b0c 100%);
+  --piano-black-active: linear-gradient(180deg, #7272b0 0%, #2f3559 100%);
+
+  /* Sơ đồ nối dây SVG */
+  --board-bg:
+    radial-gradient(circle at 50% 48%, rgba(114, 114, 176, 0.16) 0%, transparent 55%),
+    linear-gradient(rgba(183, 168, 189, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(183, 168, 189, 0.05) 1px, transparent 1px),
+    #0c0e16;
+  --wire-power: #dcd5e5;
+  --wire-art: #7272b0;
+  --wire-private: #b7a8bd;
+  --wire-label-bg: rgba(9, 11, 12, 0.88);
+
+  /* Cánh hoa & Letterbox */
+  --petal-color: rgba(183, 168, 189, 0.55);
+  --petal-glow: rgba(114, 114, 176, 0.45);
+  --letterbox-bg: #090b0c;
+
+  /* Scrollbar & Selection */
+  --selection-bg: rgba(114, 114, 176, 0.45);
+  --selection-text: #dcd5e5;
+  --scrollbar-track: #090b0c;
+  --scrollbar-thumb: #2f3559;
+  --scrollbar-thumb-hover: #7272b0;
+}
+
+/* ==========================================================================
+   THEME 2: TWILIGHT GRIMOIRE — 夜想の書庫 (Aristocratic Cream & Plum)
+   5 mã màu gốc: #312c32 | #59426e | #8c8061 | #f3e2a9 | #eee8e0
+   ========================================================================== */
+html[data-theme="twilight-grimoire"] {
+  color-scheme: light;
+
+  /* 5 mã màu lõi */
+  --c-silent: #312c32;     /* Silent Night */
+  --c-grape: #59426e;      /* Grape Shadow */
+  --c-khaki: #8c8061;      /* Faded Khaki */
+  --c-champagne: #f3e2a9;  /* Warm Champagne */
+  --c-cream: #eee8e0;      /* Misty Cream */
+
+  /* Bề mặt & Nền */
+  --bg-page: #eee8e0;
+  --bg-gradient:
+    radial-gradient(circle at 12% 14%, rgba(243, 226, 169, 0.58) 0%, transparent 45%),
+    radial-gradient(circle at 88% 18%, rgba(89, 66, 110, 0.13) 0%, transparent 48%),
+    radial-gradient(circle at 50% 88%, rgba(140, 128, 97, 0.16) 0%, transparent 52%),
+    linear-gradient(165deg, #eee8e0 0%, #e7dfd2 55%, #eee8e0 100%);
+  --bg-vignette: radial-gradient(circle at center, transparent 55%, rgba(49, 44, 50, 0.16) 100%);
+
+  --bg-bar: rgba(238, 232, 224, 0.86);
+  --bg-block: rgba(246, 241, 234, 0.8);
+  --bg-card: rgba(238, 232, 224, 0.72);
+  --bg-card-strong: rgba(243, 226, 169, 0.34);
+  --bg-card-hover: rgba(243, 226, 169, 0.48);
+  --bg-input: rgba(255, 252, 247, 0.78);
+  --bg-polaroid: linear-gradient(175deg, #f7f3ec 0%, #eee8e0 100%);
+  --bg-quote: rgba(243, 226, 169, 0.36);
+  --bg-warning: rgba(89, 66, 110, 0.08);
+  --bg-code: rgba(49, 44, 50, 0.06);
+
+  /* Màu chữ */
+  --text-primary: #312c32;
+  --text-secondary: #59426e;
+  --text-muted: #8c8061;
+  --text-accent: #59426e;
+  --text-bright: #312c32;
+  --text-on-accent: #eee8e0;
+
+  /* Viền & Điểm nhấn */
+  --accent: #59426e;
+  --accent-soft: rgba(89, 66, 110, 0.14);
+  --accent-glow: rgba(89, 66, 110, 0.28);
+  --accent-secondary: #8c8061;
+
+  --border-subtle: rgba(140, 128, 97, 0.28);
+  --border-medium: rgba(89, 66, 110, 0.35);
+  --border-strong: rgba(49, 44, 50, 0.45);
+
+  /* Đổ bóng */
+  --shadow-cinema: 0 22px 55px rgba(49, 44, 50, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --shadow-card: 0 10px 26px rgba(49, 44, 50, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --shadow-glow: 0 0 22px rgba(243, 226, 169, 0.65);
+
+  /* Đàn Piano Steinway */
+  --piano-case: linear-gradient(180deg, #3f3840 0%, #312c32 100%);
+  --piano-white: linear-gradient(180deg, #fffdf9 0%, #eee8e0 100%);
+  --piano-white-active: linear-gradient(180deg, #f3e2a9 0%, #e5cf86 100%);
+  --piano-black: linear-gradient(180deg, #59426e 0%, #312c32 100%);
+  --piano-black-active: linear-gradient(180deg, #8c8061 0%, #59426e 100%);
+
+  /* Sơ đồ nối dây SVG */
+  --board-bg:
+    radial-gradient(circle at 50% 48%, rgba(243, 226, 169, 0.45) 0%, transparent 56%),
+    linear-gradient(rgba(140, 128, 97, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 128, 97, 0.12) 1px, transparent 1px),
+    #eae2d6;
+  --wire-power: #312c32;
+  --wire-art: #59426e;
+  --wire-private: #8c8061;
+  --wire-label-bg: rgba(238, 232, 224, 0.94);
+
+  /* Cánh hoa & Letterbox */
+  --petal-color: rgba(89, 66, 110, 0.35);
+  --petal-glow: rgba(243, 226, 169, 0.65);
+  --letterbox-bg: #312c32;
+
+  /* Scrollbar & Selection */
+  --selection-bg: rgba(243, 226, 169, 0.72);
+  --selection-text: #312c32;
+  --scrollbar-track: #eee8e0;
+  --scrollbar-thumb: #8c8061;
+  --scrollbar-thumb-hover: #59426e;
+}
+
+/* ==========================================================================
+   ÁP DỤNG FONT MẶC ĐỊNH EB GARAMOND & CHUẨN BỀ MẶT TOÀN CỤC
+   ========================================================================== */
+html {
+  font-family: var(--font-main);
+  font-size: 17px;
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: var(--transition-theme);
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-main);
+}
+
+code,
+pre.template-box {
+  font-family: var(--font-main);
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}

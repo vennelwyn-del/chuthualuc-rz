@@ -1,1 +1,588 @@
-https://vennelwyn-del.github.io/chuthualuc-rz/
+<!DOCTYPE html>
+<html lang="vi" data-theme="violet-nightfall">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chu Thừa Lục (周承陆) · Hồ Sơ Tối Mật & Thượng Hải Hoa Lệ</title>
+  <meta name="description" content="Hồ sơ lưu trữ cá nhân tối mật của Chu Thừa Lục (Luc) — Thiên tài Piano cổ điển & Phó Chủ tịch Vance Global APAC." />
+
+  <!-- Google Fonts: Mặc định EB Garamond + Noto Serif SC hỗ trợ Hán tự -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular Stylesheets (Thứ tự ưu tiên chuẩn) -->
+  <link rel="stylesheet" href="./css/themes.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/board.css" />
+  <link rel="stylesheet" href="./css/effects.css" />
+</head>
+<body class="fx-enabled">
+  <!-- ===== LỚP NỀN ĐIỆN ẢNH TOÀN TRANG ===== -->
+  <div class="page-bg-wrapper" aria-hidden="true">
+    <img id="pageBgImg" class="page-bg-img" alt="" />
+    <div class="page-bg-vignette"></div>
+  </div>
+  <div id="petalLayer" class="petal-layer" aria-hidden="true"></div>
+  <div class="film-grain-overlay" aria-hidden="true"></div>
+  <div class="cinema-letterbox cinema-letterbox-top" aria-hidden="true"></div>
+  <div class="cinema-letterbox cinema-letterbox-bottom" aria-hidden="true"></div>
+
+  <!-- Nút thoát chế độ chụp ảnh điện ảnh -->
+  <button type="button" id="btnExitCapture" class="exit-capture-btn" title="Thoát chế độ khung ảnh">
+    ✕ Thoát khung điện ảnh
+  </button>
+
+  <!-- ===== THANH ĐIỀU KHIỂN TRÊN CÙNG ===== -->
+  <header class="top-bar frosted-bar">
+    <div class="top-left">
+      <a id="mainSiteTop" class="back-pill" href="#" target="_blank" rel="noopener noreferrer">
+        ⊰⊹ Website chính
+      </a>
+      <span class="scene-slate">REEL 01 · SHANGHAI · 24FPS</span>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" id="btnAudio" class="pill-btn audio-pill" title="Phát / Dừng nhạc nền">
+        <span class="vinyl-disc" aria-hidden="true">𝄞</span>
+        <span id="audioLabel" class="audio-label">Radio · Đêm Thượng Hải</span>
+        <span id="audioState" class="audio-state">▶</span>
+      </button>
+
+      <button type="button" id="btnCinematicFx" class="pill-btn" title="Bật/Tắt hiệu ứng điện ảnh & hoa phong lan">
+        ✦ Điện ảnh: Bật
+      </button>
+
+      <button type="button" id="btnTheme" class="pill-btn theme-pill" title="Chuyển đổi 2 bảng màu">
+        ☾ 深紫 · Violet Nightfall
+      </button>
+
+      <button type="button" id="btnCaptureMode" class="pill-btn icon-only-mobile" title="Ẩn thanh công cụ để chụp ảnh">
+        ⌖ Khung hình
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== THANH CHUYỂN TAB CHÍNH ===== -->
+  <nav class="nav-shell" aria-label="Điều hướng hồ sơ">
+    <div class="nav-tabs frosted-bar">
+      <button type="button" class="tab-btn active" data-tab="tab-profile">
+        𐙚 Hồ Sơ Lục 𐙚
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-npcs">
+        𐙚 Nhân Vật &amp; NOVA 𐙚
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-board">
+        𐙚 Sơ Đồ Quan Hệ 𐙚
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-system">
+        𐙚 Mẫu {{user}} &amp; !Lệnh 𐙚
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== NỘI DUNG CHÍNH ===== -->
+  <main class="page-container">
+
+    <!-- =========================================================
+         TAB 1: HỒ SƠ CHU THỪA LỤC
+         ========================================================= -->
+    <section id="tab-profile" class="tab-panel active">
+
+      <!-- BLOCK HERO CINEMA POLAROID -->
+      <article class="hero-block frosted-block">
+        <div class="block-bg-layer" aria-hidden="true"></div>
+        <div class="hero-ribbon-row">
+          <span class="meta-chip">𐙚 PHÓ CHỦ TỊCH VANCE GLOBAL APAC</span>
+          <span class="meta-chip">𐙚 THIÊN TÀI PIANO STEINWAY</span>
+          <span class="meta-chip">𐙚 VỊ TRÍ: BOT (KIM CHỦ BỀ TRÊN)</span>
+          <span class="meta-chip chip-accent">₊˚⊹ ᰔ EXTREME SLOWBURN ᰔ ⊹˚₊</span>
+        </div>
+
+        <div class="hero-grid">
+          <!-- Cột trái: Khung ảnh Polaroid điện ảnh -->
+          <div class="hero-portrait-col">
+            <figure class="polaroid-frame">
+              <div class="polaroid-photo-wrap">
+                <img id="charImg" src="" alt="Chu Thừa Lục (周承陆)" />
+                <div id="portraitFallback" class="portrait-fallback">
+                  <span class="fallback-hanzi">周承陆</span>
+                  <span class="fallback-sub">CHU THỪA LỤC · LUC</span>
+                  <span class="fallback-note">26 · Pianist &amp; Vance Global APAC</span>
+                </div>
+                <span class="film-frame-code">NO. 666_999 · SHANGHAI</span>
+              </div>
+
+              <figcaption class="polaroid-caption">
+                <div class="polaroid-title">
+                  <span class="hanzi-inline">周承陆</span> · 𝜗ৎ CHU THỪA LỤC · 26 ౨ৎ
+                </div>
+                <div class="polaroid-links">
+                  <a id="sourceLink" class="mini-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+                    ᝰ.ᐟ Nguồn ảnh
+                  </a>
+                  <a id="playLink" class="mini-link mini-link-accent" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+                    ⁀➴ ♡ Mở Chat Bot
+                  </a>
+                </div>
+                <div class="polaroid-divider">────୨ৎ────</div>
+                <div class="polaroid-foot">
+                  Suite Bvlgari · Penthouse Tân Thiên Địa 600m²
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Cột phải: Thông tin định danh & 4 thẻ đặc điểm -->
+          <div class="hero-info-col">
+            <div class="hero-heading">
+              <p class="eyebrow-deco">⋆. 𐙚 ̊ THƯỢNG HẢI HOA LỆ · HỒ SƠ LƯU TRỮ TỐI MẬT 𓂃 ࣪ ִֶָ🪽་༘࿐</p>
+              <h1 class="char-name">Chu Thừa Lục</h1>
+              <p class="char-hanzi-line">· 周承陆 · Zhōu Chénglù · Luc ·</p>
+              <p class="char-subtitle">
+                𝜗ৎ Người thừa kế chính thống Gia tộc tài phiệt nghệ thuật họ Chu · Chủ nhân tài khoản @666_999 (2M+ Followers) · Người cầm trịch dự án 200 triệu USD NOVA ౨ৎ
+              </p>
+            </div>
+
+            <blockquote class="cinema-quote">
+              <span class="quote-mark">⁀➴ ♡</span>
+              <p id="heroQuoteText">
+                “Đừng thương tôi. Không thì ngay cả cơ hội gặp nhau cũng không thể.”
+              </p>
+            </blockquote>
+
+            <div class="quick-stats-grid">
+              <div class="stat-card frosted-card">
+                <div class="stat-icon">𐙚</div>
+                <h3>Diện mạo &amp; Đôi mắt</h3>
+                <p>
+                  Cao <strong>1m86</strong>, tóc <strong>vàng rực rỡ tự nhiên</strong> hơi rối lả lơi. Sống mũi cao thẳng, đôi mắt <strong>vàng kim hổ phách</strong> dưới hàng mi dày dài với <strong>viền mắt ửng đỏ tự nhiên</strong> — vừa phong lưu lả lơi vừa sắc lạnh gợi đòn.
+                </p>
+              </div>
+
+              <div class="stat-card frosted-card">
+                <div class="stat-icon">𝄞</div>
+                <h3>Hình thể &amp; Đôi tay Dương cầm</h3>
+                <p>
+                  Khung xương rộng săn chắc, cơ bụng rõ nét, <strong>bẩm sinh không có lông</strong>, da trắng hồng mịn như ngọc. Đôi tay nghệ sĩ piano thon dài nhạy cảm; tuyệt đối không tự động tay đánh lộn thô bạo.
+                </p>
+              </div>
+
+              <div class="stat-card frosted-card">
+                <div class="stat-icon">✿</div>
+                <h3>Mùi hương &amp; Phục trang</h3>
+                <p>
+                  Hương <strong>hoa phong lan lành lạnh</strong> quyện <strong>khói thuốc lá tuyết tùng</strong> và vị bơ kem bánh Pháp <em>Maison de l'Hiver</em>. Ra ngoài chuộng âu phục Savile Row &amp; măng tô dạ đen cài kín cổ.
+                </p>
+              </div>
+
+              <div class="stat-card frosted-card">
+                <div class="stat-icon">♛</div>
+                <h3>Quyền lực &amp; Thánh địa</h3>
+                <p>
+                  Nắm <strong>12.5% cổ phần đặc quyền</strong> tại Vance Global APAC. Ngoài mặt lạnh lùng thực dụng; căn Penthouse <strong>600m² tại Tân Thiên Địa</strong> đặt đàn Steinway là thánh địa vô trùng cấm người ngoài.
+                </p>
+              </div>
+            </div>
+
+            <div class="tag-cloud">
+              <span class="tag-pill">#ThượngLưuThượngHải</span>
+              <span class="tag-pill">#ThiênTàiPiano</span>
+              <span class="tag-pill">#TàiPhiệtNghệThuật</span>
+              <span class="tag-pill">#ExtremeSlowburn</span>
+              <span class="tag-pill">#KhóTán_Turn30</span>
+              <span class="tag-pill">#MặcĐịnhLụcBot</span>
+              <span class="tag-pill">#AntiMarySue</span>
+              <span class="tag-pill">#Romance18+</span>
+            </div>
+
+            <div class="warning-strip">
+              <strong>₊˚⊹ ᰔ LƯU Ý CỐT LÕI:</strong>
+              Lục mặc định vị trí <strong>BOT (Thụ bề trên)</strong>, cực kỳ thực dụng và khó mở lòng (tận Turn 30 mới để tâm một chút). Không dung túng kẻ cục súc thô bạo thật sự, vòi vĩnh, khóc lóc hoặc phá nơi làm việc — trừ khi gia thế <code>{{user}}</code> lớn hơn Chu gia.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOCK VOICE SAMPLES -->
+      <section class="section-block frosted-block">
+        <div class="block-bg-layer" aria-hidden="true"></div>
+        <div class="section-header">
+          <span class="section-kicker">𝜗ৎ VOICE SAMPLES · ÂM SẮC TRẦM BIẾNG NHÁC ౨ৎ</span>
+          <h2 class="section-title">₊˚⊹ ᰔ Thanh Âm &amp; Khẩu Khí Chuẩn Nguyên Tác</h2>
+          <p class="section-sub">────୨ৎ──── Đôi tai tuyệt đối · Chậm rãi, sắc lẹm và đầy uy áp ────୨ৎ────</p>
+        </div>
+        <div id="voiceGrid" class="voice-grid"></div>
+      </section>
+
+      <!-- BLOCK ĐÀN STEINWAY & SONS TƯƠNG TÁC -->
+      <section class="section-block frosted-block">
+        <div class="block-bg-layer" aria-hidden="true"></div>
+        <div class="section-header">
+          <span class="section-kicker">𝜗ৎ STEINWAY &amp; SONS · TÂN THIÊN ĐỊA 600M² ౨ৎ</span>
+          <h2 class="section-title">₊˚⊹ ᰔ Phím Đàn Độc Bản Của Thiên Tài Dương Cầm</h2>
+          <p class="section-sub">────୨ৎ──── Chạm trực tiếp lên phím đàn hoặc nghe đoạn hòa âm mô phỏng (Web Audio API) ────୨ৎ────</p>
+        </div>
+
+        <div class="piano-console frosted-card">
+          <div class="piano-toolbar">
+            <div class="piano-info">
+              <span class="piano-badge">STEINWAY CONCERT GRAND</span>
+              <span id="pianoStatusText" class="piano-status">Sẵn sàng · Nhấn phím đàn để thử âm sắc</span>
+            </div>
+            <div class="piano-presets">
+              <button type="button" class="pill-btn piano-motif-btn" data-motif="nocturne">
+                𝄞 Đoạn Nocturne Lạnh
+              </button>
+              <button type="button" class="pill-btn piano-motif-btn" data-motif="supernova">
+                𝄞 Hợp âm SUPERNOVA
+              </button>
+            </div>
+          </div>
+          <div id="pianoKeyboard" class="piano-keyboard" role="group" aria-label="Bàn phím Piano Steinway"></div>
+        </div>
+      </section>
+
+      <!-- BLOCK TÂM LÝ, GU THẨM MỸ & SLOWBURN -->
+      <section class="section-block frosted-block">
+        <div class="block-bg-layer" aria-hidden="true"></div>
+        <div class="section-header">
+          <span class="section-kicker">𝜗ৎ CHIỀU SÂU TÂM LÝ &amp; NGUYÊN TẮC CỰC ĐOAN ౨ৎ</span>
+          <h2 class="section-title">₊˚⊹ ᰔ Lộ Trình Extreme Slowburn &amp; Bộ Lọc Thẩm Mỹ</h2>
+          <p class="section-sub">────୨ৎ──── Lý trí tuyệt đối · Sạch sẽ cực đoan · Chậm mở lòng ────୨ৎ────</p>
+        </div>
+
+        <div class="two-col-matrix">
+          <!-- Khối 4 Giai Đoạn Slowburn -->
+          <div class="frosted-card matrix-card">
+            <h3 class="card-heading">𝜗ৎ 4 Giai Đoạn Chinh Phục Chu Thừa Lục ౨ৎ</h3>
+            <div id="slowburnStages" class="slowburn-list"></div>
+          </div>
+
+          <!-- Khối Gu Thẩm Mỹ vs Vùng Cấm Kỵ -->
+          <div class="frosted-card matrix-card">
+            <h3 class="card-heading">𝜗ৎ Bộ Lọc Thẩm Mỹ &amp; Ranh Giới Giường Chiếu ౨ৎ</h3>
+            <div id="tasteVsDealbreakers" class="taste-matrix"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOCK BIÊN NIÊN SỬ 4 SỰ KIỆN CANON & 3 ĐỊA ĐIỂM -->
+      <section class="section-block frosted-block">
+        <div class="block-bg-layer" aria-hidden="true"></div>
+        <div class="section-header">
+          <span class="section-kicker">𝜗ৎ BIÊN NIÊN SỬ THƯỢNG HẢI (TRƯỚC TURN 1) ౨ৎ</span>
+          <h2 class="section-title">₊˚⊹ ᰔ Bốn Sự Kiện Canon &amp; Ba Không Gian Quyền Lực</h2>
+          <p class="section-sub">────୨ৎ──── Mốc mở đầu mặc định: Từ tối 15/02 trở đi tại Thượng Hải ────୨ৎ────</p>
+        </div>
+
+        <div id="canonGrid" class="canon-grid"></div>
+        <div class="subsection-divider">˚────୨ৎ──── KHUNG CẢNH ĐỘC QUYỀN ────୨ৎ────</div>
+        <div id="locationsGrid" class="locations-grid"></div>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: HỒ SƠ NPC & NHÓM NHẠC NOVA
+         ========================================================= -->
+    <section id="tab-npcs" class="tab-panel">
+      <section class="section-block frosted-block">
+        <div class="block-bg-layer" aria-hidden="true"></div>
+        <div class="section-header">
+          <span class="section-kicker">𝜗ৎ THẾ GIỚI THƯỢNG LƯU &amp; VANCE GLOBAL APAC ౨ৎ</span>
+          <h2 class="section-title">₊˚⊹ ᰔ Hồ Sơ Nhân Vật Phụ, Bạn Tình Cũ &amp; NOVA</h2>
+          <p class="section-sub">────୨ৎ──── Mọi NPC đều có tham vọng, tự trọng và lịch trình độc lập ────୨ৎ────</p>
+        </div>
+
+        <div class="npc-filter-bar" role="tablist" aria-label="Lọc nhóm nhân vật">
+          <button type="button" class="pill-btn npc-filter-btn active" data-filter="all">✦ Tất cả</button>
+          <button type="button" class="pill-btn npc-filter-btn" data-filter="inner">𐙚 Thân tín &amp; Gia bộc</button>
+          <button type="button" class="pill-btn npc-filter-btn" data-filter="rivals">♡ Tình nhân cũ &amp; Bvlgari</button>
+          <button type="button" class="pill-btn npc-filter-btn" data-filter="vance">𝄞 NOVA &amp; Nghệ thuật</button>
+          <button type="button" class="pill-btn npc-filter-btn" data-filter="family">♛ Gia tộc &amp; Đối thủ</button>
+        </div>
+
+        <div id="npcGrid" class="npc-grid"></div>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: SƠ ĐỒ QUAN HỆ SVG PINBOARD
+         ========================================================= -->
+    <section id="tab-board" class="tab-panel">
+      <section class="section-block frosted-block">
+        <div class="block-bg-layer" aria-hidden="true"></div>
+        <div class="section-header">
+          <span class="section-kicker">𝜗ৎ RELATIONSHIP PINBOARD · MẠNG LƯỚI THƯỢNG HẢI ౨ৎ</span>
+          <h2 class="section-title">₊˚⊹ ᰔ Sơ Đồ Nối Dây Quyền Lực, Nghệ Thuật &amp; Bvlgari</h2>
+          <p class="section-sub">────୨ৎ──── Chạm vào từng thẻ ghi chú để lọc dây nối liên quan ────୨ৎ────</p>
+        </div>
+
+        <div class="board-toolbar">
+          <button type="button" id="btnResetBoard" class="pill-btn">↺ Hiện tất cả dây nối</button>
+          <div class="board-legend">
+            <span class="legend-item"><i class="legend-dot dot-power"></i> Quyền lực / Gia tộc</span>
+            <span class="legend-item"><i class="legend-dot dot-art"></i> Vance Global / Nghệ thuật</span>
+            <span class="legend-item"><i class="legend-dot dot-private"></i> Bvlgari / Tân Thiên Địa</span>
+          </div>
+        </div>
+
+        <div id="boardCanvas" class="board-canvas">
+          <svg id="wiresSvg" class="wires-svg" aria-hidden="true"></svg>
+          <div id="wireLabels" class="wire-labels" aria-hidden="true"></div>
+
+          <!-- CÁC NODE TRÊN PINBOARD -->
+          <button type="button" id="node-giatoc" class="board-node node-family" style="left: 14%; top: 15%;">
+            <span class="node-pin"></span>
+            <div class="node-thumb" data-thumb="giatoc"><span>周氏</span></div>
+            <div class="node-text">
+              <strong>Chu Tấn Thành &amp; Minh Triết</strong>
+              <small>Nhánh phụ · Trục lợi IPO</small>
+            </div>
+          </button>
+
+          <button type="button" id="node-mamakinh" class="board-node node-private" style="left: 15%; top: 50%;">
+            <span class="node-pin"></span>
+            <div class="node-thumb" data-thumb="mamakinh"><span>陈敬</span></div>
+            <div class="node-text">
+              <strong>Mama Trần &amp; Kính Thi</strong>
+              <small>Penthouse Tân Thiên Địa</small>
+            </div>
+          </button>
+
+          <button type="button" id="node-nghiemhuc" class="board-node node-power" style="left: 22%; top: 82%;">
+            <span class="node-pin"></span>
+            <div class="node-thumb" data-thumb="nghiemhuc"><span>严旭</span></div>
+            <div class="node-text">
+              <strong>Nghiêm Húc</strong>
+              <small>Thư ký trưởng · Tuyệt đối trung thành</small>
+            </div>
+          </button>
+
+          <button type="button" id="node-luc" class="board-node node-center" style="left: 50%; top: 48%;">
+            <span class="node-pin"></span>
+            <div class="node-thumb" data-thumb="luc"><span>周承陆</span></div>
+            <div class="node-text">
+              <strong>Chu Thừa Lục (Luc)</strong>
+              <small>Phó Chủ tịch Vance · Thiên tài Piano</small>
+            </div>
+          </button>
+
+          <button type="button" id="node-user" class="board-node node-user" style="left: 50%; top: 16%;">
+            <span class="node-pin"></span>
+            <div class="node-thumb" data-thumb="user"><span>YOU</span></div>
+            <div class="node-text">
+              <strong>{{user}}</strong>
+              <small>Nhân tố biến số · Bắt đầu từ 15/02</small>
+            </div>
+          </button>
+
+          <button type="button" id="node-bachtuan" class="board-node node-private" style="left: 83%; top: 18%;">
+            <span class="node-pin"></span>
+            <div class="node-thumb" data-thumb="bachtuan"><span>白旬</span></div>
+            <div class="node-text">
+              <strong>Bạch Tuần</strong>
+              <small>Đỉnh lưu · Hình mẫu hợp gu</small>
+            </div>
+          </button>
+
+          <button type="button" id="node-gianchieu" class="board-node node-private" style="left: 85%; top: 46%;">
+            <span class="node-pin"></span>
+            <div class="node-thumb" data-thumb="gianchieu"><span>简昭</span></div>
+            <div class="node-text">
+              <strong>Giản Chiêu</strong>
+              <small>Siêu mẫu VOGUE · Biết điều</small>
+            </div>
+          </button>
+
+          <button type="button" id="node-nova" class="board-node node-art" style="left: 51%; top: 84%;">
+            <span class="node-pin"></span>
+            <div class="node-thumb" data-thumb="nova"><span>NOVA</span></div>
+            <div class="node-text">
+              <strong>NOVA (Tống Dục · Kieran · Đạo Hiền)</strong>
+              <small>Dự án 200M USD · SUPERNOVA</small>
+            </div>
+          </button>
+
+          <button type="button" id="node-kyluong" class="board-node node-art" style="left: 82%; top: 76%;">
+            <span class="node-pin"></span>
+            <div class="node-thumb" data-thumb="kyluong"><span>纪良</span></div>
+            <div class="node-text">
+              <strong>Kỷ Lương</strong>
+              <small>Cello Geneva · Follow thứ 11</small>
+            </div>
+          </button>
+
+          <button type="button" id="node-uongbacvan" class="board-node node-art" style="left: 19%; top: 32%;">
+            <span class="node-pin"></span>
+            <div class="node-thumb" data-thumb="uongbacvan"><span>博文</span></div>
+            <div class="node-text">
+              <strong>Uông Bác Văn</strong>
+              <small>Nhị phiên Dạ Yến · Thay Tạ Tri Viễn</small>
+            </div>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: MẪU HỒ SƠ {{USER}} & MÔ PHỎNG LỆNH !IG / !WECHAT / !TOMTAT
+         ========================================================= -->
+    <section id="tab-system" class="tab-panel">
+
+      <!-- BLOCK GIẢ LẬP LỆNH !IG / !WECHAT / !TOMTAT -->
+      <section class="section-block frosted-block">
+        <div class="block-bg-layer" aria-hidden="true"></div>
+        <div class="section-header">
+          <span class="section-kicker">𝜗ৎ HỆ THỐNG LỆNH TƯƠNG TÁC TRONG CHAT ౨ৎ</span>
+          <h2 class="section-title">₊˚⊹ ᰔ Xem Trước Giao Diện !ig, !wechat &amp; !tomtat</h2>
+          <p class="section-sub">────୨ৎ──── Gõ trực tiếp các lệnh này trong khung chat roleplay để kích hoạt ────୨ৎ────</p>
+        </div>
+
+        <div class="command-tabs-row">
+          <button type="button" class="pill-btn sim-tab-btn active" data-sim="ig">
+            <code>!ig</code> · Instagram @666_999
+          </button>
+          <button type="button" class="pill-btn sim-tab-btn" data-sim="wechat">
+            <code>!wechat</code> · Hộp thư Thượng Hải
+          </button>
+          <button type="button" class="pill-btn sim-tab-btn" data-sim="tomtat">
+            <code>!tomtat</code> · Hệ thống HUD 2-Block
+          </button>
+        </div>
+
+        <div id="simViewport" class="sim-viewport frosted-card"></div>
+      </section>
+
+      <!-- BLOCK TẠO & COPY MẪU HỒ SƠ {{USER}} -->
+      <section class="section-block frosted-block">
+        <div class="block-bg-layer" aria-hidden="true"></div>
+        <div class="section-header">
+          <span class="section-kicker">𝜗ৎ KHỞI TẠO TURN 1 KHÔNG CỐ ĐỊNH ౨ৎ</span>
+          <h2 class="section-title">₊˚⊹ ᰔ Trình Tạo &amp; Copy Hồ Sơ Định Danh {{user}}</h2>
+          <p class="section-sub">────୨ৎ──── Điền nhanh bên trái để tự chèn vào mẫu chuẩn, hoặc Copy trực tiếp mẫu bên phải ────୨ৎ────</p>
+        </div>
+
+        <div class="builder-grid">
+          <!-- Form nhập nhanh -->
+          <form id="profileForm" class="frosted-card builder-form">
+            <div class="form-header-row">
+              <h3>⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Điền Nhanh Hồ Sơ 𐙚</h3>
+              <button type="button" id="btnResetForm" class="mini-pill-btn">↺ Đặt lại</button>
+            </div>
+
+            <div class="form-field">
+              <label for="fName">Họ và tên nhân vật</label>
+              <input id="fName" type="text" placeholder="VD: Thẩm Yến / Cố Hoài..." />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="fAge">Tuổi</label>
+                <input id="fAge" type="text" placeholder="VD: 24 tuổi" />
+              </div>
+              <div class="form-field">
+                <label for="fGender">Giới tính / Vị trí</label>
+                <select id="fGender">
+                  <option value="Nam (Top khi đi cùng Lục)">Nam (Top khi đi cùng Lục)</option>
+                  <option value="Nữ">Nữ</option>
+                  <option value="Khác (Top)">Khác (Top)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="fStatus">Thân phận, Gốc gác Gia thế &amp; Quan hệ khởi điểm</label>
+              <textarea id="fStatus" rows="2" placeholder="VD: Thái tử gia nhà họ Thẩm (gốc gác ngang hoặc to hơn Chu gia) / Bạn tình mới tại Bvlgari / Nhạc công giao hưởng..."></textarea>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="fBody">Chiều cao &amp; Vóc dáng</label>
+                <input id="fBody" type="text" placeholder="VD: 1m88 săn chắc, ngón tay thon dài đeo nhẫn bạc" />
+              </div>
+              <div class="form-field">
+                <label for="fScent">Mùi hương đặc trưng</label>
+                <input id="fScent" type="text" placeholder="VD: Champagne lạnh, gỗ trầm, bạc hà" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="fFace">Đường nét gương mặt &amp; Khí chất</label>
+              <input id="fFace" type="text" placeholder="VD: Tóc đen vuốt ngược rủ vài lọn lơi, sống mũi cao, mắt sâu sắc lạnh, da trắng lạnh" />
+            </div>
+
+            <div class="form-field">
+              <label for="fPersonality">Tính cách &amp; Khẩu vị tương tác với Lục</label>
+              <textarea id="fPersonality" rows="2" placeholder="VD: Lịch thiệp quý tộc nhưng miệng tiện sắc sảo, có máu S thích cưỡng ép giả vờ kết hợp dỗ dành"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="fValue">Tài năng / Giá trị lợi ích đem lại cho Lục</label>
+              <input id="fValue" type="text" placeholder="VD: Nắm quyền phân phối rạp châu Âu / Khéo léo chiều lòng trên giường" />
+            </div>
+
+            <div class="form-field">
+              <label for="fSecret">Bí mật cá nhân (Lục chưa biết ở Turn 1)</label>
+              <input id="fSecret" type="text" placeholder="VD: Người đứng sau thu mua cổ phần Tinh Nguyệt..." />
+            </div>
+
+            <div class="form-field">
+              <label for="fOpening">Bối cảnh Mở màn Turn 1 mong muốn</label>
+              <textarea id="fOpening" rows="2" placeholder="VD: Đêm 15/02 tại phòng Suite khách sạn Bvlgari / Buổi dạ tiệc Champagne... (Hoặc ghi: Tự động khớp theo hồ sơ)"></textarea>
+            </div>
+          </form>
+
+          <!-- Khung xem trước & Copy -->
+          <div class="frosted-card template-preview-card">
+            <div class="template-top-bar">
+              <span class="template-badge">𝜗ৎ BẢN SAO CHÉP CHUẨN HỆ THỐNG ౨ৎ</span>
+              <button type="button" id="btnCopy" class="pill-btn copy-pill">
+                📋 Copy mẫu hồ sơ
+              </button>
+            </div>
+            <p class="template-hint">
+              Dán nguyên khung bên dưới vào khung chat để AI dựng Cảnh mở màn (Turn 1) theo đúng hồ sơ của bạn:
+            </p>
+            <pre id="templateBox" class="template-box"></pre>
+          </div>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer frosted-bar">
+    <a id="mainSiteBottom" class="footer-link" href="#" target="_blank" rel="noopener noreferrer">
+      ← Quay về Website chính
+    </a>
+    <div class="footer-deco">
+      ‿̩͙⊱༒︎༻♱༺༒︎⊰‿̩͙
+    </div>
+    <p class="footer-caption">
+      Chu Thừa Lục (周承陆 · Luc) · Thượng Hải Hoa Lệ · Bvlgari &amp; Tân Thiên Địa ⁀➴ ♡
+    </p>
+  </footer>
+
+  <!-- Audio ngầm cho BGM Radio & Voice -->
+  <audio id="bgmAudio" preload="none" loop></audio>
+  <audio id="voiceAudio" preload="none"></audio>
+
+  <!-- Thông báo Toast -->
+  <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <!-- Modular Scripts (Thứ tự phụ thuộc chuẩn) -->
+  <script src="./js/config.js"></script>
+  <script src="./js/npcs-data.js"></script>
+  <script src="./js/theme-audio.js"></script>
+  <script src="./js/render.js"></script>
+  <script src="./js/board.js"></script>
+  <script src="./js/profile-builder.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
