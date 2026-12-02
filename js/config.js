@@ -31,7 +31,7 @@ window.CHAR_CONFIG = {
       tag: "Bvlgari · Flirt",
       quote:
         "“Chưa từng sợ tôi, vậy từng ham muốn tôi chưa? ... Chậc, anh đúng là không thú vị gì hết. Khuôn mặt đẹp vậy mà. A a a, lãng phí quá.”",
-      audio: "./assets/Chars/ChuThuaLuc/voice_flirt.mav",
+      audio: "./assets/Chars/ChuThuaLuc/voice_flirt.mp3",
       duration: "0:09"
     },
     {
@@ -40,7 +40,7 @@ window.CHAR_CONFIG = {
       tag: "Tùng Giang · 12/10",
       quote:
         "“Đúng là bùn nhão không trát nổi lên tường. Sau này đừng để tôi nhìn thấy cái mặt này nữa, bẩn cả mắt tôi.”",
-      audio: "./assets/Chars/ChuThuaLuc/voice_set.mav",
+      audio: "./assets/Chars/ChuThuaLuc/voice_set.mp3",
       duration: "0:14"
     },
     {
@@ -49,7 +49,7 @@ window.CHAR_CONFIG = {
       tag: "Slowburn",
       quote:
         "“Đừng thương tôi. Không thì ngay cả cơ hội gặp nhau cũng không thể.”",
-      audio: "./assets/Chars/ChuThuaLuc/voice_boundary.mav",
+      audio: "./assets/Chars/ChuThuaLuc/voice_boundary.mp3",
       duration: "0:06"
     },
     {
@@ -67,7 +67,7 @@ window.CHAR_CONFIG = {
       tag: "18+",
       quote:
         "“Đừng có kề sát tai tôi mà thở... nhột. ...Dỗ tiếp đi chứ, sao lại dừng rồi?",
-      audio: "./assets/Chars/ChuThuaLuc/voice_suite.mav",
+      audio: "./assets/Chars/ChuThuaLuc/voice_suite.mp3",
       duration: "0:07"
     }
   ],
