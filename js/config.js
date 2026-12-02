@@ -94,7 +94,7 @@ window.CHAR_CONFIG = {
 
   canonEvents: [
     {
-      date: "12/10 · Bvlgari & Phim trường Tùng Giang",
+      date: "11/10 · Bvlgari & Phim trường Tùng Giang",
       title: "Đuổi Kỳ An, Đêm Bạch Tuần & Chọn Uông Bác Văn",
       summary:
         "Giữa cuộc hoan lạc ở Bvlgari, Lục thẳng tay đuổi nam diễn viên tuyến ba Kỳ An (và phong sát luôn) vì õng ẹo vòi vai nhị phiên phim S+ “Dạ Yến”, gọi siêu mẫu Giản Chiêu tới phục vụ. Sáng hôm sau Bạch Tuần ghen tuông đột kích đè Lục trên sô pha kính một chiều. Chiều đó tại Tùng Giang, Lục gạch tên Tạ Tri Viễn, chọn Uông Bác Văn và tăng 30% lương cho toàn đoàn phim.",
