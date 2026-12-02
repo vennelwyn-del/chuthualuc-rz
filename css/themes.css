@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FILE 2/13 (BẢN KÍNH MỜ GLASSMORPHISM): css/themes.css
+   FILE 2/13 (FIX LAPTOP · ANDROID · IOS): css/themes.css
    2 Theme Điện Ảnh: ROXY NOIR & RICH LOOK + Độ Trong Kính Mờ Chuẩn Ảnh 2
    ========================================================================== */
 
@@ -12,7 +12,7 @@
   --radius-lg: 22px;
   --radius-pill: 999px;
 
-  --transition-theme: background-color 0.38s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+  --transition-theme: background-color 0.35s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease;
   --transition-ui: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -39,12 +39,12 @@ html[data-theme="roxy-noir"] {
   --bg-vignette: radial-gradient(circle at center, transparent 48%, rgba(11, 11, 14, 0.72) 100%);
 
   /* Bề mặt Kính Mờ Trong Suốt (Frosted Glass) */
-  --bg-bar: rgba(16, 17, 23, 0.46);
+  --bg-bar: rgba(16, 17, 23, 0.48);
   --bg-block: linear-gradient(145deg, rgba(28, 29, 38, 0.48) 0%, rgba(12, 13, 18, 0.36) 100%);
   --bg-card: linear-gradient(155deg, rgba(241, 237, 230, 0.08) 0%, rgba(15, 16, 22, 0.32) 100%);
-  --bg-card-strong: rgba(16, 17, 24, 0.34);
+  --bg-card-strong: rgba(16, 17, 24, 0.36);
   --bg-card-hover: rgba(160, 31, 45, 0.24);
-  --bg-input: rgba(11, 11, 14, 0.45);
+  --bg-input: rgba(11, 11, 14, 0.46);
   --bg-polaroid: linear-gradient(165deg, rgba(35, 36, 46, 0.62) 0%, rgba(11, 11, 14, 0.68) 100%);
   --bg-quote: rgba(160, 31, 45, 0.20);
   --bg-warning: rgba(159, 213, 200, 0.11);
@@ -61,6 +61,7 @@ html[data-theme="roxy-noir"] {
   /* Điểm nhấn & Viền Kính Sáng Mảnh */
   --accent: #A01F2D;
   --accent-alt: #9FD5C8;
+  --accent-secondary: #9FD5C8;
   --accent-flash: #B76CDE;
   --decor-silver: #C8CDD2;
   --accent-soft: rgba(160, 31, 45, 0.26);
@@ -136,12 +137,12 @@ html[data-theme="rich-look"] {
   --bg-vignette: radial-gradient(circle at center, transparent 48%, rgba(13, 13, 13, 0.72) 100%);
 
   /* Bề mặt Kính Mờ Ấm */
-  --bg-bar: rgba(26, 20, 16, 0.48);
+  --bg-bar: rgba(26, 20, 16, 0.50);
   --bg-block: linear-gradient(145deg, rgba(52, 38, 29, 0.48) 0%, rgba(18, 14, 12, 0.38) 100%);
   --bg-card: linear-gradient(155deg, rgba(232, 220, 192, 0.08) 0%, rgba(28, 20, 16, 0.32) 100%);
-  --bg-card-strong: rgba(34, 25, 20, 0.36);
+  --bg-card-strong: rgba(34, 25, 20, 0.38);
   --bg-card-hover: rgba(200, 169, 107, 0.22);
-  --bg-input: rgba(13, 13, 13, 0.46);
+  --bg-input: rgba(13, 13, 13, 0.48);
   --bg-polaroid: linear-gradient(165deg, rgba(56, 40, 31, 0.62) 0%, rgba(13, 13, 13, 0.70) 100%);
   --bg-quote: rgba(200, 169, 107, 0.16);
   --bg-warning: rgba(139, 115, 85, 0.18);
@@ -156,6 +157,7 @@ html[data-theme="rich-look"] {
 
   --accent: #C8A96B;
   --accent-alt: #C8A96B;
+  --accent-secondary: #8B7355;
   --accent-flash: #E8DCC0;
   --decor-silver: #C8A96B;
   --accent-soft: rgba(200, 169, 107, 0.22);
@@ -206,7 +208,7 @@ html[data-theme="rich-look"] {
 }
 
 /* ==========================================================================
-   ÁP DỤNG FONT MẶC ĐỊNH EB GARAMOND & CHUẨN TOÀN CỤC
+   ÁP DỤNG FONT MẶC ĐỊNH EB GARAMOND & KHỬ RĂNG CƯA TRÊN MAC/IOS
    ========================================================================== */
 html {
   font-family: var(--font-main);
@@ -214,7 +216,8 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg-page);
   color: var(--text-primary);
-  transition: var(--transition-theme);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body,

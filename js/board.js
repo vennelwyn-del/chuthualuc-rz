@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FILE 11/13: js/board.js
-   Sơ Đồ Quan Hệ SVG Pinboard: Vẽ Đường Cong Bézier, Focus/Dimming & Sync Tab
+   FILE 11/13 (FIX LAPTOP · ANDROID · IOS): js/board.js
+   Sơ Đồ Quan Hệ SVG Pinboard: ResizeObserver, Chống Cắt Nhãn Mép & Touch Mobile
    ========================================================================== */
 
 (function () {
@@ -59,7 +59,7 @@
       lbl.classList.toggle("dimmed", !hit);
     });
 
-    // Trên mobile (dây SVG ẩn), hiển thị tóm tắt dây nối bằng Toast
+    // Trên màn hình nhỏ (dây SVG ẩn), hiển thị tóm tắt liên kết gọn qua Toast
     if (window.innerWidth <= 900 && typeof window.showToast === "function") {
       const relatedLabels = [];
       edges.forEach((edge) => {
@@ -68,7 +68,13 @@
         }
       });
       if (relatedLabels.length > 0) {
-        window.showToast(relatedLabels.slice(0, 2).join(" · "));
+        const nodeNameEl = document.querySelector(`#${nodeId} .node-text strong`);
+        const nodeName = nodeNameEl ? nodeNameEl.textContent : "Thẻ";
+        const msg =
+          relatedLabels.length <= 2
+            ? `${nodeName}: ${relatedLabels.join(" · ")}`
+            : `Đang lọc ${relatedLabels.length} dây nối của ${nodeName}`;
+        window.showToast(msg);
       }
     }
   }
@@ -88,7 +94,7 @@
     svg.innerHTML = "";
     labelsLayer.innerHTML = "";
 
-    // Trên màn hình nhỏ chuyển sang lưới card nên không vẽ dây SVG
+    // Trên màn hình nhỏ (<= 900px) chuyển sang lưới card nên ẩn dây SVG
     if (window.innerWidth <= 900) return;
 
     edges.forEach((edge, idx) => {
@@ -115,14 +121,22 @@
       const qy = my + (dx / len) * bend;
 
       const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      path.setAttribute("d", `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${qx.toFixed(1)} ${qy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+      path.setAttribute(
+        "d",
+        `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${qx.toFixed(1)} ${qy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`
+      );
       path.setAttribute("class", `wire-path type-${edge.type || "private"}`);
       path.setAttribute("data-edge-idx", String(idx));
       svg.appendChild(path);
 
       // Tọa độ điểm giữa thực trên đường cong Bézier bậc 2 (t = 0.5)
-      const lx = 0.25 * x1 + 0.5 * qx + 0.25 * x2;
-      const ly = 0.25 * y1 + 0.5 * qy + 0.25 * y2;
+      const rawLx = 0.25 * x1 + 0.5 * qx + 0.25 * x2;
+      const rawLy = 0.25 * y1 + 0.5 * qy + 0.25 * y2;
+
+      // Kẹp tọa độ nhãn trong vùng an toàn để không bị mép bảng cắt chữ
+      const padX = Math.min(84, canvasRect.width * 0.12);
+      const lx = Math.max(padX, Math.min(canvasRect.width - padX, rawLx));
+      const ly = Math.max(18, Math.min(canvasRect.height - 18, rawLy));
 
       const labelEl = document.createElement("div");
       labelEl.className = "wire-label";
@@ -139,6 +153,11 @@
       focusedNodeId = null;
       applyFocus(current);
     }
+  }
+
+  function scheduleDraw() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(drawBoardWires, 90);
   }
 
   function bindBoardEvents() {
@@ -162,15 +181,20 @@
     const canvas = document.getElementById("boardCanvas");
     if (canvas) {
       canvas.addEventListener("click", (e) => {
-        if (e.target === canvas || e.target.id === "wiresSvg") {
+        if (e.target === canvas || e.target.id === "wiresSvg" || e.target.id === "wireLabels") {
           clearFocus();
         }
       });
+
+      if ("ResizeObserver" in window) {
+        const ro = new ResizeObserver(() => scheduleDraw());
+        ro.observe(canvas);
+      }
     }
 
-    window.addEventListener("resize", () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(drawBoardWires, 120);
+    window.addEventListener("resize", scheduleDraw);
+    window.addEventListener("orientationchange", () => {
+      setTimeout(drawBoardWires, 180);
     });
 
     if (document.fonts && document.fonts.ready) {
