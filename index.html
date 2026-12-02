@@ -2,7 +2,10 @@
 <html lang="vi" data-theme="roxy-noir">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B0E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Chu Thừa Lục (周承陆) · Hồ Sơ &amp; Thượng Hải Hoa Lệ</title>
   <meta name="description" content="Hồ sơ lưu trữ cá nhân của Chu Thừa Lục (Luc) — Thiên tài Piano cổ điển &amp; Phó Chủ tịch Vance Global APAC." />
 
@@ -35,6 +38,7 @@
         loop
         muted
         playsinline
+        webkit-playsinline
         disablePictureInPicture
         controlsList="nodownload nofullscreen noremoteplayback"
         preload="auto"
@@ -382,11 +386,9 @@
           <p class="section-sub">────୨ৎ──── Lý trí tuyệt đối · Sạch sẽ cực đoan · Chậm mở lòng ────୨ৎ────</p>
         </div>
 
-
-          <div class="frosted-card matrix-card">
-            <h3 class="card-heading">𝜗ৎ Bộ Lọc Thẩm Mỹ &amp; Ranh Giới Giường Chiếu ౨ৎ</h3>
-            <div id="tasteVsDealbreakers" class="taste-matrix"></div>
-          </div>
+        <div class="frosted-card matrix-card" style="max-width: 900px; margin: 0 auto;">
+          <h3 class="card-heading">𝜗ৎ Bộ Lọc Thẩm Mỹ &amp; Ranh Giới Giường Chiếu ౨ৎ</h3>
+          <div id="tasteVsDealbreakers" class="taste-matrix"></div>
         </div>
       </section>
 
@@ -616,7 +618,7 @@
     </p>
   </footer>
 
-  <audio id="bgmAudio" preload="none" loop></audio>
+  <audio id="bgmAudio" preload="metadata" loop></audio>
   <audio id="voiceAudio" preload="none"></audio>
 
   <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FILE 8/13 (CẬP NHẬT PROMPT 02/12): js/npcs-data.js
+   FILE 8/13 (ĐÃ RÀ CHUẨN): js/npcs-data.js
    Dữ liệu NPC đầy đủ: Thân tín, Đúng 3 bạn tình quá khứ, NOVA, Amory Vance & Gia tộc
    ========================================================================== */
 
@@ -236,7 +236,7 @@ window.BOARD_EDGES = [
     from: "node-luc",
     to: "node-nova",
     type: "art",
-    label: "trăm triệu USD · Giám chế SUPERNOVA",
+    label: "Dự án trăm triệu USD · Giám chế SUPERNOVA",
     bend: 30
   },
   {

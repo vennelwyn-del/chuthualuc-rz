@@ -1,5 +1,6 @@
 /* ==========================================================================
-   FILE 13/13 (BẢN FULL CHUẨN): js/main.js
+   FILE 13/13 (FIX LAPTOP · ANDROID · IOS): js/main.js
+   Gate Video Tương Thích Safari iOS, Chống Lỗi Audio, Scroll Offset & Touch Safe
    ========================================================================== */
 
 (function () {
@@ -26,7 +27,7 @@
   }
 
   /* ========================================================================
-     1. CHUYỂN TAB CHÍNH + REVEAL NỘI DUNG TRONG TAB
+     1. CHUYỂN TAB CHÍNH + CUỘN TRỪ CHIỀU CAO TOPBAR
      ======================================================================== */
   function revealInsidePanel(panel) {
     if (!panel) return;
@@ -54,7 +55,7 @@
 
     if (targetId === "tab-board" && window.LucBoard) {
       requestAnimationFrame(() => {
-        setTimeout(() => window.LucBoard.draw(), 60);
+        setTimeout(() => window.LucBoard.draw(), 110);
       });
     }
 
@@ -62,9 +63,11 @@
       setTimeout(() => {
         const sec = document.getElementById(scrollSectionId);
         if (sec) {
-          sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          const headerOffset = window.innerWidth > 640 ? 84 : 16;
+          const topPos = sec.getBoundingClientRect().top + window.scrollY - headerOffset;
+          window.scrollTo({ top: Math.max(0, topPos), behavior: "smooth" });
         }
-      }, 90);
+      }, 110);
     }
   }
 
@@ -78,24 +81,50 @@
   }
 
   /* ========================================================================
-     2. VIDEO INTRO FULL MÀN HÌNH & NÚT BẬT TIẾNG VIDEO TẠI GATE
+     2. VIDEO INTRO FULL MÀN HÌNH & BẬT TIẾNG CHUẨN SAFARI IOS / ANDROID / LAP
      ======================================================================== */
   function initGateVideo() {
+    const gate = document.getElementById("cinemaGate");
     const videoEl = document.getElementById("gateVideo");
     const btnSound = document.getElementById("btnGateVideoSound");
     const cfg = window.CHAR_CONFIG || {};
     const videoSrc = cfg.media && cfg.media.gateVideo;
     let gateSoundOn = false;
+    let videoErrored = !videoSrc;
 
     if (!videoEl) return;
 
+    // Bắt buộc đặt trước khi gán src để Safari iOS luôn phát inline
+    videoEl.muted = true;
+    videoEl.defaultMuted = true;
+    videoEl.playsInline = true;
+    videoEl.setAttribute("playsinline", "");
+    videoEl.setAttribute("webkit-playsinline", "");
+
     if (videoSrc) {
-      videoEl.src = videoSrc;
-      videoEl.load();
-      videoEl.play().catch(() => {});
       videoEl.onerror = () => {
+        videoErrored = true;
         console.warn("[ChuThuaLuc] Không tải được video Gate tại:", videoSrc);
       };
+      videoEl.onloadeddata = () => {
+        videoErrored = false;
+      };
+      videoEl.src = videoSrc;
+      videoEl.load();
+      const playPromise = videoEl.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {});
+      }
+
+      // Dự phòng nếu iPhone bật Chế độ nguồn điện thấp chặn autoplay lúc đầu
+      if (gate) {
+        const wakeVideo = () => {
+          if (videoEl.paused && !gate.classList.contains("is-hidden")) {
+            videoEl.play().catch(() => {});
+          }
+        };
+        gate.addEventListener("pointerdown", wakeVideo, { once: true, passive: true });
+      }
     }
 
     if (btnSound) {
@@ -104,27 +133,42 @@
 
         if (gateSoundOn) {
           btnSound.textContent = "🔊 Tiếng Video: Bật";
-          videoEl.muted = false;
-          videoEl.volume = 1.0;
-          videoEl.play().catch(() => {});
-          window.showToast("Đã bật tiếng Video Intro");
 
-          // Sau 450ms mới kiểm tra xem video có track âm thanh gốc không
-          setTimeout(() => {
-            if (!gateSoundOn) return;
-            const hasVideoAudio =
-              Boolean(videoEl.mozHasAudio) ||
-              (typeof videoEl.webkitAudioDecodedByteCount === "number" &&
-                videoEl.webkitAudioDecodedByteCount > 0) ||
-              Boolean(videoEl.audioTracks && videoEl.audioTracks.length > 0);
-
-            if (!hasVideoAudio && window.LucThemeAudio) {
+          // Nếu chưa có file video hợp lệ -> phát đồng bộ nhạc Piano Steinway ngay
+          if (videoErrored || videoEl.readyState === 0) {
+            if (window.LucThemeAudio) {
               window.LucThemeAudio.startBgmIfStopped();
             }
-          }, 450);
+            return;
+          }
+
+          // Mở khóa tiếng video chuẩn cho cả Safari iOS và Chrome/Android
+          videoEl.removeAttribute("muted");
+          videoEl.defaultMuted = false;
+          videoEl.muted = false;
+          videoEl.volume = 1.0;
+          const p = videoEl.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {});
+          }
+          window.showToast("Đã bật tiếng Video Intro");
+
+          // Kiểm tra nếu trình duyệt xác nhận video không có track tiếng gốc
+          setTimeout(() => {
+            if (!gateSoundOn) return;
+            const definitelySilent =
+              (typeof videoEl.webkitAudioDecodedByteCount === "number" &&
+                videoEl.webkitAudioDecodedByteCount === 0) ||
+              videoEl.mozHasAudio === false;
+
+            if (definitelySilent && window.LucThemeAudio) {
+              window.LucThemeAudio.startBgmIfStopped();
+            }
+          }, 500);
         } else {
           btnSound.textContent = "🔇 Tiếng Video: Tắt";
           videoEl.muted = true;
+          videoEl.defaultMuted = true;
           if (window.LucThemeAudio) {
             window.LucThemeAudio.stopBgm();
           }
@@ -155,6 +199,7 @@
 
       if (videoEl) {
         videoEl.muted = true;
+        videoEl.defaultMuted = true;
       }
       if (btnSound) {
         btnSound.textContent = "🔇 Tiếng Video: Tắt";
@@ -210,6 +255,8 @@
         gate.classList.remove("is-hidden", "is-opening");
         document.body.classList.add("gate-locked");
         if (videoEl) {
+          videoEl.muted = true;
+          videoEl.defaultMuted = true;
           videoEl.play().catch(() => {});
         }
       });
@@ -221,7 +268,7 @@
      ======================================================================== */
   function initCursorSpotlight() {
     const spot = document.getElementById("cursorSpotlight");
-    if (!spot || window.matchMedia("(hover: none)").matches) return;
+    if (!spot || window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
 
     let mouseX = -500;
     let mouseY = -500;

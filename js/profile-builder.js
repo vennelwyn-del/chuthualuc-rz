@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FILE 12/13 (CẬP NHẬT PROMPT 02/12): js/profile-builder.js
-   Mẫu Hồ Sơ Định Danh Cá Nhân BL Chuẩn Hệ Thống + Nút Copy + Khung Hình
+   FILE 12/13 (FIX LAPTOP · ANDROID · IOS): js/profile-builder.js
+   Mẫu Hồ Sơ BL Chuẩn Hệ Thống + Fix Copy Clipboard & WebView trên iOS/Android
    ========================================================================== */
 
 (function () {
@@ -123,25 +123,55 @@
   }
 
   async function copyTemplate() {
+    let copied = false;
+
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(RAW_TEMPLATE_TEXT);
-      } else {
-        throw new Error("Clipboard fallback");
+        copied = true;
       }
     } catch (_) {
+      copied = false;
+    }
+
+    if (!copied) {
       const temp = document.createElement("textarea");
       temp.value = RAW_TEMPLATE_TEXT;
+      temp.setAttribute("readonly", "");
       temp.style.position = "fixed";
+      temp.style.top = "0";
+      temp.style.left = "0";
+      temp.style.width = "2em";
+      temp.style.height = "2em";
+      temp.style.padding = "0";
+      temp.style.border = "none";
+      temp.style.outline = "none";
+      temp.style.background = "transparent";
       temp.style.opacity = "0";
+      temp.style.fontSize = "16px"; // Chống iOS tự phóng to khi focus
       document.body.appendChild(temp);
+
+      try {
+        temp.focus({ preventScroll: true });
+      } catch (_) {
+        temp.focus();
+      }
       temp.select();
-      document.execCommand("copy");
+      try {
+        temp.setSelectionRange(0, temp.value.length);
+        copied = document.execCommand("copy");
+      } catch (_) {
+        copied = false;
+      }
       document.body.removeChild(temp);
     }
 
     if (typeof window.showToast === "function") {
-      window.showToast("Đã copy Mẫu Hồ Sơ BL {{user}} — Dán vào khung chat để điền!");
+      window.showToast(
+        copied
+          ? "Đã copy Mẫu Hồ Sơ BL {{user}} — Dán vào khung chat để điền!"
+          : "Hãy bấm 'Xem dạng văn bản thô' để bôi đen copy thủ công nhé!"
+      );
     }
   }
 
