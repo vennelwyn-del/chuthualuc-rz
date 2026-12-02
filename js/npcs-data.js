@@ -30,7 +30,7 @@ window.NPCS_DATA = [
     avatar: "./assets/Chars/ChuThuaLuc/npc_mamakinh.png",
     fallback: "陈敬",
     desc:
-      "Hai người phụ nữ duy trì sự vô trùng hoàn hảo và hương hoa phong lan tại căn Penthouse 600m² Tân Thiên Địa.",
+      "Hai người phụ nữ duy trì sự vô trùng hoàn hảo và hương hoa phong lan tại căn Penthouse Tân Thiên Địa.",
     detail:
       "Kính Thi phụ trách âu phục Savile Row và măng tô dạ đen. Riêng trước mặt Mama Trần, Lục luôn xưng “con” đầy lễ phép và mềm mỏng."
   },
@@ -67,7 +67,7 @@ window.NPCS_DATA = [
   {
     id: "tongsduc",
     category: "vance",
-    categoryLabel: "NOVA · Dự án 200 triệu USD",
+    categoryLabel: "NOVA · Dự án trăm triệu USD",
     name: "Tống Dục",
     hanzi: "宋昱",
     age: "22 tuổi · Nam",
@@ -82,7 +82,7 @@ window.NPCS_DATA = [
   {
     id: "kieran",
     category: "vance",
-    categoryLabel: "NOVA · Dự án 200 triệu USD",
+    categoryLabel: "NOVA · Dự án trăm triệu USD",
     name: "Kieran Sterling",
     hanzi: "基兰",
     age: "20 tuổi · Nam",
@@ -97,7 +97,7 @@ window.NPCS_DATA = [
   {
     id: "daohien",
     category: "vance",
-    categoryLabel: "NOVA · Dự án 200 triệu USD",
+    categoryLabel: "NOVA · Dự án trăm triệu USD",
     name: "Khương Đạo Hiền",
     hanzi: "姜道贤",
     age: "21 tuổi · Nam",
