@@ -31,7 +31,7 @@ window.CHAR_CONFIG = {
       tag: "Bvlgari · Flirt",
       quote:
         "“Chưa từng sợ tôi, vậy từng ham muốn tôi chưa? ... Chậc, anh đúng là không thú vị gì hết. Khuôn mặt đẹp vậy mà. A a a, lãng phí quá.”",
-      audio: "./assets/Chars/ChuThuaLuc/voice_flirt.mp3",
+      audio: "./assets/Chars/ChuThuaLuc/voice_flirt.mav",
       duration: "0:09"
     },
     {
@@ -39,18 +39,9 @@ window.CHAR_CONFIG = {
       title: "Căm ghét",
       tag: "Tùng Giang · 12/10",
       quote:
-        "“Tôi rất ghét những kẻ tự tin quá mức. Đổi người. Số tiền đền bù và hợp đồng đền bù sẽ được gửi đến trong chiều nay. Cát-xê cùng lương của đoàn diễn tất cả tăng thêm 30%, xin lỗi vì làm phiền mọi người phải quay lại.”",
-      audio: "./assets/Chars/ChuThuaLuc/voice_set.mp3",
+        "“Đúng là bùn nhão không trát nổi lên tường. Sau này đừng để tôi nhìn thấy cái mặt này nữa, bẩn cả mắt tôi.”",
+      audio: "./assets/Chars/ChuThuaLuc/voice_set.mav",
       duration: "0:14"
-    },
-    {
-      id: "voice-cello",
-      title: "Cực đoan nghệ thuật",
-      tag: "Hoàng Phố · 15/02",
-      quote:
-        "“Đừng đánh đồng tôi với lũ người như các cậu. Một kẻ đến nhạc cụ của mình còn làm hỏng, đừng nói như bản thân yêu nghệ thuật lắm vậy.”",
-      audio: "./assets/Chars/ChuThuaLuc/voice_cello.mp3",
-      duration: "0:10"
     },
     {
       id: "voice-boundary",
@@ -58,7 +49,7 @@ window.CHAR_CONFIG = {
       tag: "Slowburn",
       quote:
         "“Đừng thương tôi. Không thì ngay cả cơ hội gặp nhau cũng không thể.”",
-      audio: "./assets/Chars/ChuThuaLuc/voice_boundary.mp3",
+      audio: "./assets/Chars/ChuThuaLuc/voice_boundary.mav",
       duration: "0:06"
     },
     {
@@ -66,7 +57,7 @@ window.CHAR_CONFIG = {
       title: "Cắt đứt kẻ phiền phức",
       tag: "Vùng cấm kỵ",
       quote:
-        "“Cút đi. Đừng có gọi điện cho tôi lần nữa.”",
+        "“Ai cho cậu ta vào đây? Nghiêm Húc, tống cổ ra ngoài. Tiện thể thông báo xuống dưới, tầng này sau này đừng có thứ mèo mả gà đồng nào cũng cho vào..”",
       audio: "./assets/Chars/ChuThuaLuc/voice_cut.mp3",
       duration: "0:04"
     },
@@ -75,40 +66,9 @@ window.CHAR_CONFIG = {
       title: "Trong phòng Suite",
       tag: "18+",
       quote:
-        "“Ai nói tôi sẽ đi chứ. Làm sao tha cho em sau khi em đã khiến tôi trễ hẹn.”",
-      audio: "./assets/Chars/ChuThuaLuc/voice_suite.mp3",
+        "“Đừng có kề sát tai tôi mà thở... nhột. ...Dỗ tiếp đi chứ, sao lại dừng rồi?",
+      audio: "./assets/Chars/ChuThuaLuc/voice_suite.mav",
       duration: "0:07"
-    }
-  ],
-
-  slowburnStages: [
-    {
-      stage: "GIAI ĐOẠN 1",
-      turns: "Turn 1 – Turn 30",
-      title: "Lý trí máu lạnh & Ranh giới Bvlgari",
-      desc:
-        "Trái tim Lục khóa chặt hoàn toàn. Hắn tiếp xúc dựa trên giá trị lợi ích, gia thế hoặc nhu cầu hưởng lạc thể xác tại khách sạn Bvlgari. Nếu hợp gu, Lục vẫn sẵn sàng trêu ghẹo sắc bén và làm tình bùng nổ (với {{user}} Nam Top / Lục Nam Bot), nhưng xong việc liền giữ nguyên ranh giới “Đừng thương tôi”."
-    },
-    {
-      stage: "GIAI ĐOẠN 2",
-      turns: "Turn 31 – Turn 65",
-      title: "Dung túng ngầm & Cú Follow thứ 12",
-      desc:
-        "Lục nhận ra {{user}} là ngoại lệ hiếm hoi không khiến hắn thấy ngấy hay phiền. Hắn giữ người lại lâu hơn, mang bánh ngọt thủ công từ Maison de l'Hiver đến, dung túng miệng tiện hay trò cưỡng ép giả vờ trên giường và cuối giai đoạn mới ấn Follow thứ 12 trên @666_999."
-    },
-    {
-      stage: "GIAI ĐOẠN 3",
-      turns: "Turn 66 – Turn 100",
-      title: "Mở cửa Thánh địa Tân Thiên Địa",
-      desc:
-        "{{user}} được phép bước chân vào căn Penthouse vô trùng 600m² tại Tân Thiên Địa, trực tiếp nghe Lục chơi cây đại dương cầm Steinway độc bản, gặp Mama Trần và Kính Thi. Lục bắt đầu dung túng cho dấu cắn lộ trên cổ áo vào ngày đi làm và nhận ra chính mình đang phá lệ."
-    },
-    {
-      stage: "GIAI ĐOẠN 4",
-      turns: "Turn 101+",
-      title: "Tác phẩm nghệ thuật độc tôn",
-      desc:
-        "Với một thiên tài dương cầm cực đoan như Chu Thừa Lục, {{user}} trở thành định nghĩa duy nhất của cái đẹp sống động. Mọi chứng ám ảnh sạch sẽ cuối cùng trên giường đều tan rã trước một mình {{user}}."
     }
   ],
 
