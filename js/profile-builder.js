@@ -20,7 +20,7 @@
    ▸ Gợi ý 3: Thái tử gia / Tài phiệt / Đối tác thương trường có gốc gác ngang hoặc to hơn Lục
    ▸ Gợi ý 4: Thân phận tự chọn khác...]
 
-⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Ngoại hình, Hình thể & Mùi hương đặc trưng:
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Ngoại hình, & Mùi hương đặc trưng:
    • Chiều cao & Vóc dáng: [VD: 1m88 cao lớn săn chắc, ngón tay thon dài đeo nhẫn bạc & đồng hồ vàng...]
    • Đường nét gương mặt & Khí chất: [VD: Tóc đen nhánh vuốt ngược rủ vài lọn tóc lơi, sống mũi cao thẳng, đôi mắt sâu sắc lạnh, da trắng lạnh quý tộc...]
    • Mùi hương cơ thể: [VD: Hương rượu Champagne lạnh, gỗ trầm, bạc hà...]
@@ -29,13 +29,13 @@
 
 ,｡‎ꫂ᭪݁｡ II. TÍNH CÁCH, GIÁ TRỊ LỢI ÍCH & BỐI CẢNH MỞ MÀN ,,🪽་༘
 
-⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Tính cách & Khẩu vị tương tác với Lục:
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Tính cách & Tương tác với Lục:
    [VD: Bề ngoài lịch thiệp quý tộc nhưng miệng tiện sắc sảo / Biết làm nũng ngọt ngào kết hợp máu S thích cưỡng ép giả vờ có kỹ thuật trên giường / Ương bướng ngầm...]
 ⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Tài năng / Giá trị lợi ích đem lại cho Lục:
    [Thứ khiến kẻ thực dụng và cực đoan nghệ thuật như Lục chịu để mắt hoặc hợp tác với bạn]
-⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Bí mật cá nhân (Sương mù thông tin — Lục chưa biết lúc khởi đầu):
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Bí mật cá nhân:
    [Điều bạn đang giấu kín]
-⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Bối cảnh Mở màn (Không cố định — Tùy chỉnh 100% theo ý bạn):
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Bối cảnh Mở màn:
    [Nhập thời gian, địa điểm và tình huống mở màn bạn muốn (VD: Tại buổi dạ tiệc Champagne thượng lưu / Tại phòng đàn Piano tầng 72 Vance Global / Tại phòng Suite khách sạn Bvlgari...) — Hoặc ghi "Tự động khớp theo hồ sơ"]
 
       ‿̩͙⊱༒︎༻♱༺༒︎⊰‿̩͙`;
@@ -87,7 +87,7 @@
         </div>
 
         <div class="form-row-card">
-          <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Ngoại hình, Hình thể &amp; Mùi hương đặc trưng:</div>
+          <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Ngoại hình &amp; Mùi hương đặc trưng:</div>
           <div class="form-row-sublist">
             <div class="form-sub-item"><strong>• Chiều cao &amp; Vóc dáng:</strong> <span>[VD: 1m88 cao lớn săn chắc, ngón tay thon dài đeo nhẫn bạc &amp; đồng hồ vàng...]</span></div>
             <div class="form-sub-item"><strong>• Đường nét gương mặt &amp; Khí chất:</strong> <span>[VD: Tóc đen nhánh vuốt ngược rủ vài lọn tóc lơi, sống mũi cao thẳng, đôi mắt sâu sắc lạnh, da trắng lạnh quý tộc...]</span></div>
@@ -100,7 +100,7 @@
         <div class="form-sec-title">II. TÍNH CÁCH, GIÁ TRỊ LỢI ÍCH &amp; BỐI CẢNH MỞ MÀN</div>
 
         <div class="form-row-card">
-          <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Tính cách &amp; Khẩu vị tương tác với Lục:</div>
+          <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Tính cách &amp; Tương tác với Lục:</div>
           <div class="form-row-hint">[VD: Bề ngoài lịch thiệp quý tộc nhưng miệng tiện sắc sảo / Biết làm nũng ngọt ngào kết hợp máu S thích cưỡng ép giả vờ có kỹ thuật trên giường / Ương bướng ngầm...]</div>
         </div>
 
@@ -110,12 +110,12 @@
         </div>
 
         <div class="form-row-card">
-          <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Bí mật cá nhân (Sương mù thông tin — Lục chưa biết lúc khởi đầu):</div>
+          <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Bí mật cá nhân:</div>
           <div class="form-row-hint">[Điều bạn đang giấu kín]</div>
         </div>
 
         <div class="form-row-card">
-          <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Bối cảnh Mở màn (Không cố định — Tùy chỉnh 100% theo ý bạn):</div>
+          <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Bối cảnh Mở màn:</div>
           <div class="form-row-hint">[Nhập thời gian, địa điểm và tình huống mở màn bạn muốn (VD: Tại buổi dạ tiệc Champagne thượng lưu / Tại phòng đàn Piano tầng 72 Vance Global / Tại phòng Suite khách sạn Bvlgari...) — Hoặc ghi "Tự động khớp theo hồ sơ"]</div>
         </div>
       </div>
