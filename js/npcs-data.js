@@ -92,7 +92,7 @@ window.NPCS_DATA = [
     desc:
       "Xuất thân học viện âm nhạc hàn lâm, phong thái thâm trầm, điềm tĩnh và chuẩn mực.",
     detail:
-      "Một trong 3 mảnh ghép sống sót sau đêm tái thiết 13/10 tại tầng 72; tuyệt đối phục tùng tư duy giao hưởng và piano của Lục."
+      "Một trong 3 mảnh ghép sống sót sau đêm tái thiết 13/10 tại tầng 72; bị khuất phục hoàn toàn bởi đôi tai và chuyên môn của Lục."
   },
   {
     id: "kieran",
