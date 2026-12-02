@@ -1,17 +1,18 @@
 /* ==========================================================================
-   FILE 12/13 (BẢN MỚI): js/profile-builder.js
-   Hiển thị Form Hồ Sơ Thoáng Đẹp Chỉ Để Copy + Nút Copy Chuẩn Ký Tự + Khung Hình
+   FILE 12/13 (CẬP NHẬT PROMPT 02/12): js/profile-builder.js
+   Mẫu Hồ Sơ Định Danh Cá Nhân BL Chuẩn Hệ Thống + Nút Copy + Khung Hình
    ========================================================================== */
 
 (function () {
   const RAW_TEMPLATE_TEXT = `      ‿̩͙⊱༒︎༻♱༺༒︎⊰‿̩͙
-║ 𐙚 HỒ SƠ ĐỊNH DANH CÁ NHÂN — THƯỢNG HẢI HOA LỆ 𐙚 ║
+║ 𐙚 HỒ SƠ ĐỊNH DANH CÁ NHÂN — THƯỢNG HẢI HOA LỆ (BL) 𐙚 ║
       ˚────୨ৎ────ִֶָ
 
 ,˚˙✧˖° I. THÔNG TIN ĐỊNH DANH & GIA THẾ CỦA {{USER}} 𓂃 ࣪ ִֶָ🪽་༘࿐
 
 ⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Họ và tên: [Nhập họ tên nhân vật của bạn]
-⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Tuổi & Giới tính / Vị trí: [Tuổi | Nam (Mặc định Top khi đi cùng Lục) / Nữ / Khác]
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Tuổi: [Nhập tuổi]
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Giới tính & Vị trí cố định: Nam | Mặc định TOP (Công)
 ⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Thân phận, Gốc gác Gia thế & Mối quan hệ khởi điểm với Chu Thừa Lục:
    [Ghi rõ thân phận + Gốc gác gia thế của bạn (Bình thường / Giới giải trí / Hay Gia thế quyền lực to hơn cả Chu gia khiến Lục phải nhượng bộ vài phần?):
    ▸ Gợi ý 1: Tình nhân / Bạn tình của Lục tại Khách sạn Bvlgari
@@ -26,15 +27,15 @@
 
 ˚────୨ৎ────ִֶָ
 
-,｡‎ꫂ᭪݁｡ II. TÍNH CÁCH, GIÁ TRỊ LỢI ÍCH & BỐI CẢNH MỞ MÀN (TURN 1) ,,🪽་༘
+,｡‎ꫂ᭪݁｡ II. TÍNH CÁCH, GIÁ TRỊ LỢI ÍCH & BỐI CẢNH MỞ MÀN ,,🪽་༘
 
 ⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Tính cách & Khẩu vị tương tác với Lục:
    [VD: Bề ngoài lịch thiệp quý tộc nhưng miệng tiện sắc sảo / Biết làm nũng ngọt ngào kết hợp máu S thích cưỡng ép giả vờ có kỹ thuật trên giường / Ương bướng ngầm...]
 ⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Tài năng / Giá trị lợi ích đem lại cho Lục:
    [Thứ khiến kẻ thực dụng và cực đoan nghệ thuật như Lục chịu để mắt hoặc hợp tác với bạn]
-⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Bí mật cá nhân (Sương mù thông tin — Lục chưa biết ở Turn 1):
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Bí mật cá nhân (Sương mù thông tin — Lục chưa biết lúc khởi đầu):
    [Điều bạn đang giấu kín]
-⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Bối cảnh Mở màn Turn 1 (Không cố định — Tùy chỉnh 100% theo ý bạn):
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Bối cảnh Mở màn (Không cố định — Tùy chỉnh 100% theo ý bạn):
    [Nhập thời gian, địa điểm và tình huống mở màn bạn muốn (VD: Tại buổi dạ tiệc Champagne thượng lưu / Tại phòng đàn Piano tầng 72 Vance Global / Tại phòng Suite khách sạn Bvlgari...) — Hoặc ghi "Tự động khớp theo hồ sơ"]
 
       ‿̩͙⊱༒︎༻♱༺༒︎⊰‿̩͙`;
@@ -47,12 +48,12 @@
 
     view.innerHTML = `
       <div class="form-guide-card">
-        <div class="form-guide-title">💡 HƯỚNG DẪN &amp; LƯU Ý TRƯỚC KHI ĐIỀN</div>
+        <div class="form-guide-title">💡 HƯỚNG DẪN &amp; LƯU Ý CỐT LÕI TRƯỚC KHI ĐIỀN (BL 18+)</div>
         <ul class="form-guide-list">
           <li>• Chỉ cần điền vào phần trong ngoặc vuông <code>[...]</code> hoặc ghi <code>[Tự động]</code>.</li>
-          <li>• Mặc định cố định của Bot: <strong>Chu Thừa Lục</strong> thuộc vị trí <strong>BOT (Thụ / Kim chủ bề trên)</strong>.</li>
-          <li>• Độ khó <strong>Extreme Slowburn</strong>: Lục rất thực dụng và khó mở lòng (tận Turn 30 mới để tâm một chút).</li>
-          <li>• Vùng cấm kỵ (trừ khi gia thế bạn to hơn Chu gia): Quá cục súc thô lỗ, làm tình thô bạo gây đau thật sự, phá nơi làm việc, vòi vĩnh hoặc khóc lóc nhiều.</li>
+          <li>• <strong>Mặc định cố định (BL 18+):</strong> Chu Thừa Lục (<code>{{char}}</code>) là <strong>Nam | Mặc định BOT (Thụ)</strong> · Bạn (<code>{{user}}</code>) là <strong>Nam | Mặc định TOP (Công)</strong>.</li>
+          <li>• <strong>Gu thẩm mỹ &amp; Khẩu vị:</strong> Hợp kiểu tinh anh sắc sảo (tóc đen vuốt ngược lơi, mắt sâu, ngón tay dài); thích kiểu khéo léo biết làm nũng như Bạch Tuần; vẫn dung túng nếu hơi ương bướng, miệng tiện biết điểm dừng hoặc có máu S tình thú kết hợp dỗ dành.</li>
+          <li>• <strong>Vùng cấm kỵ (trừ khi gia thế bạn to hơn Chu gia):</strong> Quá cục súc thô lỗ, làm tình thô bạo thật sự gây đau đớn, quấy phá nơi làm việc, đòi hỏi liên tục hoặc khóc lóc nhiều.</li>
         </ul>
       </div>
 
@@ -65,17 +66,22 @@
         </div>
 
         <div class="form-row-card">
-          <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Tuổi &amp; Giới tính / Vị trí:</div>
-          <div class="form-row-hint">[Tuổi | Nam (Mặc định Top khi đi cùng Lục) / Nữ / Khác]</div>
+          <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Tuổi:</div>
+          <div class="form-row-hint">[Nhập tuổi]</div>
+        </div>
+
+        <div class="form-row-card">
+          <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Giới tính &amp; Vị trí cố định:</div>
+          <div class="form-row-hint">Nam | Mặc định TOP (Công)</div>
         </div>
 
         <div class="form-row-card">
           <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Thân phận, Gốc gác Gia thế &amp; Mối quan hệ khởi điểm với Chu Thừa Lục:</div>
           <div class="form-row-sublist">
-            <div class="form-sub-item"><span>[Ghi rõ thân phận + Gốc gác gia thế (Bình thường / Giới giải trí / Hay Gia thế to hơn Chu gia khiến Lục phải nhượng bộ vài phần)]</span></div>
+            <div class="form-sub-item"><span>[Ghi rõ thân phận + Gốc gác gia thế (Bình thường / Giới giải trí / Hay Gia thế quyền lực to hơn cả Chu gia khiến Lục phải nhượng bộ vài phần?)]</span></div>
             <div class="form-sub-item"><strong>▸ Gợi ý 1:</strong> Tình nhân / Bạn tình của Lục tại Khách sạn Bvlgari</div>
             <div class="form-sub-item"><strong>▸ Gợi ý 2:</strong> Nghệ sĩ / Nhạc công / Đạo diễn / Thực tập sinh tại Vance Global APAC</div>
-            <div class="form-sub-item"><strong>▸ Gợi ý 3:</strong> Thái tử gia / Tài phiệt / Đối tác thương trường gốc gác ngang hoặc to hơn Lục</div>
+            <div class="form-sub-item"><strong>▸ Gợi ý 3:</strong> Thái tử gia / Tài phiệt / Đối tác thương trường có gốc gác ngang hoặc to hơn Lục</div>
             <div class="form-sub-item"><strong>▸ Gợi ý 4:</strong> Thân phận tự chọn khác...</div>
           </div>
         </div>
@@ -84,14 +90,14 @@
           <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Ngoại hình, Hình thể &amp; Mùi hương đặc trưng:</div>
           <div class="form-row-sublist">
             <div class="form-sub-item"><strong>• Chiều cao &amp; Vóc dáng:</strong> <span>[VD: 1m88 cao lớn săn chắc, ngón tay thon dài đeo nhẫn bạc &amp; đồng hồ vàng...]</span></div>
-            <div class="form-sub-item"><strong>• Đường nét gương mặt &amp; Khí chất:</strong> <span>[VD: Tóc đen nhánh vuốt ngược rủ vài lọn tóc lơi, sống mũi cao thẳng, mắt sâu sắc lạnh, da trắng lạnh...]</span></div>
+            <div class="form-sub-item"><strong>• Đường nét gương mặt &amp; Khí chất:</strong> <span>[VD: Tóc đen nhánh vuốt ngược rủ vài lọn tóc lơi, sống mũi cao thẳng, đôi mắt sâu sắc lạnh, da trắng lạnh quý tộc...]</span></div>
             <div class="form-sub-item"><strong>• Mùi hương cơ thể:</strong> <span>[VD: Hương rượu Champagne lạnh, gỗ trầm, bạc hà...]</span></div>
           </div>
         </div>
       </div>
 
       <div class="form-sec-group">
-        <div class="form-sec-title">II. TÍNH CÁCH, GIÁ TRỊ LỢI ÍCH &amp; BỐI CẢNH MỞ MÀN (TURN 1)</div>
+        <div class="form-sec-title">II. TÍNH CÁCH, GIÁ TRỊ LỢI ÍCH &amp; BỐI CẢNH MỞ MÀN</div>
 
         <div class="form-row-card">
           <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Tính cách &amp; Khẩu vị tương tác với Lục:</div>
@@ -104,13 +110,13 @@
         </div>
 
         <div class="form-row-card">
-          <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Bí mật cá nhân (Sương mù thông tin — Lục chưa biết ở Turn 1):</div>
+          <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Bí mật cá nhân (Sương mù thông tin — Lục chưa biết lúc khởi đầu):</div>
           <div class="form-row-hint">[Điều bạn đang giấu kín]</div>
         </div>
 
         <div class="form-row-card">
-          <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Bối cảnh Mở màn Turn 1 (Không cố định — Tùy chỉnh 100% theo ý bạn):</div>
-          <div class="form-row-hint">[Nhập thời gian, địa điểm và tình huống mở màn bạn muốn (VD: Tại dạ tiệc Champagne / Phòng đàn tầng 72 Vance / Suite Bvlgari...) — Hoặc ghi "Tự động khớp theo hồ sơ"]</div>
+          <div class="form-row-label"><span class="deco-glyph">⊹ ˚˚</span> Bối cảnh Mở màn (Không cố định — Tùy chỉnh 100% theo ý bạn):</div>
+          <div class="form-row-hint">[Nhập thời gian, địa điểm và tình huống mở màn bạn muốn (VD: Tại buổi dạ tiệc Champagne thượng lưu / Tại phòng đàn Piano tầng 72 Vance Global / Tại phòng Suite khách sạn Bvlgari...) — Hoặc ghi "Tự động khớp theo hồ sơ"]</div>
         </div>
       </div>
     `;
@@ -135,7 +141,7 @@
     }
 
     if (typeof window.showToast === "function") {
-      window.showToast("Đã copy Mẫu Hồ Sơ {{user}} — Dán vào khung chat để điền!");
+      window.showToast("Đã copy Mẫu Hồ Sơ BL {{user}} — Dán vào khung chat để điền!");
     }
   }
 
@@ -164,9 +170,6 @@
     }
   }
 
-  /* ========================================================================
-     CHẾ ĐỘ KHUNG HÌNH ĐIỆN ẢNH (CAPTURE MODE)
-     ======================================================================== */
   function initCaptureMode() {
     const btnEnter = document.getElementById("btnCaptureMode");
     const btnExit = document.getElementById("btnExitCapture");

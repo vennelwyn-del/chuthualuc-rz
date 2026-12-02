@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FILE 10/13 (CẬP NHẬT): js/render.js
-   Render động an toàn (Có khiên chống lỗi nếu thiếu dữ liệu trong config.js)
+   FILE 10/13 (CẬP NHẬT PROMPT 02/12): js/render.js
+   Render động: Hero, Voices, Slowburn, Canon, NPC, !wechat (Góc nhìn {{user}}) & !weibo
    ========================================================================== */
 
 (function () {
@@ -164,7 +164,7 @@
 
       tasteContainer.innerHTML = `
         <div class="taste-group">
-          <div class="taste-group-title">✦ Gu Ngoại Hình &amp; Tính Cách Chuẩn Của Lục</div>
+          <div class="taste-group-title">✦ Gu Ngoại Hình Nam Giới &amp; Tính Cách Chuẩn Của Lục</div>
           <div class="taste-list">
             ${aesthetic.map((t) => `<div class="taste-pill-item taste-yes">✓ ${escHtml(t)}</div>`).join("")}
           </div>
@@ -301,110 +301,102 @@
   }
 
   /* ========================================================================
-     6. MÔ PHỎNG LỆNH !IG / !WECHAT / !TOMTAT
+     6. MÔ PHỎNG LỆNH !WECHAT (MÁY {{USER}}), !WEIBO (HOT SEARCH + FEED) & !TOMTAT
      ======================================================================== */
   let activeWcThreadId = "nghiemhuc";
+  let activeWcTab = "chat"; // "chat" | "moments"
 
   function renderSimulator(mode) {
     const vp = document.getElementById("simViewport");
     const cfg = window.CHAR_CONFIG || {};
     if (!vp) return;
 
-    if (mode === "ig") {
-      const ig = cfg.igData;
-      if (!ig) {
-        vp.innerHTML = `<p style="color:var(--text-muted);">Chưa có dữ liệu Instagram trong config.js.</p>`;
+    /* ----------------------------------------------------------------------
+       CHẾ ĐỘ 1: !WEIBO (HOT SEARCH + NEWSFEED + DIỄN ĐÀN GIỚI)
+       ---------------------------------------------------------------------- */
+    if (mode === "weibo") {
+      const wb = cfg.weiboData;
+      if (!wb) {
+        vp.innerHTML = `<p style="color:var(--text-muted);">Chưa có dữ liệu Weibo trong config.js.</p>`;
         return;
       }
-      const followingList = Array.isArray(ig.followingList) ? ig.followingList : [];
-      const posts = Array.isArray(ig.posts) ? ig.posts : [];
+
+      const hotList = Array.isArray(wb.hotSearch) ? wb.hotSearch : [];
+      const feedList = Array.isArray(wb.newsfeed) ? wb.newsfeed : [];
+      const forumList = Array.isArray(wb.forumThreads) ? wb.forumThreads : [];
 
       vp.innerHTML = `
-        <div class="ig-shell">
-          <div class="ig-header">
-            <div class="ig-avatar-ring">
-              <div class="ig-avatar-inner">周承陆</div>
-            </div>
-            <div>
-              <div class="ig-handle-row">
-                <span class="ig-handle">${escHtml(ig.handle)}</span>
-                <span class="ig-verified">✓ Tích xanh</span>
-                <span style="color:var(--text-muted);font-size:0.9rem;">(${escHtml(ig.displayName)})</span>
+        <div class="wb-shell">
+          <div class="wb-top-layout">
+            <!-- BẢNG HOT SEARCH WEIBO -->
+            <div class="wb-hot-card">
+              <div class="wb-section-head">
+                <span class="wb-title-badge">🔥 BẢNG HOT SEARCH WEIBO · THƯỢNG HẢI</span>
+                <small style="color:var(--text-muted);">Cập nhật theo dòng thời gian thực</small>
               </div>
-              <div class="ig-stats">
-                <span><strong>${ig.postsCount || 0}</strong> bài viết</span>
-                <span><strong>${escHtml(ig.followers)}</strong> người theo dõi</span>
-                <span>Đang theo dõi: <strong>${ig.followingCount || 0}</strong> (0 bạn tình)</span>
+              <div class="wb-hot-list">
+                ${hotList
+                  .map(
+                    (h) => `
+                  <div class="wb-hot-row">
+                    <span class="wb-rank ${h.rank <= 3 ? "is-top3" : ""}">${h.rank}</span>
+                    <div class="wb-hot-main">
+                      <div class="wb-hot-topic">${escHtml(h.topic)}</div>
+                      <small class="wb-hot-cat">${escHtml(h.category)} · Độ nóng ${escHtml(h.heat)}</small>
+                    </div>
+                    <span class="wb-hot-badge badge-${escHtml(h.badgeType)}">${escHtml(h.badge)}</span>
+                  </div>
+                `
+                  )
+                  .join("")}
               </div>
-              <p class="ig-bio">${escHtml(ig.bio)}</p>
             </div>
-          </div>
 
-          <div>
-            <div style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.45rem;">
-              ⊹ Danh sách 11 tài khoản được @666_999 Follow (Chờ Follow thứ 12 ở cuối Stage 2):
-            </div>
-            <div class="ig-following-strip">
-              ${followingList.map((u) => `<span class="ig-following-pill">${escHtml(u)}</span>`).join("")}
-            </div>
-          </div>
-
-          <div class="ig-grid">
-            ${posts
-              .map(
-                (p) => `
-              <div class="ig-post-card">
-                <span class="ig-post-tag">${escHtml(p.tag)}</span>
-                <p class="ig-post-caption">${escHtml(p.caption)}</p>
-                <span class="ig-post-likes">♡ ${escHtml(p.likes)}</span>
+            <!-- NEWSFEED WEIBO -->
+            <div class="wb-feed-col">
+              <div class="wb-section-head">
+                <span class="wb-title-badge">✦ NEWSFEED WEIBO &amp; TRẠNG THÁI @666_999</span>
+                <small style="color:var(--text-muted);">Công khai trên máy {{user}}</small>
               </div>
-            `
-              )
-              .join("")}
+              <div class="wb-feed-list">
+                ${feedList
+                  .map(
+                    (p) => `
+                  <article class="wb-feed-card">
+                    <div class="wb-feed-head">
+                      <div>
+                        <strong class="wb-author">${escHtml(p.author)}</strong>
+                        <span class="wb-verified">${escHtml(p.verified)}</span>
+                      </div>
+                      <small class="wb-time">${escHtml(p.time)}</small>
+                    </div>
+                    <p class="wb-feed-content">${escHtml(p.content)}</p>
+                    <div class="wb-feed-stats">${escHtml(p.stats)}</div>
+                  </article>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
           </div>
-        </div>
-      `;
-      return;
-    }
 
-    if (mode === "wechat") {
-      const threads = Array.isArray(cfg.wechatThreads) ? cfg.wechatThreads : [];
-      if (threads.length === 0) {
-        vp.innerHTML = `<p style="color:var(--text-muted);">Chưa có dữ liệu WeChat trong config.js.</p>`;
-        return;
-      }
-      const current = threads.find((t) => t.id === activeWcThreadId) || threads[0];
-      const msgs = Array.isArray(current.messages) ? current.messages : [];
-
-      vp.innerHTML = `
-        <div class="wc-shell">
-          <div class="wc-sidebar">
-            ${threads
-              .map(
-                (t) => `
-              <button type="button" class="wc-chat-item ${t.id === current.id ? "active" : ""}" data-wc-id="${escHtml(t.id)}">
-                <strong>${escHtml(t.name)}</strong>
-                <small>${escHtml(t.subtitle)}</small>
-              </button>
-            `
-              )
-              .join("")}
-          </div>
-          <div class="wc-main">
-            <div class="wc-topbar">💬 ${escHtml(current.name)}</div>
-            <div class="wc-messages">
-              ${msgs
+          <!-- DIỄN ĐÀN GIỚI ẨN DANH -->
+          <div class="wb-forum-section">
+            <div class="wb-section-head">
+              <span class="wb-title-badge">💬 DIỄN ĐÀN GIỚI GIẢI TRÍ &amp; THƯỢNG LƯU (ẨN DANH)</span>
+              <small style="color:var(--text-muted);">Chủ đề bàn tán hậu trường C-biz</small>
+            </div>
+            <div class="wb-forum-grid">
+              ${forumList
                 .map(
-                  (m) => `
-                <div class="wc-msg wc-msg-${escHtml(m.from)}">
-                  ${
-                    m.transfer
-                      ? `<div class="wc-transfer-card"><strong>✦ Thư ký gửi kèm:</strong> ${escHtml(m.transfer)}</div>`
-                      : ""
-                  }
-                  <div class="wc-bubble">${escHtml(m.text)}</div>
-                  <span class="wc-time">${escHtml(m.time)}</span>
-                </div>
+                  (f) => `
+                <article class="wb-forum-card">
+                  <span class="wb-forum-tag">${escHtml(f.tag)}</span>
+                  <h4 class="wb-forum-title">${escHtml(f.title)}</h4>
+                  <div class="wb-forum-replies">
+                    ${(f.replies || []).map((r) => `<div class="wb-reply-item">${escHtml(r)}</div>`).join("")}
+                  </div>
+                </article>
               `
                 )
                 .join("")}
@@ -412,6 +404,106 @@
           </div>
         </div>
       `;
+      return;
+    }
+
+    /* ----------------------------------------------------------------------
+       CHẾ ĐỘ 2: !WECHAT (ĐỘC QUYỀN TRÊN ĐIỆN THOẠI {{USER}} + MOMENTS)
+       ---------------------------------------------------------------------- */
+    if (mode === "wechat") {
+      const wc = cfg.wechatData;
+      if (!wc) {
+        vp.innerHTML = `<p style="color:var(--text-muted);">Chưa có dữ liệu WeChat trong config.js.</p>`;
+        return;
+      }
+
+      const threads = Array.isArray(wc.threads) ? wc.threads : [];
+      const moments = Array.isArray(wc.moments) ? wc.moments : [];
+      const current = threads.find((t) => t.id === activeWcThreadId) || threads[0];
+      const msgs = (current && Array.isArray(current.messages)) ? current.messages : [];
+
+      vp.innerHTML = `
+        <div class="wc-wrap">
+          <div class="wc-privacy-banner">
+            🔒 ${escHtml(wc.privacyNote)}
+          </div>
+
+          <div class="wc-mode-bar">
+            <button type="button" class="mini-pill-btn ${activeWcTab === "chat" ? "active" : ""}" data-wc-mode="chat">
+              💬 Tin nhắn của {{user}}
+            </button>
+            <button type="button" class="mini-pill-btn ${activeWcTab === "moments" ? "active" : ""}" data-wc-mode="moments">
+              ⭕ Khoảnh khắc (Moments / 朋友圈)
+            </button>
+          </div>
+
+          ${
+            activeWcTab === "moments"
+              ? `
+            <div class="wc-moments-list">
+              ${moments
+                .map(
+                  (m) => `
+                <article class="wc-moment-card">
+                  <div class="wc-moment-head">
+                    <strong>${escHtml(m.author)}</strong>
+                    <span class="wc-moment-badge">${escHtml(m.privacyBadge)}</span>
+                  </div>
+                  <p class="wc-moment-caption">${escHtml(m.caption)}</p>
+                  <div class="wc-moment-photo">${escHtml(m.photoLabel)}</div>
+                  <small class="wc-time">${escHtml(m.time)}</small>
+                </article>
+              `
+                )
+                .join("")}
+            </div>
+          `
+              : `
+            <div class="wc-shell">
+              <div class="wc-sidebar">
+                ${threads
+                  .map(
+                    (t) => `
+                  <button type="button" class="wc-chat-item ${current && t.id === current.id ? "active" : ""}" data-wc-id="${escHtml(t.id)}">
+                    <strong>${escHtml(t.name)}</strong>
+                    <small>${escHtml(t.subtitle)}</small>
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+              <div class="wc-main">
+                <div class="wc-topbar">💬 ${escHtml(current ? current.name : "")}</div>
+                <div class="wc-messages">
+                  ${msgs
+                    .map(
+                      (m) => `
+                    <div class="wc-msg wc-msg-${escHtml(m.from)}">
+                      ${
+                        m.transfer
+                          ? `<div class="wc-transfer-card"><strong>✦ Đính kèm:</strong> ${escHtml(m.transfer)}</div>`
+                          : ""
+                      }
+                      <div class="wc-bubble">${escHtml(m.text)}</div>
+                      <span class="wc-time">${escHtml(m.time)}</span>
+                    </div>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            </div>
+          `
+          }
+        </div>
+      `;
+
+      vp.querySelectorAll("[data-wc-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeWcTab = btn.getAttribute("data-wc-mode") || "chat";
+          renderSimulator("wechat");
+        });
+      });
 
       vp.querySelectorAll("[data-wc-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -422,6 +514,9 @@
       return;
     }
 
+    /* ----------------------------------------------------------------------
+       CHẾ ĐỘ 3: !TOMTAT (MINH HỌA HỆ THỐNG HUD 1-OR-2 BLOCK)
+       ---------------------------------------------------------------------- */
     vp.innerHTML = `
       <div class="hud-sim-shell">
         <p style="font-size:0.94rem;color:var(--text-secondary);">
@@ -447,7 +542,7 @@
           <summary>⋆. 𐙚 ̊ [BLOCK 2 — QUAN SÁT THỰC TẠI CUỐI TURN (LUÔN HIỆN Ở MỌI LƯỢT)] 𓂃 ࣪ ִֶָ🪽་༘࿐</summary>
           <div class="hud-mock-body">
             <div class="hud-mock-section">
-              <strong>BLOCK I:</strong> Lượt Turn | Thời gian &amp; Thời tiết Thượng Hải | Trạng thái WeChat &amp; @666_999.
+              <strong>BLOCK I:</strong> Lượt Turn | Thời gian &amp; Thời tiết Thượng Hải | Danh bạ Điện thoại của {{user}} &amp; Trạng thái @666_999.
             </div>
             <div class="hud-mock-section">
               <strong>BLOCK II (100% Camera POV):</strong> Trang phục, cử chỉ, giọng nói bề mặt của Chu Thừa Lục (không lộ suy nghĩ nội tâm hay chỉ số ẩn).
@@ -462,12 +557,15 @@
   }
 
   function initSimulatorTabs() {
-    renderSimulator("ig");
+    const activeBtn = document.querySelector(".sim-tab-btn.active");
+    const initialMode = activeBtn ? activeBtn.getAttribute("data-sim") : "weibo";
+    renderSimulator(initialMode || "weibo");
+
     document.querySelectorAll(".sim-tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".sim-tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        renderSimulator(btn.getAttribute("data-sim") || "ig");
+        renderSimulator(btn.getAttribute("data-sim") || "weibo");
       });
     });
   }

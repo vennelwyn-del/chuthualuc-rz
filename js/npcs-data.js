@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FILE 8/13: js/npcs-data.js
-   Dữ liệu toàn bộ NPC (Thân tín, Tình nhân cũ, NOVA & Nghệ thuật, Gia tộc) + BOARD_EDGES
+   FILE 8/13 (CẬP NHẬT PROMPT 02/12): js/npcs-data.js
+   Dữ liệu NPC đầy đủ: Thân tín, Đúng 3 bạn tình quá khứ, NOVA, Amory Vance & Gia tộc
    ========================================================================== */
 
 window.NPCS_DATA = [
@@ -10,14 +10,14 @@ window.NPCS_DATA = [
     categoryLabel: "Thân tín · Vance & Riêng tư",
     name: "Nghiêm Húc",
     hanzi: "严旭",
-    age: "30 tuổi · Nam",
+    age: "30 tuổi · Nam · 1m83",
     role: "Thư ký trưởng riêng của Chu Thừa Lục",
     avatar: "./assets/Chars/ChuThuaLuc/npc_nghiemhuc.png",
     fallback: "严旭",
     desc:
-      "Đeo kính gọng bạc, tác phong máy móc và vô trùng tuyệt đối. Theo hầu Chu Thừa Lục từ năm Lục mới 18 tuổi.",
+      "Đeo kính gọng bạc không viền, luôn mặc âu phục đen chỉnh tề, gương mặt lạnh lùng không biểu cảm. Theo hầu Chu Thừa Lục từ năm Lục 18 tuổi.",
     detail:
-      "Nắm giữ mọi mật lệnh tài chính, trực tiếp gửi hợp đồng đền bù, chặn cửa kẻ quấy rối và dọn dẹp hậu trường Bvlgari mà không bao giờ hỏi thừa một chữ."
+      "Tác phong chuẩn xác như máy móc và vô trùng. Nắm giữ mọi mật lệnh tài chính, trực tiếp gửi hợp đồng đền bù, chặn cửa kẻ quấy rối, sắp xếp thẻ phòng Bvlgari và dọn hậu trường."
   },
   {
     id: "mamakinh",
@@ -30,39 +30,54 @@ window.NPCS_DATA = [
     avatar: "./assets/Chars/ChuThuaLuc/npc_mamakinh.png",
     fallback: "陈敬",
     desc:
-      "Hai người phụ nữ duy trì sự vô trùng hoàn hảo và hương hoa phong lan tại căn Penthouse Tân Thiên Địa.",
+      "Mama Trần chăm sóc Lục từ nhỏ tại đại trạch họ Chu; Kính Thi bảo quản tủ âu phục Savile Row, măng tô cashmere và hoa phong lan tại Tân Thiên Địa.",
     detail:
-      "Kính Thi phụ trách âu phục Savile Row và măng tô dạ đen. Riêng trước mặt Mama Trần, Lục luôn xưng “con” đầy lễ phép và mềm mỏng."
+      "Mama Trần là người duy nhất trên đời khiến Lục luôn xưng “con” đầy lễ phép, mềm mỏng và chịu ăn hết bát canh bà nấu."
   },
   {
     id: "bachtuan",
     category: "rivals",
-    categoryLabel: "Tình nhân cũ · Hình mẫu chuẩn gu",
+    categoryLabel: "Bạn tình Canon #3 · Hình mẫu hợp gu",
     name: "Bạch Tuần",
     hanzi: "白旬",
-    age: "21 tuổi · Nam",
+    age: "21 tuổi · Nam · 1m85",
     role: "Đỉnh lưu C-biz · Mặt hồ ly",
     avatar: "./assets/Chars/ChuThuaLuc/npc_bachtuan.png",
     fallback: "白旬",
     desc:
-      "Thông minh, tâm cơ, biết tiến lùi, cực giỏi bán thảm và làm nũng bằng giọng ngọt ngào; tuyệt đối không làm loạn nơi Lục làm việc.",
+      "Thông minh, tâm cơ, biết tiến lùi, cực giỏi bán thảm và làm nũng bằng giọng ngọt ngào; không bao giờ dám làm loạn ở nơi Lục làm việc.",
     detail:
-      "Trên giường cực dẻo dai và thích trò cưỡng ép giả vờ trước cửa kính Bvlgari. Từng được vào Tân Thiên Địa đúng 1 lần đút cháo bào ngư nhưng không có mật mã và không nằm trong 11 Follow IG."
+      "Từng đột kích Bvlgari sáng 13/10 dùng trò cưỡng ép giả vờ đè Lục bên cửa kính một chiều. Là bạn tình duy nhất từng vào Tân Thiên Địa 1 lần đút cháo bào ngư, nhưng không có mật mã và không nằm trong 11 Follow IG."
   },
   {
     id: "gianchieu",
     category: "rivals",
-    categoryLabel: "Bạn tình Bvlgari · VOGUE Homme",
+    categoryLabel: "Bạn tình Canon #2 · VOGUE Homme",
     name: "Giản Chiêu",
     hanzi: "简昭",
-    age: "23 tuổi · Nam",
+    age: "23 tuổi · Nam · 1m88",
     role: "Siêu mẫu VOGUE Homme xuất thân múa đương đại",
     avatar: "./assets/Chars/ChuThuaLuc/npc_gianchieu.png",
     fallback: "简昭",
     desc:
-      "Hình thể chuẩn mực, sạch sẽ và cực kỳ biết điều. Được triệu tập tới Bvlgari đêm 12/10 sau khi Kỳ An bị đuổi.",
+      "Hình thể chuẩn mực săn chắc, khí chất lạnh lùng sạch sẽ. Được triệu tập tới Bvlgari đêm 12/10 ngay sau khi Kỳ An bị đuổi.",
     detail:
-      "Hiểu rõ quy tắc của Lục: không bao giờ vượt ranh giới hay đòi hỏi tài nguyên. Khi Lục đang giữ {{user}}, các bạn tình cũ đều tự động lùi bước."
+      "Cực kỳ biết điều, chỉ đến khi được gọi, phục vụ ngoan ngoãn, không bao giờ tự ý ghen tuông hay vòi vĩnh tài nguyên."
+  },
+  {
+    id: "kyan",
+    category: "rivals",
+    categoryLabel: "Bạn tình Canon #1 · Đã bị phong sát",
+    name: "Kỳ An",
+    hanzi: "祈安",
+    age: "Diễn viên tuyến 3 · Đã đá",
+    role: "Kẻ bị đuổi khỏi Bvlgari đêm 12/10",
+    avatar: "./assets/Chars/ChuThuaLuc/npc_kyan.png",
+    fallback: "祈安",
+    desc:
+      "Một trong đúng 3 bạn tình quá khứ trong Canon (Kỳ An, Giản Chiêu, Bạch Tuần — cấm AI bịa thêm người ngoài Canon).",
+    detail:
+      "Giữa cuộc hoan lạc đêm 12/10 dám õng ẹo đòi vai nam nhị phiên phim S+ “Dạ Yến”, lập tức bị Lục lạnh mặt đá xuống giường và cắt đứt toàn bộ tài nguyên."
   },
   {
     id: "tongsduc",
@@ -105,7 +120,7 @@ window.NPCS_DATA = [
     avatar: "./assets/Chars/ChuThuaLuc/npc_daohien.png",
     fallback: "道贤",
     desc:
-      "Con sói đường phố Seoul hoang dã, từng ngông cuồng trước khi gặp Lục tại phòng tập tầng 72.",
+      "Con sói đường phố Seoul hoang dã, từng ngông cuồng bất phục trước khi gặp Lục tại phòng tập tầng 72.",
     detail:
       "Hoàn toàn thần phục từ đêm 13/10 khi Lục đích thân đặt ngón tay dương cầm lên cơ hoành cậu ta để dạy cách lấy hơi."
   },
@@ -122,7 +137,7 @@ window.NPCS_DATA = [
     desc:
       "Thiên tài cello lập dị sống khổ hạnh tại khu ổ chuột Hoàng Phố; chủ nhân cây đàn cổ 1740 bị nứt 12cm.",
     detail:
-      "Người thứ 11 được Lục ấn Follow đêm 07/02 sau video kéo đàn chảy máu tay, nhưng vừa bị Lục đả kích tàn nhẫn chiều 15/02 vì tội tự làm hỏng nhạc cụ."
+      "Người thứ 11 được Lục ấn Follow đêm 07/02 sau video kéo đàn chảy máu tay, nhưng vừa bị Lục đả kích nặng nề chiều 15/02 vì tội tự làm hỏng nhạc cụ."
   },
   {
     id: "uongbacvan",
@@ -135,44 +150,58 @@ window.NPCS_DATA = [
     avatar: "./assets/Chars/ChuThuaLuc/npc_uongbacvan.png",
     fallback: "博文",
     desc:
-      "Gương mặt thanh tao, cốt cách múa cổ điển trầm ổn, không phô trương.",
+      "Khí chất thanh cao, kính nghiệp, cốt cách múa cổ điển trầm ổn.",
     detail:
-      "Được Chu Thừa Lục đích thân chọn tại phim trường Tùng Giang chiều 12/10 để thay thế kẻ ngạo mạn Tạ Tri Viễn cho vai nam nhị phiên Dạ Yến."
+      "Được Chu Thừa Lục đích thân chọn tại phim trường Tùng Giang chiều 12/10 để thay thế kẻ ngạo mạn Tạ Tri Viễn (Thịnh Thế) cho vai nam nhị phiên Dạ Yến."
+  },
+  {
+    id: "amory",
+    category: "family",
+    categoryLabel: "Chủ tịch Vance Global · London",
+    name: "Amory Vance",
+    hanzi: "VANCE",
+    age: "58 tuổi · Nam",
+    role: "Chủ tịch Tập đoàn Vance Global tại London",
+    avatar: "./assets/Chars/ChuThuaLuc/npc_amory.png",
+    fallback: "A.V",
+    desc:
+      "Người đứng đầu đế chế giải trí toàn cầu Vance Global tại London.",
+    detail:
+      "Tuyệt đối tin tưởng và trao toàn quyền sinh sát khu vực châu Á - Thái Bình Dương (APAC) cho Chu Thừa Lục, hậu thuẫn cú lật bàn ngày 13/10."
   },
   {
     id: "giatoc",
     category: "family",
     categoryLabel: "Nhánh phụ Chu gia & Thịnh Thế",
-    name: "Chu Tấn Thành · Minh Triết · Tạ Tri Viễn",
-    hanzi: "周晋成 · 周明哲",
-    age: "Nhánh phụ & Đối thủ",
-    role: "Kẻ mưu đồ trục lợi & Kẻ bị thanh trừng",
+    name: "Chu Tấn Thành · Chu Minh Triết",
+    hanzi: "周晋城 · 周明哲",
+    age: "50 & 28 tuổi · Nam",
+    role: "Chú hai & Anh họ nắm Tinh Nguyệt Media",
     avatar: "./assets/Chars/ChuThuaLuc/npc_giatoc.png",
     fallback: "周氏",
     desc:
-      "Chú hai Chu Tấn Thành và anh họ Chu Minh Triết từng bày tiệc Trang viên Thúy Hồ (13/10) ép Lục giao quyền biểu quyết trước thềm IPO Tinh Nguyệt Media.",
+      "Hai cha con nhánh phụ từng mở tiệc Trang viên Thúy Hồ (13/10) ép Lục giao quyền biểu quyết trước thềm IPO Tinh Nguyệt Media.",
     detail:
-      "Bị Lục lật bàn rút sạch vốn khiến IPO đóng băng. Trong khi Tạ Tri Viễn (Thịnh Thế) và Kỳ An đều bị Lục gạch tên vĩnh viễn vì sự tự tin lố bịch."
+      "Bị Lục lật bàn rút sạch vốn khiến IPO đóng băng hoàn toàn; luôn ôm hận ngầm nhưng khiếp sợ thủ đoạn tài chính của Lục."
   }
 ];
 
 /* ==========================================================================
    DỮ LIỆU ĐƯỜNG DÂY SƠ ĐỒ QUAN HỆ PINBOARD (BOARD_EDGES)
-   Loại dây: 'power' (Quyền lực/Gia tộc) | 'art' (Nghệ thuật/Vance) | 'private' (Bvlgari/Tân Thiên Địa)
    ========================================================================== */
 window.BOARD_EDGES = [
   {
     from: "node-luc",
     to: "node-user",
     type: "private",
-    label: "Slowburn",
+    label: "BL Slowburn · {{user}} Top / Lục Bot",
     bend: -34
   },
   {
     from: "node-luc",
     to: "node-nghiemhuc",
     type: "power",
-    label: "Thư ký trưởng",
+    label: "Thư ký trưởng · Mật lệnh tài chính",
     bend: 28
   },
   {
@@ -186,7 +215,7 @@ window.BOARD_EDGES = [
     from: "node-luc",
     to: "node-giatoc",
     type: "power",
-    label: "Lật bàn Trang viên Thúy Hồ (13/10)",
+    label: "Đóng băng IPO Tinh Nguyệt (13/10)",
     bend: 32
   },
   {
@@ -207,7 +236,7 @@ window.BOARD_EDGES = [
     from: "node-luc",
     to: "node-nova",
     type: "art",
-    label: "Giám chế SUPERNOVA",
+    label: "trăm triệu USD · Giám chế SUPERNOVA",
     bend: 30
   },
   {
