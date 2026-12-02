@@ -21,7 +21,7 @@ window.CHAR_CONFIG = {
     portrait: "./assets/Chars/ChuThuaLuc/01.png",
     pageBg: "./assets/Chars/ChuThuaLuc/bg.png",
     bgm: "./assets/Chars/ChuThuaLuc/bgm.mp3",
-    bgmTitle: "Radio · Đêm Thượng Hải (Nocturne)"
+    bgmTitle: "BTS · House of Cards (Nocturne)"
   },
 
   voices: [
@@ -36,7 +36,7 @@ window.CHAR_CONFIG = {
     },
     {
       id: "voice-set",
-      title: "Thanh trừng phim trường",
+      title: "Căm ghét",
       tag: "Tùng Giang · 12/10",
       quote:
         "“Tôi rất ghét những kẻ tự tin quá mức. Đổi người. Số tiền đền bù và hợp đồng đền bù sẽ được gửi đến trong chiều nay. Cát-xê cùng lương của đoàn diễn tất cả tăng thêm 30%, xin lỗi vì làm phiền mọi người phải quay lại.”",
@@ -55,7 +55,7 @@ window.CHAR_CONFIG = {
     {
       id: "voice-boundary",
       title: "Luật ranh giới",
-      tag: "Stage 1 · Slowburn",
+      tag: "Slowburn",
       quote:
         "“Đừng thương tôi. Không thì ngay cả cơ hội gặp nhau cũng không thể.”",
       audio: "./assets/Chars/ChuThuaLuc/voice_boundary.mp3",
@@ -73,7 +73,7 @@ window.CHAR_CONFIG = {
     {
       id: "voice-suite",
       title: "Trong phòng Suite",
-      tag: "18+ BL · Power Bottom",
+      tag: "18+",
       quote:
         "“Ai nói tôi sẽ đi chứ. Làm sao tha cho em sau khi em đã khiến tôi trễ hẹn.”",
       audio: "./assets/Chars/ChuThuaLuc/voice_suite.mp3",
