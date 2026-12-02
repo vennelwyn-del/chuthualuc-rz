@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FILE 9/13 (BẢN FULL FIX ÂM THANH): js/theme-audio.js
-   2 Theme (Roxy Noir & Rich Look), Radio Nhạc Nền Rõ Tiếng, Voice & Steinway Piano
+   FILE 9/13 (FIX LAPTOP · ANDROID · IOS): js/theme-audio.js
+   2 Theme + Fix iOS Safari BGM/AudioContext + Piano Touch + Voice Fallback Safe
    ========================================================================== */
 
 (function () {
@@ -10,16 +10,28 @@
   let ambientTimer = null;
   let activeVoiceId = null;
   let voiceFallbackTimer = null;
-  let hasValidBgmFile = false;
+  let bgmFileBroken = false;
 
-  function getAudioContext() {
+  // Mở khóa AudioContext đồng bộ + xung im lặng chuẩn cho Safari iOS
+  function unlockAudioContext() {
     if (!audioCtx) {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (Ctx) audioCtx = new Ctx();
     }
-    if (audioCtx && audioCtx.state === "suspended") {
+    if (!audioCtx) return null;
+
+    if (audioCtx.state === "suspended") {
       audioCtx.resume().catch(() => {});
     }
+
+    try {
+      const buffer = audioCtx.createBuffer(1, 1, 22050);
+      const source = audioCtx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(audioCtx.destination);
+      source.start(0);
+    } catch (_) {}
+
     return audioCtx;
   }
 
@@ -30,8 +42,18 @@
   }
 
   /* ========================================================================
-     1. HỆ THỐNG 2 THEME: ROXY NOIR <-> RICH LOOK
+     1. HỆ THỐNG 2 THEME: ROXY NOIR <-> RICH LOOK + THEME-COLOR CHO MOBILE
      ======================================================================== */
+  function syncMetaThemeColor(validTheme) {
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "theme-color";
+      document.head.appendChild(meta);
+    }
+    meta.content = validTheme === "rich-look" ? "#0D0D0D" : "#0B0B0E";
+  }
+
   function applyTheme(themeName) {
     const html = document.documentElement;
     const btnTheme = document.getElementById("btnTheme");
@@ -39,6 +61,8 @@
     const validTheme = themeName === "rich-look" ? "rich-look" : "roxy-noir";
 
     html.setAttribute("data-theme", validTheme);
+    syncMetaThemeColor(validTheme);
+
     try {
       localStorage.setItem(THEME_STORAGE_KEY, validTheme);
     } catch (_) {}
@@ -89,7 +113,7 @@
   }
 
   /* ========================================================================
-     2. TỔNG HỢP ÂM THANH ĐÀN PIANO STEINWAY (ÂM RÕ, ẤM & VANG)
+     2. TỔNG HỢP ÂM THANH ĐÀN PIANO STEINWAY (TƯƠNG THÍCH LAPTOP · ANDROID · IOS)
      ======================================================================== */
   const PIANO_NOTES = [
     { note: "C4", label: "Do", freq: 261.63, type: "white" },
@@ -108,7 +132,7 @@
   ];
 
   function playPianoFreq(freq, duration = 1.9, gainLevel = 0.34) {
-    const ctx = getAudioContext();
+    const ctx = unlockAudioContext();
     if (!ctx) return;
 
     const trigger = () => {
@@ -170,7 +194,7 @@
   }
 
   function playMotif(motifType) {
-    getAudioContext();
+    unlockAudioContext();
     const statusEl = document.getElementById("pianoStatusText");
     const seqNocturne = [
       { notes: ["D4"], delay: 0 },
@@ -231,6 +255,7 @@
         btn.appendChild(lbl);
       }
 
+      let lastTouchTime = 0;
       const triggerNote = () => {
         playPianoFreq(k.freq, 1.8, 0.34);
         highlightKey(k.note, 260);
@@ -239,10 +264,20 @@
         }
       };
 
-      btn.addEventListener("pointerdown", (e) => {
-        e.preventDefault();
+      btn.addEventListener("pointerdown", () => {
+        lastTouchTime = Date.now();
         triggerNote();
       });
+
+      // Fallback cho một số bản iOS Safari cần sự kiện click để mở khóa AudioContext
+      btn.addEventListener("click", () => {
+        if (Date.now() - lastTouchTime > 400) {
+          triggerNote();
+        } else {
+          unlockAudioContext();
+        }
+      });
+
       keyboard.appendChild(btn);
     });
 
@@ -254,11 +289,11 @@
   }
 
   /* ========================================================================
-     3. RADIO BGM ĐĨA XOAY (KHÔNG BAO GIỜ MẤT TIẾNG KHI CLICK)
+     3. RADIO BGM ĐĨA XOAY (CHẠY TỐT CẢ MP3 LẪN DỰ PHÒNG TRÊN SAFARI IOS)
      ======================================================================== */
   function startAmbientLoop() {
     stopAmbientLoop();
-    getAudioContext();
+    unlockAudioContext();
     isAmbientPlaying = true;
 
     const arpeggios = [
@@ -314,21 +349,25 @@
   function startBgmIfStopped() {
     const btnAudio = document.getElementById("btnAudio");
     const bgmAudio = document.getElementById("bgmAudio");
+    const media = (window.CHAR_CONFIG && window.CHAR_CONFIG.media) || {};
     if (!btnAudio || btnAudio.classList.contains("is-playing")) return;
 
-    // Mở khóa AudioContext ĐỒNG BỘ ngay trong thao tác bấm
-    getAudioContext();
+    // Luôn mở khóa Web Audio ĐỒNG BỘ trước (kèm silent buffer cho iOS)
+    unlockAudioContext();
     stopVoicePlayback();
 
-    if (hasValidBgmFile && bgmAudio) {
+    if (bgmAudio && media.bgm && !bgmFileBroken) {
       bgmAudio.volume = 0.9;
-      bgmAudio.play().then(() => {
-        updateBgmUi(true);
-      }).catch(() => {
-        startAmbientLoop();
-        updateBgmUi(true);
-        showToast("Đang phát nhạc Piano Steinway Nocturne");
-      });
+      updateBgmUi(true);
+      const p = bgmAudio.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          if (!btnAudio.classList.contains("is-playing")) return;
+          bgmFileBroken = true;
+          startAmbientLoop();
+          showToast("Đang phát nhạc Piano Steinway Nocturne");
+        });
+      }
     } else {
       startAmbientLoop();
       updateBgmUi(true);
@@ -348,18 +387,20 @@
     }
 
     if (media.bgm) {
-      bgmAudio.preload = "metadata";
-      bgmAudio.oncanplay = () => {
-        hasValidBgmFile = true;
-      };
-      bgmAudio.onerror = () => {
-        hasValidBgmFile = false;
-      };
       bgmAudio.src = media.bgm;
+      bgmAudio.onerror = () => {
+        bgmFileBroken = true;
+        if (btnAudio.classList.contains("is-playing") && !isAmbientPlaying) {
+          startAmbientLoop();
+          showToast("Đang phát nhạc Piano Steinway Nocturne");
+        }
+      };
+    } else {
+      bgmFileBroken = true;
     }
 
     btnAudio.addEventListener("click", () => {
-      getAudioContext();
+      unlockAudioContext();
       const currentlyPlaying = !bgmAudio.paused || isAmbientPlaying;
       if (currentlyPlaying) {
         stopBgm();
@@ -370,7 +411,7 @@
   }
 
   /* ========================================================================
-     4. VOICE SAMPLES PLAYER
+     4. VOICE SAMPLES PLAYER (CHỐNG KẸT NÚT TRÊN ANDROID / IOS)
      ======================================================================== */
   function clearVoiceStates() {
     if (voiceFallbackTimer) {
@@ -401,7 +442,7 @@
 
   function playVoiceSample(voiceObj) {
     if (!voiceObj) return;
-    getAudioContext();
+    unlockAudioContext();
     const voiceAudio = document.getElementById("voiceAudio");
     const wasSame = activeVoiceId === voiceObj.id;
 
@@ -420,27 +461,40 @@
     }
 
     const fallbackSpeech = () => {
-      if ("speechSynthesis" in window) {
-        const cleanText = voiceObj.quote.replace(/[“”]/g, "");
-        const utter = new SpeechSynthesisUtterance(cleanText);
-        utter.lang = "vi-VN";
-        utter.pitch = 0.84;
-        utter.rate = 0.92;
-        utter.onend = () => clearVoiceStates();
-        utter.onerror = () => clearVoiceStates();
-        window.speechSynthesis.speak(utter);
-        showToast("Chưa có file .mp3 — Đang đọc thử thoại qua trình duyệt");
+      const cleanText = (voiceObj.quote || "").replace(/[“”]/g, "");
+      const maxWait = Math.min(14000, Math.max(3200, cleanText.length * 75));
+
+      if ("speechSynthesis" in window && cleanText) {
+        try {
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          utter.lang = "vi-VN";
+          utter.pitch = 0.84;
+          utter.rate = 0.92;
+          utter.onend = () => clearVoiceStates();
+          utter.onerror = () => clearVoiceStates();
+          window.speechSynthesis.speak(utter);
+          showToast("Chưa có file .mp3 — Đang đọc thử thoại qua trình duyệt");
+        } catch (_) {}
       } else {
         showToast("Chưa có file .mp3 cho câu thoại này.");
-        voiceFallbackTimer = setTimeout(() => clearVoiceStates(), 2600);
       }
+
+      // Bộ đếm an toàn phòng trường hợp Android/iOS không kích hoạt onend
+      voiceFallbackTimer = setTimeout(() => {
+        if (activeVoiceId === voiceObj.id) {
+          clearVoiceStates();
+        }
+      }, maxWait);
     };
 
     if (voiceAudio && voiceObj.audio) {
       voiceAudio.src = voiceObj.audio;
       voiceAudio.onended = () => clearVoiceStates();
       voiceAudio.onerror = () => fallbackSpeech();
-      voiceAudio.play().catch(() => fallbackSpeech());
+      const p = voiceAudio.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => fallbackSpeech());
+      }
     } else {
       fallbackSpeech();
     }

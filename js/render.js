@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FILE 10/13 (CẬP NHẬT PROMPT 02/12): js/render.js
-   Render động: Hero, Voices, Slowburn, Canon, NPC, !wechat (Góc nhìn {{user}}) & !weibo
+   FILE 10/13 (FIX LAPTOP · ANDROID · IOS): js/render.js
+   Render động: Hero, Voices, Slowburn, Canon, NPC (Lazy), !wechat & !weibo
    ========================================================================== */
 
 (function () {
@@ -14,7 +14,7 @@
   }
 
   /* ========================================================================
-     1. ẢNH CHÍNH HERO, NỀN & CÁC LINK ĐIỀU HƯỚNG
+     1. ẢNH CHÍNH HERO, NỀN & CÁC LINK ĐIỀU HƯỚNG (FIX CACHE SAFARI IOS)
      ======================================================================== */
   function initHeroMediaAndLinks() {
     const cfg = window.CHAR_CONFIG || {};
@@ -24,22 +24,32 @@
     const charImg = document.getElementById("charImg");
     const fallback = document.getElementById("portraitFallback");
     if (charImg && media.portrait) {
-      charImg.onload = () => {
+      const showPortrait = () => {
         charImg.classList.add("visible");
         if (fallback) fallback.classList.add("hidden");
       };
-      charImg.onerror = () => {
+      const showFallback = () => {
         charImg.classList.remove("visible");
         if (fallback) fallback.classList.remove("hidden");
       };
+
+      charImg.onload = showPortrait;
+      charImg.onerror = showFallback;
       charImg.src = media.portrait;
+      if (charImg.complete && charImg.naturalWidth > 0) {
+        showPortrait();
+      }
     }
 
     const pageBgImg = document.getElementById("pageBgImg");
     if (pageBgImg && media.pageBg) {
-      pageBgImg.onload = () => pageBgImg.classList.add("loaded");
+      const showBg = () => pageBgImg.classList.add("loaded");
+      pageBgImg.onload = showBg;
       pageBgImg.onerror = () => pageBgImg.classList.remove("loaded");
       pageBgImg.src = media.pageBg;
+      if (pageBgImg.complete && pageBgImg.naturalWidth > 0) {
+        showBg();
+      }
     }
 
     const mainSiteTop = document.getElementById("mainSiteTop");
@@ -132,7 +142,7 @@
     const tasteContainer = document.getElementById("tasteVsDealbreakers");
     const cfg = window.CHAR_CONFIG || {};
 
-    if (stagesContainer && Array.isArray(cfg.slowburnStages)) {
+    if (stagesContainer && Array.isArray(cfg.slowburnStages) && cfg.slowburnStages.length > 0) {
       stagesContainer.innerHTML = cfg.slowburnStages
         .map(
           (st, idx) => `
@@ -229,7 +239,7 @@
   }
 
   /* ========================================================================
-     5. DANH SÁCH NPC & ĐỒNG BỘ ẢNH THUMB TRÊN PINBOARD
+     5. DANH SÁCH NPC (LAZY LOAD) & ĐỒNG BỘ ẢNH THUMB TRÊN PINBOARD
      ======================================================================== */
   function renderNpcs(filter = "all") {
     const grid = document.getElementById("npcGrid");
@@ -246,6 +256,7 @@
         <div class="npc-top">
           <div class="npc-avatar">
             <img src="${escHtml(npc.avatar)}" alt="${escHtml(npc.name)}"
+                 loading="lazy" decoding="async"
                  onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" />
             <div class="npc-fallback" style="display:none;">${escHtml(npc.fallback)}</div>
           </div>
@@ -285,18 +296,24 @@
     });
 
     document.querySelectorAll(".node-thumb[data-thumb]").forEach((box) => {
+      if (box.querySelector("img")) return;
       const key = box.getAttribute("data-thumb");
       const src = map[key];
       if (!src) return;
       const img = document.createElement("img");
       img.alt = key;
-      img.onload = () => {
+      img.decoding = "async";
+      const onDone = () => {
         const span = box.querySelector("span");
         if (span) span.style.display = "none";
-        box.appendChild(img);
+        if (!img.parentNode) box.appendChild(img);
       };
+      img.onload = onDone;
       img.onerror = () => img.remove();
       img.src = src;
+      if (img.complete && img.naturalWidth > 0) {
+        onDone();
+      }
     });
   }
 
@@ -304,16 +321,13 @@
      6. MÔ PHỎNG LỆNH !WECHAT (MÁY {{USER}}), !WEIBO (HOT SEARCH + FEED) & !TOMTAT
      ======================================================================== */
   let activeWcThreadId = "nghiemhuc";
-  let activeWcTab = "chat"; // "chat" | "moments"
+  let activeWcTab = "chat";
 
   function renderSimulator(mode) {
     const vp = document.getElementById("simViewport");
     const cfg = window.CHAR_CONFIG || {};
     if (!vp) return;
 
-    /* ----------------------------------------------------------------------
-       CHẾ ĐỘ 1: !WEIBO (HOT SEARCH + NEWSFEED + DIỄN ĐÀN GIỚI)
-       ---------------------------------------------------------------------- */
     if (mode === "weibo") {
       const wb = cfg.weiboData;
       if (!wb) {
@@ -328,7 +342,6 @@
       vp.innerHTML = `
         <div class="wb-shell">
           <div class="wb-top-layout">
-            <!-- BẢNG HOT SEARCH WEIBO -->
             <div class="wb-hot-card">
               <div class="wb-section-head">
                 <span class="wb-title-badge">🔥 BẢNG HOT SEARCH WEIBO · THƯỢNG HẢI</span>
@@ -352,7 +365,6 @@
               </div>
             </div>
 
-            <!-- NEWSFEED WEIBO -->
             <div class="wb-feed-col">
               <div class="wb-section-head">
                 <span class="wb-title-badge">✦ NEWSFEED WEIBO &amp; TRẠNG THÁI @666_999</span>
@@ -380,7 +392,6 @@
             </div>
           </div>
 
-          <!-- DIỄN ĐÀN GIỚI ẨN DANH -->
           <div class="wb-forum-section">
             <div class="wb-section-head">
               <span class="wb-title-badge">💬 DIỄN ĐÀN GIỚI GIẢI TRÍ &amp; THƯỢNG LƯU (ẨN DANH)</span>
@@ -407,9 +418,6 @@
       return;
     }
 
-    /* ----------------------------------------------------------------------
-       CHẾ ĐỘ 2: !WECHAT (ĐỘC QUYỀN TRÊN ĐIỆN THOẠI {{USER}} + MOMENTS)
-       ---------------------------------------------------------------------- */
     if (mode === "wechat") {
       const wc = cfg.wechatData;
       if (!wc) {
@@ -514,9 +522,6 @@
       return;
     }
 
-    /* ----------------------------------------------------------------------
-       CHẾ ĐỘ 3: !TOMTAT (MINH HỌA HỆ THỐNG HUD 1-OR-2 BLOCK)
-       ---------------------------------------------------------------------- */
     vp.innerHTML = `
       <div class="hud-sim-shell">
         <p style="font-size:0.94rem;color:var(--text-secondary);">
